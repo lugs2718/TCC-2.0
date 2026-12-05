@@ -78,7 +78,14 @@ A adoção de polinômios lineares, em conjunto com uma malha altamente refinada
 
 A malha do domínio $\Omega_{rz}$ é estruturada de forma mapeada, contendo $N_z$ divisões na direção axial e $N_r$ divisões na direção radial, resultando em uma malha de elementos triangulares obtidos pela divisão diagonal do retângulo espacial \cite{logg2012automated}. Essa discretização ao longo do raio $r$ é governada pela resolução espacial requerida para capturar os degraus microscópicos locais de descontinuidade constitutiva nas subcamadas.
 
-% TODO: Adicionar figura mostrando a malha no domínio 2D, com as camadas de material e as fronteiras de referência. (Não esquecer de usar as cores)
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{capitulos/imagens/malha_rz.pdf}
+  \caption[Malha estruturada no domínio $rz$]{Malha estruturada esquemática no domínio $\Omega_{rz}$, com camadas alternadas de aço (azul) e alumínio (cinza). As linhas tracejadas indicam as interfaces entre materiais e a chave $\ell$ identifica a célula periódica. A malha real emprega um número muito superior de elementos.}
+  \label{fig:malha_rz}
+\end{figure}
+
+A \autoref{fig:malha_rz} ilustra esquematicamente essa discretização. Na simulação real, os materiais alternam em pequenas células periódicas ao longo de $r$, e a malha é significativamente mais refinada; a figura mantém apenas alguns períodos para que as interfaces e a coloração por material permaneçam legíveis.
 
 No algoritmo implementado no arquivo principal \texttt{main.py}, a densidade de elementos radiais respeita de forma exata e proporcional as frações volumétricas elásticas de cada camada, definindo-se no script:
 
@@ -104,8 +111,7 @@ Dessa forma, o número total de elementos na direção radial ($N_r$, ou \texttt
   \label{eq:nz_mef_v3}
 \end{equation}
 
-\begin{verbatim}[language=Python, caption={Trecho de discretização espacial do domínio de parede do vaso (Implementado no script principal).}]
-# Trecho de discretização espacial do domínio de parede do vaso
+\begin{lstlisting}[language=Python, caption={Trecho de discretização espacial do domínio de parede do vaso (Implementado no script principal).}]
 nel1 = int(V1 * resolucao_malha)
 nel2 = int(V2 * resolucao_malha)
 nel_celula = nel1 + nel2
@@ -115,7 +121,7 @@ mesh = RectangleMesh(
     Point(R_int, 0.0), Point(R_ext, H),
     int(n_elements_r), int(n_elem_z)
 ) 
-\end{verbatim}
+\end{lstlisting}
 
 % TODO: Verificar se nel_celula pode ser removido pois é igual a resolucao_malha.s
 
@@ -203,7 +209,7 @@ No ambiente computacional FEniCS, o mapeamento espacial contínuo expresso pelas
 
 A classe customizada desenvolvida para este propósito, denominada \texttt{PeriodicProperty}, é estruturada em Python conforme a rotina real de cálculo implementada no script:
 
-\begin{verbatim}[language=Python, caption={Implementação da classe PeriodicProperty para mapeamento periódico das propriedades elásticas no FEniCS.}]
+\begin{lstlisting}[language=Python, caption={Implementação da classe PeriodicProperty para mapeamento periódico das propriedades elásticas no FEniCS.}]
 class PeriodicProperty(UserExpression):
     def __init__(self, val1, val2, interfaces, **kwargs):
         super().__init__(**kwargs)
@@ -223,14 +229,14 @@ class PeriodicProperty(UserExpression):
 
     def value_shape(self):
         return () # Retorna um escalar (campo de propriedades elásticas)
-\end{verbatim}
+\end{lstlisting}
 
 Durante a execução do solver, as instâncias de \texttt{PeriodicProperty} são utilizadas para construir os campos escalares do Módulo de Young e do Coeficiente de Poisson no domínio discreto, escrevendo-se:
 
-\begin{verbatim}[language=Python, caption={Instanciação dos campos de propriedades no script FEniCS.}]
+\begin{lstlisting}[language=Python, caption={Instanciação dos campos de propriedades no script FEniCS.}]
 E_func = PeriodicProperty(E1, E2, interfaces, degree=0)
 nu_func = PeriodicProperty(nu1, nu2, interfaces, degree=0)
-\end{verbatim}
+\end{lstlisting}
 
 Adota-se o parâmetro \texttt{degree=0} (interpolação constante por trecho) para garantir que a propriedade mude de forma abrupta e descontínua exatamente nas coordenadas das interfaces físicas, simulando com fidelidade a transição bimetálica real sem suavizações artificiais indesejadas.
 
@@ -259,13 +265,13 @@ O cilindro periódico analisado é composto pelo par metálico bimetálico forma
   \centering
   \caption{Propriedades elásticas, físicas e limites de resistência das fases constituintes do cilindro bimetálico conforme implementação no script de projeto.}
   \label{tab:propriedades_fases}
-  \begin{tabular}{l c c c}
+  \begin{tabular}{l c c}
     \hline
-    \textbf{Propriedade} & \textbf{Símbolo} & \textbf{Fase 1: Aço} & \textbf{Fase 2: Alumínio} \\ \hline
-    Módulo de Elasticidade & $E$ & $200 \, \text{GPa}$ ($2,0 \times 10^{11} \, \text{Pa}$) & $70 \, \text{GPa}$ ($7,0 \times 10^{10} \, \text{Pa}$) \\ \hline
-    Coeficiente de Poisson & $\nu$ & $0,30$ & $0,33$ \\ \hline
-    Densidade Volumétrica & $\rho$ & $7800 \, \text{kg/m}^3$ & $2700 \, \text{kg/m}^3$ \\ \hline
-    Limite de Escoamento & $\sigma_y$ & $260,0 \, \text{MPa}$ ($2,6 \times 10^8 \, \text{Pa}$) & $270,0 \, \text{MPa}$ ($2,7 \times 10^8 \, \text{Pa}$) \\ \hline
+    \textbf{Propriedade} & \textbf{Fase 1: Aço} & \textbf{Fase 2: Alumínio} \\ \hline
+    Módulo de Elasticidade &  $200 \, \text{GPa}$ ($2,0 \times 10^{11} \, \text{Pa}$) & $70 \, \text{GPa}$ ($7,0 \times 10^{10} \, \text{Pa}$) \\ \hline
+    Coeficiente de Poisson & $0,30$ & $0,33$ \\ \hline
+    Densidade Volumétrica & $7800 \, \text{kg/m}^3$ & $2700 \, \text{kg/m}^3$ \\ \hline
+    Limite de Escoamento & $260,0 \, \text{MPa}$ ($2,6 \times 10^8 \, \text{Pa}$) & $270,0 \, \text{MPa}$ ($2,7 \times 10^8 \, \text{Pa}$) \\ \hline
   \end{tabular}
 \end{table}
 

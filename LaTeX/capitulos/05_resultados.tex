@@ -68,22 +68,17 @@ Para a validação computacional, considerou-se um vaso de pressão cilíndrico 
   \label{tab:parametros_validacao_v3}
   \begin{tabular}{l c c}
     \hline
-    \textbf{Parâmetro} & \textbf{Símbolo} & \textbf{Valor Adotado (mm--N--MPa)} \\ \hline
-    Raio Interno & $R_{\text{int}}$ & $9,0 \, \text{mm}$ \\ \hline
-    Raio Externo & $R_{\text{ext}}$ & $11,0 \, \text{mm}$ \\ \hline
-    Espessura da Parede & $t$ & $2,0 \, \text{mm}$ \\ \hline
-    Altura do Domínio & $H_z$ & $2,0 \, \text{mm}$ \\ \hline
-    Módulo de Elasticidade & $E$ & $200 \, \text{GPa}$ ($2,0 \times 10^{5} \, \text{MPa}$) \\ \hline
-    Coeficiente de Poisson & $\nu$ & $0,30$ \\ \hline
-    Pressão Interna de Projeto & $p$ & $30 \, \text{MPa}$ ($30 \, \text{N/mm}^2$) \\ \hline
+    \textbf{Parâmetro} & \textbf{Valor Adotado (mm--N--MPa)} \\ \hline
+    Raio Interno & $9,0 \, \text{mm}$ \\ \hline
+    Raio Externo & $11,0 \, \text{mm}$ \\ \hline
+    Espessura da Parede & $2,0 \, \text{mm}$ \\ \hline
+    Altura do Domínio & $2,0 \, \text{mm}$ \\ \hline
+    Módulo de Elasticidade & $200 \, \text{GPa}$ ($2,0 \times 10^{5} \, \text{MPa}$) \\ \hline
+    Coeficiente de Poisson & $0,30$ \\ \hline
+    Pressão Interna de Projeto & $30 \, \text{MPa}$ ($30 \, \text{N/mm}^2$) \\ \hline
   \end{tabular}
 \end{table}
-\marginpar{\tiny 
-\begin{itemize}
-  \item Isso também é um quadro.
-  \item As propriedades mecânicas deveriam estar separadas por material.
-\end{itemize}
-}
+
 
 O domínio computacional axissimétrico bidimensional no plano $r-z$ foi representado por um retângulo de largura correspondente à espessura da parede do vaso ($2,0 \, \text{mm}$) e altura $H_z = 2,0 \, \text{mm}$. A discretização de elementos finitos estruturada utilizou elementos triangulares de Lagrange de grau 1 ($P_1$), aplicando-se refinamento de malha adequado ($N_r = 4.000$ elementos radiais e $N_z = 10$ axiais, resultando em $80.000$ elementos triangulares) para garantir total convergência numérica e independência de malha.
 
@@ -112,8 +107,6 @@ Adicionalmente, os perfis analíticos de tensão circunferencial de tração ($\
   \item Na face interna ($r = 9,0 \, \text{mm}$): $\sigma_{\theta\theta}(9,0) = 151,50 \, \text{MPa}$;
   \item Na face externa ($r = 11,0 \, \text{mm}$): $\sigma_{\theta\theta}(11,0) = 121,50 \, \text{MPa}$.
 \end{itemize}
-
-\marginpar{\tiny Incluir aqui a tabela comparativa}
 
 A comparação entre os valores obtidos numericamente via MEF ($P_1$) e as curvas geradas analiticamente pela solução clássica de Lamé demonstrou uma concordância excepcional, com desvio relativo nulo na ordem de precisão de máquina ($10^{-14}$). Na face interna do cilindro ($r = 9,0 \, \text{mm}$), onde ocorre o deslocamento máximo decorrente do pico de expansão radial por tração, o valor calculado pelo FEniCS coincide com precisão de seis casas decimais com a solução analítica.
 
@@ -280,11 +273,11 @@ Estes resultados numéricos validam plenamente a viabilidade estrutural do reser
   \label{tab:tensoes_r_int_r_ext}
   \begin{tabular}{l l c c c}
     \hline
-    \textbf{Coordenada} & \textbf{Material / Fase} & \textbf{Tensão Radial $\sigma_{rr}$} & \textbf{Tensão Hoop $\sigma_{\theta\theta}$} & \textbf{Von Mises $\sigma_{\text{VM}}$} \\ \hline
-    Parede Interna ($r=9,0 \, \text{mm}$) & Aço (Fase 1) & $-30,00 \, \text{MPa}$ & $231,33 \, \text{MPa}$ & $229,87 \, \text{MPa}$ \\ \hline
-    Parede Interna ($r=9,0 \, \text{mm}$) & Alumínio (Fase 2) & $-30,00 \, \text{MPa}$ & $72,51 \, \text{MPa}$ & $89,07 \, \text{MPa}$ \\ \hline
-    Parede Externa ($r=11,0 \, \text{mm}$) & Aço (Fase 1) & $0,00 \, \text{MPa}$ & $178,77 \, \text{MPa}$ & $158,89 \, \text{MPa}$ \\ \hline
-    Parede Externa ($r=11,0 \, \text{mm}$) & Alumínio (Fase 2) & $0,00 \, \text{MPa}$ & $63,90 \, \text{MPa}$ & $56,40 \, \text{MPa}$ \\ \hline
+    \textbf{Coordenada} & \textbf{Tensão Radial $\sigma_{rr}$} & \textbf{Tensão Hoop $\sigma_{\theta\theta}$} & \textbf{Von Mises $\sigma_{\text{VM}}$} \\ \hline
+    Parede Interna ($r=9,0 \, \text{mm}$) & $-30,00 \, \text{MPa}$ & $231,33 \, \text{MPa}$ & $229,87 \, \text{MPa}$ \\ \hline
+    Parede Interna ($r=9,0 \, \text{mm}$) & $-30,00 \, \text{MPa}$ & $72,51 \, \text{MPa}$ & $89,07 \, \text{MPa}$ \\ \hline
+    Parede Externa ($r=11,0 \, \text{mm}$) & $0,00 \, \text{MPa}$ & $178,77 \, \text{MPa}$ & $158,89 \, \text{MPa}$ \\ \hline
+    Parede Externa ($r=11,0 \, \text{mm}$) & $0,00 \, \text{MPa}$ & $63,90 \, \text{MPa}$ & $56,40 \, \text{MPa}$ \\ \hline
   \end{tabular}
 \end{table}
 
@@ -318,13 +311,13 @@ As simulações numéricas foram conduzidas para uma varredura paramétrica de p
   \label{tab:convergencia_erros}
   \begin{tabular}{c c c c c}
     \hline
-    \textbf{Células ($N_{\text{cel}}$)} & \textbf{Camadas ($N_{\text{cam}}$)} & \textbf{Espessura da célula $l$ ($\text{mm}$)} & \textbf{Erro Máximo $E_{L^\infty}$ ($\text{mm}$)} & \textbf{Erro Relativo $E_{L^2}$ (\%)} \\ \hline
-    $10$ & $20$ & $0,200$ & $5,7688 \times 10^{-5}$ & $0,4968$ \\ \hline
-    $20$ & $40$ & $0,100$ & $2,8951 \times 10^{-5}$ & $0,2493$ \\ \hline
-    $40$ & $80$ & $0,050$ & $1,4502 \times 10^{-5}$ & $0,1249$ \\ \hline
-    $80$ & $160$ & $0,025$ & $7,2574 \times 10^{-6}$ & $0,0625$ \\ \hline
-    $100$ & $200$ & $0,020$ & $5,8070 \times 10^{-6}$ & $0,0500$ \\ \hline
-    $200$ & $400$ & $0,010$ & $2,9044 \times 10^{-6}$ & $0,0250$ \\ \hline
+    \textbf{Células ($N_{\text{cel}}$)} & \textbf{Espessura da célula $l$ ($\text{mm}$)} & \textbf{Erro Máximo $E_{L^\infty}$ ($\text{mm}$)} & \textbf{Erro Relativo $E_{L^2}$ (\%)} \\ \hline
+    $10$ & $0,200$ & $5,7688 \times 10^{-5}$ & $0,4968$ \\ \hline
+    $20$ & $0,100$ & $2,8951 \times 10^{-5}$ & $0,2493$ \\ \hline
+    $40$ & $0,050$ & $1,4502 \times 10^{-5}$ & $0,1249$ \\ \hline
+    $80$  & $0,025$ & $7,2574 \times 10^{-6}$ & $0,0625$ \\ \hline
+    $100$ & $0,020$ & $5,8070 \times 10^{-6}$ & $0,0500$ \\ \hline
+    $200$ & $0,010$ & $2,9044 \times 10^{-6}$ & $0,0250$ \\ \hline
   \end{tabular}
 \end{table}
 
@@ -377,8 +370,6 @@ Como demonstrado pela Tabela~\ref{tab:convergencia_erros}, a aproximação elás
 \label{fig:bench_tempos}
 \end{figure}
 
-
-
 \section{Análise de Eficiência Mecânica e Resistência Específica}\label{sec:eficiencia_mecanica}
 
 A avaliação do desempenho de um vaso de pressão de alta performance para aplicações industriais e automotivas não deve limitar-se à análise isolada da capacidade de suporte de carga ou da tensão máxima admissível. Conforme enfatizado pela literatura clássica de materiais compósitos e estruturas de peso reduzido, o critério definidor de eficiência estrutural reside na avaliação do comportamento mecânico \textbf{normalizado por unidade de massa}, expressa através da \textbf{Resistência Específica} ($W_g = \sigma_y / \hat{\rho}$) e da \textbf{Rigidez Específica} ($K_g = \hat{E} / \hat{\rho}$).
@@ -416,19 +407,19 @@ Para comparar o aproveitamento mecânico da matéria-prima em cada configuraçã
 
 em que $\sigma_{y,k}$ é o limite de escoamento e $\sigma_{\text{VM},k}^{\text{máx}}$ a tensão equivalente de Von Mises máxima da fase $k$ sob a pressão de projeto $p$. A Tabela~\ref{tab:comparativo_eficiencia} apresenta o estudo comparativo das métricas de desempenho elástico, tensões de Von Mises máximas, fatores de segurança locais contra escoamento e massas lineares, e a Tabela~\ref{tab:indice_eficiencia_massa} consolida o índice $W_{\text{ef}}$ resultante para as três configurações de vaso de pressão sob estudo.
 
-\begin{quadro}[htbp]
+\begin{table}[htbp]
   \centering
   \caption{Estudo comparativo de eficiência estrutural, tensões equivalentes de Von Mises, fatores de segurança e alívio de massa sob pressão de projeto de $30 \, \text{MPa}$.}
   \label{tab:comparativo_eficiencia}
   \begin{tabular}{l c c c c}
     \hline
-    \textbf{Configuração Estrutural} & \textbf{Densidade ($\text{kg/m}^3$)} & \textbf{Massa Linear ($\text{kg/m}$)} & \textbf{Tensão $\sigma_{\text{VM}}^{\text{máx}}$ ($\text{MPa}$)} & \textbf{Fator de Segurança ($\text{FS}$)} \\ \hline
-    100\% Aço Carbono & $7800$ & $0,9802$ & $159,05$ & $2,51$ \\ \hline
-    100\% Liga de Alumínio & $2700$ & $0,3393$ & $158,53$ & $1,70$ \\ \hline
-    Bimetálico (Camada Aço) & $5250$ & $0,6597$ & $229,87$ & $1,74$ \\ \hline
-    Bimetálico (Camada Alumínio) & $5250$ & $0,6597$ & $89,07$ & $3,03$ \\ \hline
+    \textbf{Configuração Estrutural} & \textbf{Densidade ($\text{kg/m}^3$)} & \textbf{Tensão $\sigma_{\text{VM}}^{\text{máx}}$ ($\text{MPa}$)} & \textbf{Fator de Segurança ($\text{FS}$)} \\ \hline
+    100\% Aço Carbono & $7800$ & $159,05$ & $2,51$ \\ \hline
+    100\% Liga de Alumínio & $2700$ & $158,53$ & $1,70$ \\ \hline
+    Bimetálico (Camada Aço) & $5250$ & $229,87$ & $1,74$ \\ \hline
+    Bimetálico (Camada Alumínio) & $5250$ & $89,07$ & $3,03$ \\ \hline
   \end{tabular}
-\end{quadro}
+\end{table}
 
 \begin{table}[htbp]
   \centering
@@ -446,7 +437,9 @@ em que $\sigma_{y,k}$ é o limite de escoamento e $\sigma_{\text{VM},k}^{\text{m
 A análise rigorosa dos dados das Tabelas~\ref{tab:comparativo_eficiencia} e~\ref{tab:indice_eficiencia_massa} revela aspectos mecânicos de altíssimo valor técnico:
 
 1. \textbf{Eficiência de Suporte de Carga por Unidade de Massa:} o vaso puramente de aço apresenta $W_{\text{ef}}^{\text{aço}} = 75,45 / 0,9802 \approx 76,97 \, \text{MPa}\cdot\text{m/kg}$, enquanto a solução bimetálica multicamadas atinge $W_{\text{ef}}^{\text{bimet}} = 52,20 / 0,6597 \approx 79,13 \, \text{MPa}\cdot\text{m/kg}$, o que corresponde a um acréscimo de apenas $2,80\%$. O cilindro de alumínio puro, por sua vez, alcança $W_{\text{ef}}^{\text{alu}} = 150,59 \, \text{MPa}\cdot\text{m/kg}$, valor $90,3\%$ superior ao do composto. Esse ordenamento é consequência direta da razão resistência/densidade dos materiais empregados ($\sigma_y/\rho = 0,100 \, \text{MPa}\cdot\text{m}^3/\text{kg}$ para o alumínio contra $0,0513 \, \text{MPa}\cdot\text{m}^3/\text{kg}$ para o aço): quando o critério de mérito é exclusivamente a resistência específica, o alumínio monolítico é imbatível e a hibridização não o supera. Além disso, o $P_y$ do composto é governado pela camada de aço ($\text{FS} = 1,74$), de modo que o índice penaliza o bimetálico precisamente pelo mecanismo que ele foi projetado para explorar — a transferência de carga para a fase mais resistente. A vantagem da solução híbrida deve, portanto, ser avaliada em conjunto com a rigidez específica e com a elevação do fator de segurança da fase de alumínio, discutidas a seguir.
+
 2. \textbf{Distribuição Inteligente de Esforços:} Em um cilindro de alumínio puro sob $30 \, \text{MPa}$, a tensão de Von Mises de $158,53 \, \text{MPa}$ consome grande parte da capacidade do material, resultando em um fator de segurança modesto de $\text{FS} = 1,70$ frente ao seu limite de escoamento de $270 \, \text{MPa}$. Na estrutura bimetálica, as camadas de aço carbono (mais rígidas) puxam as tensões circunferenciais de tração para si ($\sigma_{\theta\theta}^{\text{aço}} = 231,33 \, \text{MPa}$), aliviando drasticamente a sobrecarga sobre o alumínio ($\sigma_{\theta\theta}^{\text{alumínio}} = 72,51 \, \text{MPa}$).
+
 3. \textbf{Elevação do Fator de Segurança do Alumínio:} Como consequência do efeito de "cinturamento" promovido pelas subcamadas de aço, o fator de segurança da fase de alumínio no composto eleva-se para \textbf{$\text{FS} = 3,03$} (um ganho de $78,2\%$ em relação ao alumínio puro), enquanto a camada de aço, que passa a concentrar a solicitação, opera com $\text{FS} = 1,74$ e passa a governar o limite elástico da configuração.
 
 \subsection{Rigidez Específica e Desempenho Global}

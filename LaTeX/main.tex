@@ -33,6 +33,10 @@
 \usepackage{listings}           % Listagem de códigos fonte
 \usepackage{booktabs}           % Tabelas de alta qualidade
 \usepackage{subcaption}        % Subfiguras
+\usepackage{makecell}
+\usepackage{xcolor}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+\usepackage[margin=1.5cm]{geometry}
 
 %---
 % Pacotes para display de programas
@@ -65,7 +69,21 @@
     showspaces=false,                
     showstringspaces=false,
     showtabs=false,                  
-    tabsize=2
+    tabsize=2,
+    extendedchars=true,             % Permite acentos dentro de lstlisting (UTF-8)
+    literate=
+      {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+      {é}{{\'e}}1 {ê}{{\^e}}1
+      {í}{{\'i}}1
+      {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
+      {ú}{{\'u}}1 {ü}{{\"u}}1
+      {ç}{{\c c}}1
+      {Á}{{\'A}}1 {À}{{\`A}}1 {Â}{{\^A}}1 {Ã}{{\~A}}1
+      {É}{{\'E}}1 {Ê}{{\^E}}1
+      {Í}{{\'I}}1
+      {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1
+      {Ú}{{\'U}}1 {Ü}{{\"U}}1
+      {Ç}{{\c C}}1
 }
 
 \lstset{style=mystyle}
@@ -80,7 +98,7 @@
 % ---
 \titulo{Análise de um tubo cilíndrico multicamadas por meio da homogeneização assintótica numérica e método dos elementos finitos}
 \autor{Luiz Gustavo da Silva Pereira}
-\local{Volta Redonda -- RJ}
+\local{Volta Redonda, RJ}
 \data{2026}
 \orientador{Prof. Dr. Weslley da Silva Assis}
 \instituicao{%
@@ -111,6 +129,44 @@
 }
 
 % ---
+% PADRÃO DAS REFERÊNCIAS A EQUAÇÕES: "Eq. (N)"
+% ---
+\renewcommand{\eqref}[1]{Eq.~(\ref{#1})}
+
+% ---
+% LISTAS DE SÍMBOLOS E DE ABREVIATURAS E SIGLAS
+% ---
+% Geradas automaticamente pelo pacote glossaries em modo noidx
+% (não requer makeglossaries nem makeindex).
+\usepackage[nopostdot,nonumberlist,section=none]{glossaries}
+\makenoidxglossaries
+\newglossary*{simbolos}{Lista de Símbolos}
+\newglossary*{siglas}{Lista de Abreviaturas e Siglas}
+\input{listas_simbolos_siglas}
+
+% Estilos das listas: duas colunas com largura fixa, alinhadas à margem
+% esquerda e sem as linhas em branco entre grupos do estilo long.
+\setlength{\glsdescwidth}{0.72\textwidth}
+\newglossarystyle{abntsiglas}{%
+  \setglossarystyle{long}%
+  \renewcommand*{\glsgroupskip}{}%
+  \renewenvironment{theglossary}%
+    {\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}%
+     \setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}%
+     \begin{longtable}{p{2.5cm}p{\glsdescwidth}}}%
+    {\end{longtable}}%
+}
+\newglossarystyle{abntsimbolos}{%
+  \setglossarystyle{long}%
+  \renewcommand*{\glsgroupskip}{}%
+  \renewenvironment{theglossary}%
+    {\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}%
+     \setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}%
+     \begin{longtable}{p{3.3cm}p{\glsdescwidth}}}%
+    {\end{longtable}}%
+}
+
+% ---
 % ESPAÇAMENTO ENTRE PARÁGRAFOS E LINHAS
 % ---
 \setlength{\parindent}{1.25cm}
@@ -128,7 +184,7 @@
 capitulos/01_introducao,
 capitulos/02_revisao_bibliografica,
 capitulos/03_1_equilibrio,
-%capitulos/03_2_homogeneizacao,
+capitulos/03_2_homogeneizacao,
 capitulos/04_mef,
 capitulos/05_resultados,
 capitulos/06_conclusao,
@@ -154,9 +210,29 @@ capitulos/06_conclusao,
 % ELEMENTOS PRÉ-TEXTUAIS
 % ----------------------------------------------------------
 
-% Capa e Folha de Rosto
-\imprimircapa
-\imprimirfolhaderosto
+% Capa e Folha de Rosto (template UFF)
+\input{capa}
+
+% Ficha Catalográfica (espaço reservado, verso da folha de rosto)
+\input{ficha_catalografica}
+
+% Folha de Aprovação (template UFF)
+\input{folha_aprovacao}
+
+% ---
+% DEDICATÓRIA
+% ---
+\input{dedicatoria}
+
+% ---
+% AGRADECIMENTOS
+% ---
+\input{agradecimentos}
+
+% ---
+% EPÍGRAFE
+% ---
+\input{epigrafe}
 
 % ---
 % RESUMO
@@ -200,6 +276,31 @@ capitulos/06_conclusao,
 \listoftables*
 \cleardoublepage
 
+% ---
+% LISTA DE ABREVIATURAS E SIGLAS
+% ---
+\cleardoublepage
+\pdfbookmark[0]{Lista de Abreviaturas e Siglas}{siglas}
+\chapter*{Lista de Abreviaturas e Siglas}
+\begingroup\SingleSpacing
+\printnoidxglossary[type=siglas,sort=def,style=abntsiglas]
+\endgroup
+
+% ---
+% LISTA DE SÍMBOLOS
+% ---
+\cleardoublepage
+\pdfbookmark[0]{Lista de Símbolos}{simbolos}
+\chapter*{Lista de Símbolos}
+\begingroup\SingleSpacing
+\printnoidxglossary[type=simbolos,sort=def,style=abntsimbolos]
+\endgroup
+% Registra todas as entradas para a lista (modo noidx): as referências
+% gravadas aqui são usadas na próxima compilação. Fica ao final da lista
+% para não introduzir uma linha extra no início das páginas.
+\glsaddall[types={siglas,simbolos}]
+\cleardoublepage
+
 % ----------------------------------------------------------
 % ELEMENTOS TEXTUAIS
 % ----------------------------------------------------------
@@ -209,13 +310,13 @@ capitulos/06_conclusao,
 \include{capitulos/01_introducao}
 
 % Revisão Bibliográfica
- \include{capitulos/02_revisao_bibliografica}
+\include{capitulos/02_revisao_bibliografica}
 
 % Formulação Matemática - Equilíbrio Elástico
 \include{capitulos/03_1_equilibrio}
 
 % Formulação Matemática - Homogeneização Assintótica
-% \include{capitulos/03_2_homogeneizacao}  % merged into 03_1_equilibrio
+%\include{capitulos/03_2_homogeneizacao}  % merged into 03_1_equilibrio
 
 % Método dos Elementos Finitos (MEF)
 \include{capitulos/04_mef}
@@ -234,4 +335,4 @@ capitulos/06_conclusao,
 % Referências bibliográficas
 \bibliography{bibliografia}
 
-\end{document}"
+\end{document}

@@ -77,6 +77,8 @@ pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
 ```
 
+
+
 ### Overleaf
 Upload da pasta `LaTeX/` e compilar normalmente.
 

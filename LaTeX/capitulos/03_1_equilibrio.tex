@@ -10,29 +10,27 @@ Assume-se que o cilindro opera sob regime de pequenas deformações elásticas l
 
 \subsection{Equações de Equilíbrio Geral em Coordenadas Cilíndricas}
 
-Para modelar o estado tridimensional de tensões em um cilindro, as equações diferenciais de equilíbrio, chamadas equações de cauchy \cite{lai2010continuum},  são expressas no sistema natural de coordenadas cilíndricas $(r, \theta, z)$. O divergente do tensor de tensões de Cauchy $\boldsymbol{\sigma}^\varepsilon$ possui componentes nas direções radial, circunferencial e axial dadas, respectivamente, por \cite{Sadd2009}:
-
-% VERIFY: Trecho 13 Verificado pelo autor
+Para modelar o estado tridimensional de tensões em um cilindro, a \eqref{eq:equilibrio_cauchy} deve ser expressa no sistema natural de coordenadas cilíndricas $(r, \theta, z)$. O divergente do tensor de tensões de Cauchy $\boldsymbol{\sigma}^\varepsilon$ possui componentes nas direções radial, circunferencial e axial dadas, respectivamente, por \cite{Sadd2009}:
 
 
 \begin{equation}
- (\nabla \cdot \boldsymbol{\sigma}^\varepsilon)_r = \frac{\partial \sigma_{rr}^\varepsilon}{\partial r} + \frac{1}{r} \frac{\partial \tau_{r\theta}^\varepsilon}{\partial \theta} + \frac{\partial \tau_{rz}^\varepsilon}{\partial z} + \frac{\sigma_{rr}^\varepsilon - \sigma_{\theta\theta}^\varepsilon}{r} + b_r = 0
+ (\nabla \cdot \boldsymbol{\sigma}^\varepsilon)_r = \frac{\partial \sigma_{rr}^\varepsilon}{\partial r} + \frac{1}{r} \frac{\partial \tau_{r\theta}^\varepsilon}{\partial \theta} + \frac{\partial \tau_{rz}^\varepsilon}{\partial z} + \frac{\sigma_{rr}^\varepsilon - \sigma_{\theta\theta}^\varepsilon}{r},
   \label{eq:equilibrium_3d_r}
 \end{equation}
 
 \begin{equation}
-  (\nabla \cdot \boldsymbol{\sigma}^\varepsilon)_\theta = \frac{\partial \tau_{r\theta}^\varepsilon}{\partial r} + \frac{1}{r} \frac{\partial \sigma_{\theta\theta}^\varepsilon}{\partial \theta} + \frac{\partial \tau_{\theta z}^\varepsilon}{\partial z} + \frac{2 \tau_{r\theta}^\varepsilon}{r} + b_\theta = 0
+  (\nabla \cdot \boldsymbol{\sigma}^\varepsilon)_\theta = \frac{\partial \tau_{r\theta}^\varepsilon}{\partial r} + \frac{1}{r} \frac{\partial \sigma_{\theta\theta}^\varepsilon}{\partial \theta} + \frac{\partial \tau_{\theta z}^\varepsilon}{\partial z} + \frac{2 \tau_{r\theta}^\varepsilon}{r},
   \label{eq:equilibrium_3d_theta}
 \end{equation}
 
 \begin{equation}
-  (\nabla \cdot \boldsymbol{\sigma}^\varepsilon)_z = \frac{\partial \tau_{rz}^\varepsilon}{\partial r} + \frac{1}{r} \frac{\partial \tau_{\theta z}^\varepsilon}{\partial \theta} + \frac{\partial \sigma_{zz}^\varepsilon}{\partial z} + \frac{\tau_{rz}^\varepsilon}{r} + b_z = 0
+  (\nabla \cdot \boldsymbol{\sigma}^\varepsilon)_z = \frac{\partial \tau_{rz}^\varepsilon}{\partial r} + \frac{1}{r} \frac{\partial \tau_{\theta z}^\varepsilon}{\partial \theta} + \frac{\partial \sigma_{zz}^\varepsilon}{\partial z} + \frac{\tau_{rz}^\varepsilon}{r}.
   \label{eq:equilibrium_3d_z}
 \end{equation}
 
 % VERIFY: Trecho 18-31 Verificado pelo autor
 
-onde o sobrescrito $\epsilon$ denota que as variáveis físicas variam na escala microscópica rápida induzida pela heterogeneidade periódica do material, descrita localmente pela variável rápida $\mathbf{y} = \mathbf{r}/\epsilon$  \cite{bakhvalov1989}.
+onde o sobrescrito $\varepsilon$ denota que as variáveis físicas variam na escala microscópica rápida induzida pela heterogeneidade periódica do material, descrita localmente pela variável rápida $\mathbf{y} = \mathbf{r}/\epsilon$  \cite{bakhvalov1989}.
 
 % VERIFY: Trecho 35 Verificado pelo autor
 
@@ -44,27 +42,27 @@ Devido à simetria de revolução da estrutura cilíndrica e à natureza uniform
 
 1. \textbf{Invariância Circunferencial:} Nenhuma propriedade física ou campo mecânico varia ao longo do ângulo $\theta$, o que anula todas as derivadas parciais nesta direção \cite{Sadd2009}:
 \begin{equation}
-  \frac{\partial(\cdot)}{\partial \theta} = 0
+  \frac{\partial(\cdot)}{\partial \theta} = 0.
   \label{eq:axisymmetry_deriv}
 \end{equation}
 
 2. \textbf{Ausência de Torção:} Na ausência de carregamentos torsoriais aplicados às extremidades do cilindro, as componentes de deslocamento tangencial $u_\theta$ e as tensões de cisalhamento associadas a esse plano são nulas \cite{Sadd2009}:
 \begin{equation}
-  \tau_{r\theta}^\varepsilon = \tau_{\theta z}^\varepsilon = 0
+  \tau_{r\theta}^\varepsilon = \tau_{\theta z}^\varepsilon = 0.
   \label{eq:axisymmetry_shear}
 \end{equation}
 
-Substituindo as \eqref{eq:axisymmetry_deriv} e \eqref{eq:axisymmetry_shear} nas equações gerais, a equação de equilíbrio na direção circunferencial (\eqref{eq:equilibrium_3d_theta}) é identicamente satisfeita ($0 = 0$). As componentes radial e axial simplificam-se para \cite{Timoshenko_1951}:
+Substituindo as \eqref{eq:axisymmetry_deriv} e \eqref{eq:axisymmetry_shear} nas equações gerais, a equação de equilíbrio na direção circunferencial \eqref{eq:equilibrium_3d_theta} é identicamente satisfeita ($0 = 0$). As componentes radial e axial simplificam-se para \cite{Timoshenko_1951}:
 
 % VERIFY: Trecho 45-57 Verificado pelo autor
 
 \begin{equation}
-  \frac{\partial \sigma_{rr}^\varepsilon}{\partial r} + \frac{\partial \tau_{rz}^\varepsilon}{\partial z} + \frac{\sigma_{rr}^\varepsilon - \sigma_{\theta\theta}^\varepsilon}{r} + b_r = 0
+  \frac{\partial \sigma_{rr}^\varepsilon}{\partial r} + \frac{\partial \tau_{rz}^\varepsilon}{\partial z} + \frac{\sigma_{rr}^\varepsilon - \sigma_{\theta\theta}^\varepsilon}{r} + b_r = 0,
   \label{eq:equilibrium_axi_r}
 \end{equation}
 
 \begin{equation}
-  \frac{\partial \tau_{rz}^\varepsilon}{\partial r} + \frac{\partial \sigma_{zz}^\varepsilon}{\partial z} + \frac{\tau_{rz}^\varepsilon}{r} + b_z = 0
+  \frac{\partial \tau_{rz}^\varepsilon}{\partial r} + \frac{\partial \sigma_{zz}^\varepsilon}{\partial z} + \frac{\tau_{rz}^\varepsilon}{r} + b_z = 0.
   \label{eq:equilibrium_axi_z}
 \end{equation}
 
@@ -79,7 +77,7 @@ Voigt
     \sigma_{\theta\theta}^\varepsilon \\
     \sigma_{zz}^\varepsilon \\
     \tau_{rz}^\varepsilon
-  \end{bmatrix}
+  \end{bmatrix}.
   \label{eq:voigt_stress_axi}
 \end{equation}
 
@@ -92,12 +90,12 @@ As componentes do tensor de deformações infinitesimais $\mathbf{\epsilon}^\var
 % MODIFY: Modifiquei toda chamada à ^\epsilon do documento para ^\varepsilon. 
 
 \begin{equation}
-  \epsilon_{rr}^\varepsilon = \frac{\partial u_r^\varepsilon}{\partial r}, \quad \epsilon_{\theta\theta}^\varepsilon = \frac{u_r^\varepsilon}{r}, \quad \epsilon_{zz}^\varepsilon = \frac{\partial u_z^\varepsilon}{\partial z}
+  \epsilon_{rr}^\varepsilon = \frac{\partial u_r^\varepsilon}{\partial r}, \quad \epsilon_{\theta\theta}^\varepsilon = \frac{u_r^\varepsilon}{r}, \quad \epsilon_{zz}^\varepsilon = \frac{\partial u_z^\varepsilon}{\partial z},
   \label{eq:strains_normal}
 \end{equation}
 
 \begin{equation}
-  \gamma_{rz}^\varepsilon = 2\epsilon_{rz}^\varepsilon = \frac{\partial u_r^\varepsilon}{\partial z} + \frac{\partial u_z^\varepsilon}{\partial r}
+  \gamma_{rz}^\varepsilon = 2\epsilon_{rz}^\varepsilon = \frac{\partial u_r^\varepsilon}{\partial z} + \frac{\partial u_z^\varepsilon}{\partial r}.
   \label{eq:strain_shear}
 \end{equation}
 
@@ -105,29 +103,29 @@ Para viabilizar a resolução analítica e reduzir o problema elástico bidimens
 
 1. \textbf{Uniformidade Axial:} Assume-se que a geometria do cilindro e o carregamento de pressão são constantes ao longo do eixo axial $z$, o que implica que o deslocamento radial $u_r^\varepsilon$ independe da coordenada $z$:
 \begin{equation}
-  \frac{\partial u_r^\varepsilon}{\partial z} = 0
+  \frac{\partial u_r^\varepsilon}{\partial z} = 0.
   \label{eq:plane_strain_ur}
 \end{equation}
 
 2. \textbf{Preservação de Seções Planas:} Postula-se que as seções transversais ao eixo longitudinal permanecem planas após a deformação. Logo, o deslocamento axial $u_z^\varepsilon$ varia no máximo linearmente com a coordenada $z$, resultando em uma deformação axial constante ($\epsilon_{zz}^\varepsilon = \epsilon_0$) e independente do raio $r$:
 \begin{equation}
-  \frac{\partial u_z^\varepsilon}{\partial r} = 0
+  \frac{\partial u_z^\varepsilon}{\partial r} = 0.
   \label{eq:plane_strain_uz}
 \end{equation}
 
-Substituindo as \eqref{eq:plane_strain_ur} e \eqref{eq:plane_strain_uz} na equação de deformação por cisalhamento (\eqref{eq:strain_shear}), conclui-se que o cisalhamento transversal é identicamente nulo em todo o domínio \cite{Timoshenko_1951}:
+Substituindo as \eqref{eq:plane_strain_ur} e \eqref{eq:plane_strain_uz} na equação de deformação por cisalhamento \eqref{eq:strain_shear}, conclui-se que o cisalhamento transversal é identicamente nulo em todo o domínio \cite{Timoshenko_1951}:
 
 \begin{equation}
-  \gamma_{rz}^\varepsilon = 0 + 0 = 0
+  \gamma_{rz}^\varepsilon = 0 + 0 = 0.
   \label{eq:shear_zero}
 \end{equation}
 
 %CHECK: Trecho 94-123 verificado pelo autor 
 
-Pela Lei de Hooke para meios isotrópicos locais, a anulação da deformação cisalhante transversal implica diretamente na anulação da tensão de cisalhamento ($\tau_{rz}^\varepsilon = 0$) \cite{Timoshenko_1951}. Sob essas premissas cinemáticas, e assumindo a ausência de forças de corpo ($b_r = 0$), a equação de equilíbrio radial (\eqref{eq:equilibrium_axi_r}) simplifica-se para a sua forma final escalar unidimensional ordinária \cite{Timoshenko_1951}:
+Pela Lei de Hooke para meios isotrópicos locais, a anulação da deformação cisalhante transversal implica diretamente na anulação da tensão de cisalhamento ($\tau_{rz}^\varepsilon = 0$) \cite{Timoshenko_1951}. Sob essas premissas cinemáticas, e assumindo a ausência de forças de corpo ($b_r = 0$), a equação de equilíbrio radial \eqref{eq:equilibrium_axi_r} simplifica-se para a sua forma final escalar unidimensional ordinária \cite{Timoshenko_1951}:
 
 \begin{equation}
-  \frac{d \sigma_{rr}^\varepsilon(r)}{d r} + \frac{\sigma_{rr}^\varepsilon(r) - \sigma_{\theta\theta}^\varepsilon(r)}{r} = 0
+  \frac{d \sigma_{rr}^\varepsilon(r)}{d r} + \frac{\sigma_{rr}^\varepsilon(r) - \sigma_{\theta\theta}^\varepsilon(r)}{r} = 0.
   \label{eq:equilibrium_radial_1d}
 \end{equation}
 
@@ -138,7 +136,7 @@ Pela Lei de Hooke para meios isotrópicos locais, a anulação da deformação c
 Para cada camada homogênea constituinte do vaso de pressão (fases aço e alumínio), assume-se um comportamento elástico linear regido pela Lei de Hooke \cite{Sadd2009}:
 
 \begin{equation}
-  \mathbf{\sigma}^\varepsilon (r) = \mathbf{\mathcal{C}}^\varepsilon (r) : \mathbf{\epsilon}^\varepsilon (r)
+  \mathbf{\sigma}^\varepsilon (r) = \mathbf{\mathcal{C}}^\varepsilon (r) : \mathbf{\epsilon}^\varepsilon (r),
   \label{eq:hooke_tensor_local}
 \end{equation}
 
@@ -158,7 +156,7 @@ onde $\mathbf{\mathcal{C}}^\varepsilon (r)$ é o tensor de elasticidade local de
   \begin{bmatrix}
     d u_r^\varepsilon / d r \\
     u_r^\varepsilon / r
-  \end{bmatrix}
+  \end{bmatrix}.
   \label{eq:voigt_hooke_radial}
 \end{equation}
 
@@ -167,12 +165,12 @@ onde $\mathbf{\mathcal{C}}^\varepsilon (r)$ é o tensor de elasticidade local de
 As constantes elásticas locais da matriz de rigidez relacionam-se com as constantes de Lamé do material por \cite{Timoshenko_1951}:
 
 \begin{equation}
-  \mathcal{C}_{11}^\varepsilon (r) = \lambda^\varepsilon (r) + 2 \mu^\varepsilon (r) = \frac{E^\varepsilon (r) (1 - \nu^\varepsilon (r))}{(1 + \nu^\varepsilon (r))(1 - 2 \nu^\varepsilon (r))}
+  \mathcal{C}_{11}^\varepsilon (r) = \lambda^\varepsilon (r) + 2 \mu^\varepsilon (r) = \frac{E^\varepsilon (r) (1 - \nu^\varepsilon (r))}{(1 + \nu^\varepsilon (r))(1 - 2 \nu^\varepsilon (r))},
   \label{eq:c11_lame}
 \end{equation}
 
 \begin{equation}
-  \mathcal{C}_{12}^\varepsilon (r) = \lambda^\varepsilon (r) = \frac{E^\varepsilon (r) \nu^\varepsilon (r)}{(1 + \nu^\varepsilon (r))(1 - 2 \nu^\varepsilon (r))}
+  \mathcal{C}_{12}^\varepsilon (r) = \lambda^\varepsilon (r) = \frac{E^\varepsilon (r) \nu^\varepsilon (r)}{(1 + \nu^\varepsilon (r))(1 - 2 \nu^\varepsilon (r))},
   \label{eq:c12_lame}
 \end{equation}
 
@@ -182,52 +180,54 @@ onde $E^\varepsilon (r)$ representa o módulo de Young e $\nu^\varepsilon (r)$ o
 
 \subsection{Equação Governante do Deslocamento Radial e Condições de Contorno} \label{subsec:equacao_governante}
 
-Substituindo a Lei de Hooke (\eqref{eq:voigt_hooke_radial}) de volta na equação de equilíbrio radial escalar (\eqref{eq:equilibrium_radial_1d}), obtém-se a equação diferencial ordinária de segunda ordem que governa o deslocamento radial $u^\varepsilon (r)$ \cite{Timoshenko_1951}:
+Substituindo a Lei de Hooke \eqref{eq:voigt_hooke_radial} de volta na equação de equilíbrio radial escalar \eqref{eq:equilibrium_radial_1d}, obtém-se a equação diferencial ordinária de segunda ordem que governa o deslocamento radial $u^\varepsilon (r)$ \cite{Timoshenko_1951}:
 
 \begin{equation}
-  \mathcal{C}_{11}^\varepsilon (r) \frac{d^2 u_r^\varepsilon(r)}{d r^2} + \left[ \frac{\mathcal{C}_{11}^\varepsilon (r)}{r} + \frac{d \mathcal{C}_{11}^\varepsilon (r)}{d r} \right] \frac{d u_r^\varepsilon(r)}{d r} + \left[ \frac{1}{r} \frac{d \mathcal{C}_{12}^\varepsilon (r)}{d r} - \frac{\mathcal{C}_{11}^\varepsilon (r)}{r^2} \right] u_r^\varepsilon(r) = 0
+  \mathcal{C}_{11}^\varepsilon (r) \frac{d^2 u_r^\varepsilon(r)}{d r^2} + \left[ \frac{\mathcal{C}_{11}^\varepsilon (r)}{r} + \frac{d \mathcal{C}_{11}^\varepsilon (r)}{d r} \right] \frac{d u_r^\varepsilon(r)}{d r} + \left[ \frac{1}{r} \frac{d \mathcal{C}_{12}^\varepsilon (r)}{d r} - \frac{\mathcal{C}_{11}^\varepsilon (r)}{r^2} \right] u_r^\varepsilon(r) = 0.
   \label{eq:ode_governing_radial}
 \end{equation}
 
 Para completar o Problema de Valor de Contorno (PVC), as condições mecânicas de Neumann (pressão constante prescrita na parede interna $r = r_i$ e parede livre de tensões na parede externa $r = r_e$) são impostas como \cite{Sadd2009}:
 
 \begin{equation}
-  \sigma_{rr}^\varepsilon (r_i) = \mathcal{C}_{11}^\varepsilon (r_i) \left. \frac{d u_r^\varepsilon}{d r} \right|_{(r_i)} + \mathcal{C}_{12}^\varepsilon (r_i) \frac{u_r^\varepsilon (r_i)}{r_i} = -p
+  \sigma_{rr}^\varepsilon (r_i) = \mathcal{C}_{11}^\varepsilon (r_i) \left. \frac{d u_r^\varepsilon}{d r} \right|_{(r_i)} + \mathcal{C}_{12}^\varepsilon (r_i) \frac{u_r^\varepsilon (r_i)}{r_i} = -p,
   \label{eq:bc_radial_inner}
 \end{equation}
 
 \begin{equation}
-  \sigma_{rr}^\varepsilon (r_e) = \mathcal{C}_{11}^\varepsilon (r_e) \left. \frac{d u_r^\varepsilon}{d r} \right|_{(r_e)} + \mathcal{C}_{12}^\varepsilon (r_e) \frac{u_r^\varepsilon (r_e)}{r_e} = 0
+  \sigma_{rr}^\varepsilon (r_e) = \mathcal{C}_{11}^\varepsilon (r_e) \left. \frac{d u_r^\varepsilon}{d r} \right|_{(r_e)} + \mathcal{C}_{12}^\varepsilon (r_e) \frac{u_r^\varepsilon (r_e)}{r_e} = 0,
   \label{eq:bc_radial_outer}
 \end{equation}
 
-onde $p$ representa a pressão manométrica interna atuando no vaso \cite{Sadd2009}. A \eqref{eq:ode_governing_radial} associada às condições de contorno de Neumann (\eqref{eq:bc_radial_inner} e \eqref{eq:bc_radial_outer}) constitui o sistema físico-matemático original completo ao qual o Método de Homogeneização Assintótica (MHA) será aplicado para obter as propriedades efetivas equivalentes do cilindro \cite{Timoshenko_1951}.
+onde $p$ representa a pressão manométrica interna atuando no vaso \cite{Sadd2009}. A \eqref{eq:ode_governing_radial} associada às condições de contorno de Neumann \eqref{eq:bc_radial_inner} e \eqref{eq:bc_radial_outer} constitui o sistema físico-matemático original completo ao qual o Método de Homogeneização Assintótica (MHA) será aplicado para obter as propriedades efetivas equivalentes do cilindro \cite{Timoshenko_1951}.
 
 % CHECK: Trecho 183-206 verificado pelo autor
 
 \section{O Formalismo do Método de Homogeneização Assintótica (MHA) no Cilindro}\label{subsec:formalismo_mha}
 
-Este formalismo complementa a fundamentacao teorica apresentada no Capítulo 2 (Secao 2.4), onde os limites classicos de Voigt e Reuss e a formulacao de Backus para meios estratificados sao discutidos.
+Este formalismo complementa a fundamentacao teorica apresentada no Capítulo 2 (Seção 2.4), onde os limites classicos de Voigt e Reuss e a formulacao de Backus para meios estratificados sao discutidos.
 
 A modelagem mecânica de cilindros de parede grossa compostos por múltiplos períodos de camadas concêntricas alternadas (aço e alumínio) é resolvida analiticamente por meio do Método de Homogeneização Assintótica (MHA). Este método permite desacoplar a resposta global do vaso de pressão dos gradientes de tensão microscópicos altamente oscilatórios de interface em interface, tratando as equações diferenciais parciais com coeficientes rapidamente oscilantes de forma rigorosa e sistemática \cite{bakhvalov1989}.
 
 \subsection{Separação de Escalas e Operadores de Derivada}
 
-Considere a espessura total do cilindro de parede grossa como a escala característica macroscópica global do domínio, denotada por $L = R_{\text{ext}} - R_{\text{int}}$. Introduz-se a escala geométrica local do período elementar, denotada por $l$, representando a espessura radial de uma única célula unitária. O princípio fundamental do MHA apoia-se na existência de um parâmetro adimensional pequeno $\epsilon$, que define a separação entre as escalas macroscópicas e microscópicas do meio heterogêneo \cite{bakhvalov1989}:
+Considere a espessura total do cilindro de parede grossa como a escala característica macroscópica global do domínio, denotada por $L = R_{\text{ext}} - R_{\text{int}}$. Introduz-se a escala geométrica local do período elementar, denotada por $l$, representando a espessura radial de uma única célula unitária. O princípio fundamental do MHA apoia-se na existência de um parâmetro adimensional pequeno $\varepsilon$, que define a separação entre as escalas macroscópicas e microscópicas do meio heterogêneo \cite{bakhvalov1989}:
 
 % MODIFY: Retirei o termo "lamelas" pois não sei o que significa.
 % ADD: Adicionei um esclarecimeento do que $l$ representaria geometricamente, que seria a espessura da célula unitária, na minha concepção. 
 
 \begin{equation}
-  \epsilon = \frac{l}{L} \ll 1.
+  \varepsilon = \frac{l}{L} \ll 1.
   \label{eq:epsilon_scale}
 \end{equation}
 
 % TODO: Remover repetição da definição de $\varepsilon$ e da SAF
 
 Com base nesta separação física de escalas, definem-se duas coordenadas espaciais independentes para mapear o cilindro de parede grossa \cite{bakhvalov1989}:
+
 1. \textbf{Variável Lenta ou Macroscópica ($r$):} Descreve o comportamento global, o carregamento de pressão externa e os gradientes suaves de deslocamento do vaso.
-2. \textbf{Variável Rápida ou Microscópica ($y$):} Definida como $y = r/\epsilon$, mapeia o comportamento localizado no nível da célula unitária periódica $Y = [0, 1]$. O coeficiente elástico do material heterogêneo passa a ser uma função puramente dependente de $y$, isto é, $\mathcal{C}_{ij}(y)$ \cite{bakhvalov1989}.
+
+2. \textbf{Variável Rápida ou Microscópica ($y$):} Definida como $y = r/\varepsilon$, mapeia o comportamento localizado no nível da célula unitária periódica $Y = [0, 1]$. O coeficiente elástico do material heterogêneo passa a ser uma função puramente dependente de $y$, isto é, $\mathcal{C}_{ij}(y)$ \cite{bakhvalov1989}.
 
 Por consequência da introdução das variáveis independentes $r$ e $y$, o operador de derivada total em relação ao raio $r$ é modificado por meio da aplicação rigorosa da regra da cadeia, dividindo-se em duas parcelas de escalas distintas \cite{bakhvalov1989}:
 
@@ -275,24 +275,24 @@ Substituindo a SAF dada pela \eqref{eq:saf_u} e aplicando a regra da derivada da
 Substituindo estas deformações na Lei de Hooke para o cilindro axissimétrico em coordenadas curvilíneas, o tensor de tensões oscilatório é decomposto em potências hierárquicas de $\epsilon$ \cite{bakhvalov1989}:
 
 \begin{equation}
-  \sigma_r^\varepsilon = \sigma_r^0 + \epsilon \sigma_r^1 + O(\epsilon^2).
+  \sigma_r^\varepsilon = \sigma_r^0 + \epsilon \sigma_r^1 + O(\epsilon^2),
   \label{eq:stress_r_exp}
 \end{equation}
 
 \begin{equation}
-  \sigma_\theta^\varepsilon = \sigma_\theta^0 + \epsilon \sigma_\theta^1 + O(\epsilon^2),
+  \sigma_\theta^\varepsilon = \sigma_\theta^0 + \epsilon \sigma_\theta^1 + O(\epsilon^2).
   \label{eq:stress_theta_exp}
 \end{equation}
 
 onde os termos dominantes de tensão de ordem zero ($\sigma^0$) são expressos em termos dos campos de deslocamento da SAF como \cite{bakhvalov1989}:
 
 \begin{equation}
-  \sigma_r^0 (r, y) = \mathcal{C}_{11}(y) \left( \frac{\partial u_0}{\partial r} + \frac{\partial u_1}{\partial y} \right) + \mathcal{C}_{12}(y) \frac{u_0}{r}.
+  \sigma_r^0 (r, y) = \mathcal{C}_{11}(y) \left( \frac{\partial u_0}{\partial r} + \frac{\partial u_1}{\partial y} \right) + \mathcal{C}_{12}(y) \frac{u_0}{r},
   \label{eq:stress_r_zero}
 \end{equation}
 
 \begin{equation}
-  \sigma_\theta^0 (r, y) = \mathcal{C}_{12}(y) \left( \frac{\partial u_0}{\partial r} + \frac{\partial u_1}{\partial y} \right) + \mathcal{C}_{22}(y) \frac{u_0}{r}
+  \sigma_\theta^0 (r, y) = \mathcal{C}_{12}(y) \left( \frac{\partial u_0}{\partial r} + \frac{\partial u_1}{\partial y} \right) + \mathcal{C}_{22}(y) \frac{u_0}{r}.
   \label{eq:stress_theta_zero}
 \end{equation}
 
@@ -301,14 +301,14 @@ onde os termos dominantes de tensão de ordem zero ($\sigma^0$) são expressos e
 A equação forte de equilíbrio mecânico radial axissimétrico para o cilindro microperiódico, na ausência de forças de corpo, é dada por \cite{bakhvalov1989}:
 
 \begin{equation}
-  \frac{d \sigma_r^\varepsilon}{d r} + \frac{\sigma_r^\varepsilon - \sigma_\theta^\varepsilon}{r} = 0
+  \frac{d \sigma_r^\varepsilon}{d r} + \frac{\sigma_r^\varepsilon - \sigma_\theta^\varepsilon}{r} = 0.
   \label{eq:equil_original}
 \end{equation}
 
 Substituindo a expansão do tensor de tensões dado pelas \eqref{eq:stress_r_exp} e \eqref{eq:stress_theta_exp} na \eqref{eq:equil_original}, e aplicando o operador diferencial espacial modificado, temos:
 
 \begin{equation}
-  \left( \frac{\partial}{\partial r} + \frac{1}{\epsilon} \frac{\partial}{\partial y} \right) (\sigma_r^0 + \epsilon \sigma_r^1 + O(\epsilon^2)) + \frac{(\sigma_r^0 - \sigma_\theta^0) + \epsilon (\sigma_r^1 - \sigma_\theta^1) + O(\epsilon^2)}{r} = 0
+  \left( \frac{\partial}{\partial r} + \frac{1}{\epsilon} \frac{\partial}{\partial y} \right) (\sigma_r^0 + \epsilon \sigma_r^1 + O(\epsilon^2)) + \frac{(\sigma_r^0 - \sigma_\theta^0) + \epsilon (\sigma_r^1 - \sigma_\theta^1) + O(\epsilon^2)}{r} = 0.
   \label{eq:equil_substituted}
 \end{equation}
 
@@ -316,13 +316,13 @@ Agrupando e organizando os termos da \eqref{eq:equil_substituted} em potências 
 
 1. \textbf{Ordem $O(\epsilon^{-1})$:}
 \begin{equation}
-  \frac{\partial \sigma_r^0}{\partial y} = 0
+  \frac{\partial \sigma_r^0}{\partial y} = 0.
   \label{eq:order_minus_1}
 \end{equation}
 
 2. \textbf{Ordem $O(\epsilon^0)$:}
 \begin{equation}
-  \frac{\partial \sigma_r^0}{\partial r} + \frac{\partial \sigma_r^1}{\partial y} + \frac{\sigma_r^0 - \sigma_\theta^0}{r} = 0
+  \frac{\partial \sigma_r^0}{\partial r} + \frac{\partial \sigma_r^1}{\partial y} + \frac{\sigma_r^0 - \sigma_\theta^0}{r} = 0.
   \label{eq:order_zero}
 \end{equation}
 
@@ -333,14 +333,14 @@ A equação de ordem $O(\epsilon^{-1})$ dada pela \eqref{eq:order_minus_1} impõ
 Substituindo a definição da tensão de ordem zero dada pela \eqref{eq:stress_r_zero} na equação governante microscópica dada pela \eqref{eq:order_minus_1}, obtém-se \cite{bakhvalov1989}:
 
 \begin{equation}
-  \frac{\partial}{\partial y} \left[ \mathcal{C}_{11}(y) \left( \frac{\partial u_0}{\partial r} + \frac{\partial u_1}{\partial y} \right) + \mathcal{C}_{12}(y) \frac{u_0}{r} \right] = 0
+  \frac{\partial}{\partial y} \left[ \mathcal{C}_{11}(y) \left( \frac{\partial u_0}{\partial r} + \frac{\partial u_1}{\partial y} \right) + \mathcal{C}_{12}(y) \frac{u_0}{r} \right] = 0.
   \label{eq:order_minus_1_full}
 \end{equation}
 
 Para solucionar a equação diferencial parcial \eqref{eq:order_minus_1_full}, adota-se a técnica de separação de variáveis de homogeneização. Postula-se que o termo de perturbação de primeira ordem $u_1(r, y)$ é expresso pela combinação linear dos gradientes de deformação macroscópica dominantes multiplicados por funções auxiliares locais dependentes unicamente de $y$ \cite{bakhvalov1989}:
 
 \begin{equation}
-  u_1(r, y) = \chi^{(1)}(y) \frac{\partial u_0}{\partial r} + \chi^{(2)}(y) \frac{u_0}{r}
+  u_1(r, y) = \chi^{(1)}(y) \frac{\partial u_0}{\partial r} + \chi^{(2)}(y) \frac{u_0}{r},
   \label{eq:separable_u1}
 \end{equation}
 
@@ -349,19 +349,19 @@ onde as funções $\chi^{(1)}(y)$ e $\chi^{(2)}(y)$ são conhecidas como as \tex
 Substituindo a expressão separável da \eqref{eq:separable_u1} de volta na equação diferencial radial de microescala da \eqref{eq:order_minus_1_full}, e isolando os termos em evidência das deformações macroscópicas independentes de $y$ ($\partial_r u_0$ e $u_0/r$), chegamos a:
 
 \begin{equation}
-  \left[ \frac{d}{d y} \left( \mathcal{C}_{11}(y) \frac{d \chi^{(1)}(y)}{d y} + \mathcal{C}_{11}(y) \right) \right] \frac{\partial u_0}{\partial r} + \left[ \frac{d}{d y} \left( \mathcal{C}_{11}(y) \frac{d \chi^{(2)}(y)}{d y} + \mathcal{C}_{12}(y) \right) \right] \frac{u_0}{r} = 0
+  \left[ \frac{d}{d y} \left( \mathcal{C}_{11}(y) \frac{d \chi^{(1)}(y)}{d y} + \mathcal{C}_{11}(y) \right) \right] \frac{\partial u_0}{\partial r} + \left[ \frac{d}{d y} \left( \mathcal{C}_{11}(y) \frac{d \chi^{(2)}(y)}{d y} + \mathcal{C}_{12}(y) \right) \right] \frac{u_0}{r} = 0.
   \label{eq:local_derivation}
 \end{equation}
 
 Dado que a relação em \eqref{eq:local_derivation} deve ser satisfeita de forma idêntica para quaisquer estados arbitrários de carregamento e gradientes macroscópicos de deformação do vaso de pressão ($\partial_r u_0 \neq 0$ e $u_0 \neq 0$), os coeficientes que acompanham estes termos devem anular-se individualmente. Isso isola o conjunto de equações diferenciais ordinárias de segunda ordem que constituem o \textbf{Problema Local de Célula} no domínio $Y = [0, 1]$ \cite{bakhvalov1989}:
 
 \begin{equation}
-  \frac{d}{d y} \left[ \mathcal{C}_{11}(y) \left( \frac{d \chi^{(1)}(y)}{d y} + 1 \right) \right] = 0
+  \frac{d}{d y} \left[ \mathcal{C}_{11}(y) \left( \frac{d \chi^{(1)}(y)}{d y} + 1 \right) \right] = 0,
   \label{eq:local_eq1}
 \end{equation}
 
 \begin{equation}
-  \frac{d}{d y} \left[ \mathcal{C}_{11}(y) \frac{d \chi^{(2)}(y)}{d y} + \mathcal{C}_{12}(y) \right] = 0
+  \frac{d}{d y} \left[ \mathcal{C}_{11}(y) \frac{d \chi^{(2)}(y)}{d y} + \mathcal{C}_{12}(y) \right] = 0.
   \label{eq:local_eq2}
 \end{equation}
 
@@ -369,19 +369,19 @@ Para garantir a existência, continuidade e unicidade das funções de perturba�
 
 1. \textbf{Compatibilidade Cinemática (Continuidade do Deslocamento):}
 \begin{equation}
-  \left[\left[ \chi^{(j)}(y) \right]\right] = 0
+  \left[\left[ \chi^{(j)}(y) \right]\right] = 0.
   \label{eq:local_cont_disp}
 \end{equation}
 
 2. \textbf{Equilíbrio de Tração Interfacial (Continuidade de Tensão de Contato):}
 \begin{equation}
-  \left[\left[ \mathcal{C}_{11}(y) \frac{d \chi^{(j)}(y)}{d y} + \mathcal{C}_{1j}(y) \right]\right] = 0, \quad (j = 1, 2)
+  \left[\left[ \mathcal{C}_{11}(y) \frac{d \chi^{(j)}(y)}{d y} + \mathcal{C}_{1j}(y) \right]\right] = 0, \quad (j = 1, 2).
   \label{eq:local_cont_stress}
 \end{equation}
 
 3. \textbf{Condição de Normalização de Média Nula (Unicidade de Solução):}
 \begin{equation}
-  \langle \chi^{(j)}(y) \rangle = \frac{1}{|Y|} \int_Y \chi^{(j)}(y) \, d y = 0
+  \langle \chi^{(j)}(y) \rangle = \frac{1}{|Y|} \int_Y \chi^{(j)}(y) \, d y = 0.
   \label{eq:local_norm}
 \end{equation}
 
@@ -389,19 +389,19 @@ A condição de normalização dada na \eqref{eq:local_norm} é de fundamental i
 
 \section{Propriedades Efetivas Transversais (Objetivo B.4)}
 
-A determinação analítica dos coeficientes efetivos (homogeneizados) que regem o comportamento macroscópico do cilindro é um dos resultados mais elegantes do Método de Homogeneização Assintótica (MHA) \cite{bakhvalov1989}. Sob o princípio de que, para um elevado número de períodos ($\epsilon \to 0$), a curvatura local das camadas infinitesimais tende a zero, o problema local de célula pode ser resolvido com exatidão analítica \cite{Backus1962}. Esta seção apresenta a integração matemática das equações diferenciais locais de célula formuladas na seção anterior, deduzindo os coeficientes de rigidez radial efetiva ($\hat{\mathcal{C}}_{11}$), de acoplamento circunferencial-radial efetivo ($\hat{\mathcal{C}}_{12}$), de rigidez hoop/tangencial efetiva ($\hat{\mathcal{C}}_{22}$) e o módulo de cisalhamento transversal equivalente ($\hat{G}$), fundamentados nas clássicas Médias de Backus para meios estratificados \cite{Backus1962}. Os coeficientes apresentados nesta secao sao derivados do problema local (Secao 3.2, \eqref{eq:local_eq1} e \eqref{eq:local_eq2}) por meio da aplicacao do operador de media volumetrica $\langle \cdot \rangle$ sobre a celula unitaria.
+A determinação analítica dos coeficientes efetivos (homogeneizados) que regem o comportamento macroscópico do cilindro é um dos resultados mais elegantes do Método de Homogeneização Assintótica (MHA) \cite{bakhvalov1989}. Sob o princípio de que, para um elevado número de períodos ($\epsilon \to 0$), a curvatura local das camadas infinitesimais tende a zero, o problema local de célula pode ser resolvido com exatidão analítica \cite{Backus1962}. Esta seção apresenta a integração matemática das equações diferenciais locais de célula formuladas na seção anterior, deduzindo os coeficientes de rigidez radial efetiva ($\hat{\mathcal{C}}_{11}$), de acoplamento circunferencial-radial efetivo ($\hat{\mathcal{C}}_{12}$), de rigidez hoop/tangencial efetiva ($\hat{\mathcal{C}}_{22}$) e o módulo de cisalhamento transversal equivalente ($\hat{G}$), fundamentados nas clássicas Médias de Backus para meios estratificados \cite{Backus1962}. Os coeficientes apresentados nesta secao sao derivados do problema local da Secao 3.2, \eqref{eq:local_eq1} e \eqref{eq:local_eq2}, por meio da aplicacao do operador de media volumetrica $\langle \cdot \rangle$ sobre a celula unitaria.
 
 \subsection{Integração do Problema Local e Dedução de $\hat{\mathcal{C}}_{11}$ e $\hat{\mathcal{C}}_{12}$} \label{subsec:deducao_hat_c}
 
 No capítulo anterior, estabelecemos as equações fortes ordinárias na variável rápida $y$ para as funções de perturbação $\chi^{(1)}(y)$ e $\chi^{(2)}(y)$ dentro da célula unitária periódica $Y = [0, 1]$:
 
 \begin{equation}
-  \frac{d}{d y} \left( \mathcal{C}_{11}(y) \left( \frac{d \chi^{(1)}(y)}{d y} + 1 \right) \right) = 0
+  \frac{d}{d y} \left( \mathcal{C}_{11}(y) \left( \frac{d \chi^{(1)}(y)}{d y} + 1 \right) \right) = 0,
   \label{eq:cell_chi1}
 \end{equation}
 
 \begin{equation}
-  \frac{d}{d y} \left( \mathcal{C}_{11}(y) \frac{d \chi^{(2)}(y)}{d y} + \mathcal{C}_{12}(y) \right) = 0
+  \frac{d}{d y} \left( \mathcal{C}_{11}(y) \frac{d \chi^{(2)}(y)}{d y} + \mathcal{C}_{12}(y) \right) = 0,
   \label{eq:cell_chi2}
 \end{equation}
 
@@ -412,42 +412,42 @@ onde $\mathcal{C}_{11}(y) = \lambda(y) + 2 \mu(y)$ e $\mathcal{C}_{12}(y) = \lam
 Para integrar a \eqref{eq:cell_chi1} em relação a $y$, definimos uma constante de integração $k_1$ \cite{bakhvalov1989}:
 
 \begin{equation}
-  \mathcal{C}_{11}(y) \left( \frac{d \chi^{(1)}(y)}{d y} + 1 \right) = k_1
+  \mathcal{C}_{11}(y) \left( \frac{d \chi^{(1)}(y)}{d y} + 1 \right) = k_1.
   \label{eq:integ_chi1_1}
 \end{equation}
 
 Isolando o gradiente local da função de perturbação $d \chi^{(1)} / d y$, temos:
 
 \begin{equation}
-  \frac{d \chi^{(1)}(y)}{d y} = \frac{k_1}{\mathcal{C}_{11}(y)} - 1
+  \frac{d \chi^{(1)}(y)}{d y} = \frac{k_1}{\mathcal{C}_{11}(y)} - 1.
   \label{eq:grad_chi1}
 \end{equation}
 
 Como a função de perturbação $\chi^{(1)}(y)$ deve satisfazer a condição de periodicidade nas fronteiras da célula unitária $Y = [0, 1]$, a integral de sua derivada sobre o domínio de célula deve ser identicamente nula ($\int_0^1 (d \chi^{(1)} / d y) d y = \chi^{(1)}(1) - \chi^{(1)}(0) = 0$) \cite{bakhvalov1989}. Aplicando o operador de valor médio espacial $\langle \cdot \rangle = \frac{1}{|Y|} \int_Y (\cdot) \, d y$ em ambos os lados da \eqref{eq:grad_chi1}, obtemos:
 
 \begin{equation}
-  \left\langle \frac{d \chi^{(1)}(y)}{d y} \right\rangle = \left\langle \frac{k_1}{\mathcal{C}_{11}(y)} - 1 \right\rangle = 0
+  \left\langle \frac{d \chi^{(1)}(y)}{d y} \right\rangle = \left\langle \frac{k_1}{\mathcal{C}_{11}(y)} - 1 \right\rangle = 0.
   \label{eq:mean_grad_chi1}
 \end{equation}
 
 Como $k_1$ é uma constante em relação a $y$, ela pode ser extraída do operador de média:
 
 \begin{equation}
-  k_1 \left\langle \frac{1}{\mathcal{C}_{11}(y)} \right\rangle = 1 \implies k_1 = \langle \mathcal{C}_{11}(y)^{-1} \rangle^{-1}
+  k_1 \left\langle \frac{1}{\mathcal{C}_{11}(y)} \right\rangle = 1 \implies k_1 = \langle \mathcal{C}_{11}(y)^{-1} \rangle^{-1}.
   \label{eq:k1_sol}
 \end{equation}
 
 Por definição de homogeneização do MHA, a constante de integração do fluxo de tensões de célula representa exatamente o coeficiente elástico efetivo macroscópico associado, ou seja, $\hat{\mathcal{C}}_{11} = k_1$ \cite{bakhvalov1989}. Portanto, a rigidez radial efetiva do vaso de parede grossa é dada de forma exata pela \textbf{média harmônica} (modelo de Reuss) de suas fases elásticas \cite{bakhvalov1989}:
 
 \begin{equation}
-  \hat{\mathcal{C}}_{11} = \langle \mathcal{C}_{11}(y)^{-1} \rangle^{-1}
+  \hat{\mathcal{C}}_{11} = \langle \mathcal{C}_{11}(y)^{-1} \rangle^{-1}.
   \label{eq:C11_eff_final}
 \end{equation}
 
 No caso de um compósito bimetálico bilaminado onde as propriedades são perfeitamente homogêneas em cada fase, a média reduz-se a uma soma ponderada pelas frações volumétricas de aço ($v_1$) e alumínio ($v_2$), onde $v_1 + v_2 = 1$ \cite{PartonReport}:
 
 \begin{equation}
-  \hat{\mathcal{C}}_{11} = \frac{1}{\frac{v_1}{\mathcal{C}_{11}^{(1)}} + \frac{v_2}{\mathcal{C}_{11}^{(2)}}} = \frac{\mathcal{C}_{11}^{(1)} \mathcal{C}_{11}^{(2)}}{v_1 \mathcal{C}_{11}^{(2)} + v_2 \mathcal{C}_{11}^{(1)}}
+  \hat{\mathcal{C}}_{11} = \frac{1}{\frac{v_1}{\mathcal{C}_{11}^{(1)}} + \frac{v_2}{\mathcal{C}_{11}^{(2)}}} = \frac{\mathcal{C}_{11}^{(1)} \mathcal{C}_{11}^{(2)}}{v_1 \mathcal{C}_{11}^{(2)} + v_2 \mathcal{C}_{11}^{(1)}}.
   \label{eq:C11_bilaminado}
 \end{equation}
 
@@ -458,40 +458,40 @@ Fisicamente, esta relação reflete com precisão o comportamento de molas em s�
 De forma análoga, para deduzir o coeficiente de acoplamento efetivo $\hat{\mathcal{C}}_{12}$, integramos a segunda equação ordinária de célula dada pela \eqref{eq:cell_chi2}, estabelecendo a constante de integração $k_2$ \cite{Sadd2009}:
 
 \begin{equation}
-  \mathcal{C}_{11}(y) \frac{d \chi^{(2)}(y)}{d y} + \mathcal{C}_{12}(y) = k_2
+  \mathcal{C}_{11}(y) \frac{d \chi^{(2)}(y)}{d y} + \mathcal{C}_{12}(y) = k_2.
   \label{eq:integ_chi2_1}
 \end{equation}
 
 Isolando o gradiente local $d \chi^{(2)} / d y$, dividindo toda a expressão por $\mathcal{C}_{11}(y)$, temos:
 
 \begin{equation}
-  \frac{d \chi^{(2)}(y)}{d y} = \frac{k_2}{\mathcal{C}_{11}(y)} - \frac{\mathcal{C}_{12}(y)}{\mathcal{C}_{11}(y)}
+  \frac{d \chi^{(2)}(y)}{d y} = \frac{k_2}{\mathcal{C}_{11}(y)} - \frac{\mathcal{C}_{12}(y)}{\mathcal{C}_{11}(y)}.
   \label{eq:grad_chi2}
 \end{equation}
 
 Invocando novamente a periodicidade de $\chi^{(2)}(y)$ na célula unitária, impõe-se que a média de sua primeira derivada é nula ($\langle d \chi^{(2)} / d y \rangle = 0$). Aplicando o operador de valor médio na \eqref{eq:grad_chi2}, isolamos a constante de integração $k_2$ \cite{bakhvalov1989}:
 
 \begin{equation}
-  k_2 \left\langle \frac{1}{\mathcal{C}_{11}(y)} \right\rangle = \left\langle \frac{\mathcal{C}_{12}(y)}{\mathcal{C}_{11}(y)} \right\rangle
+  k_2 \left\langle \frac{1}{\mathcal{C}_{11}(y)} \right\rangle = \left\langle \frac{\mathcal{C}_{12}(y)}{\mathcal{C}_{11}(y)} \right\rangle,
   \label{eq:k2_solve_pre}
 \end{equation}
 
 \begin{equation}
-  k_2 = \langle \mathcal{C}_{11}(y)^{-1} \rangle^{-1} \left\langle \frac{\mathcal{C}_{12}(y)}{\mathcal{C}_{11}(y)} \right\rangle
+  k_2 = \langle \mathcal{C}_{11}(y)^{-1} \rangle^{-1} \left\langle \frac{\mathcal{C}_{12}(y)}{\mathcal{C}_{11}(y)} \right\rangle.
   \label{eq:k2_sol}
 \end{equation}
 
 Pelo formalismo matemático do MHA, a constante elástica homogeneizada de acoplamento radial-circunferencial macroscópico $\hat{\mathcal{C}}_{12}$ equivale a $k_2$ \cite{bakhvalov1989}. Substituindo a definição de $\hat{\mathcal{C}}_{11}$ dada pela \eqref{eq:C11_eff_final} na \eqref{eq:k2_sol}, conclui-se que \cite{bakhvalov1989}:
 
 \begin{equation}
-  \hat{\mathcal{C}}_{12} = \hat{\mathcal{C}}_{11} \left\langle \frac{\mathcal{C}_{12}(y)}{\mathcal{C}_{11}(y)} \right\rangle
+  \hat{\mathcal{C}}_{12} = \hat{\mathcal{C}}_{11} \left\langle \frac{\mathcal{C}_{12}(y)}{\mathcal{C}_{11}(y)} \right\rangle.
   \label{eq:Chat12_Calculation}
 \end{equation}
 
 Para a configuração bilaminada bimetálica de interesse deste trabalho, o coeficiente $\hat{\mathcal{C}}_{12}$ simplifica-se para \cite{PartonReport}:
 
 \begin{equation}
-  \hat{\mathcal{C}}_{12} = \hat{\mathcal{C}}_{11} \left( v_1 \frac{\mathcal{C}_{12}^{(1)}}{\mathcal{C}_{11}^{(1)}} + v_2 \frac{\mathcal{C}_{12}^{(2)}}{\mathcal{C}_{11}^{(1)}} \right)
+  \hat{\mathcal{C}}_{12} = \hat{\mathcal{C}}_{11} \left( v_1 \frac{\mathcal{C}_{12}^{(1)}}{\mathcal{C}_{11}^{(1)}} + v_2 \frac{\mathcal{C}_{12}^{(2)}}{\mathcal{C}_{11}^{(1)}} \right).
   \label{eq:C12_bilaminado}
 \end{equation}
 
@@ -508,7 +508,7 @@ Pela teoria clássica de George Backus (1962) para meios elásticos estratificad
 Matematicamente, a rigidez hoop efetiva $\hat{\mathcal{C}}_{22}$ é dada pelo somatório das médias aritméticas locais, deduzindo-se a famosa relação de Backus \cite{Backus1962}:
 
 \begin{equation}
-  \hat{\mathcal{C}}_{22} = \langle \mathcal{C}_{22}(y) \rangle - \left\langle \frac{\mathcal{C}_{12}(y)^2}{\mathcal{C}_{11}(y)} \right\rangle + \frac{\hat{\mathcal{C}}_{12}^2}{\hat{\mathcal{C}}_{11}}
+  \hat{\mathcal{C}}_{22} = \langle \mathcal{C}_{22}(y) \rangle - \left\langle \frac{\mathcal{C}_{12}(y)^2}{\mathcal{C}_{11}(y)} \right\rangle + \frac{\hat{\mathcal{C}}_{12}^2}{\hat{\mathcal{C}}_{11}}.
   \label{eq:C22_eff_final}
 \end{equation}
 
@@ -518,7 +518,7 @@ Matematicamente, a rigidez hoop efetiva $\hat{\mathcal{C}}_{22}$ é dada pelo so
 No caso de as fases elásticas constituintes serem puramente isotrópicas (onde $\mathcal{C}_{22}(y) = \mathcal{C}_{11}(y) = \lambda(y) + 2 \mu(y)$), a relação simplifica-se algebricamente no código computacional para a seguinte expressão em termos das propriedades de cada fase \cite{Sadd2009}:
 
 \begin{equation}
-  \hat{\mathcal{C}}_{22} = (v_1 \mathcal{C}_{11}^{(1)} + v_2 \mathcal{C}_{11}^{(2)}) - \left( v_1 \frac{(\mathcal{C}_{12}^{(1)})^2}{\mathcal{C}_{11}^{(1)}} + v_2 \frac{(\mathcal{C}_{12}^{(2)})^2}{\mathcal{C}_{11}^{(2)}} \right) + \frac{\hat{\mathcal{C}}_{12}^2}{\hat{\mathcal{C}}_{11}}
+  \hat{\mathcal{C}}_{22} = (v_1 \mathcal{C}_{11}^{(1)} + v_2 \mathcal{C}_{11}^{(2)}) - \left( v_1 \frac{(\mathcal{C}_{12}^{(1)})^2}{\mathcal{C}_{11}^{(1)}} + v_2 \frac{(\mathcal{C}_{12}^{(2)})^2}{\mathcal{C}_{11}^{(2)}} \right) + \frac{\hat{\mathcal{C}}_{12}^2}{\hat{\mathcal{C}}_{11}}.
   \label{eq:C22_bilaminado}
 \end{equation}
 
@@ -534,14 +534,14 @@ Por fim, o módulo de cisalhamento efetivo out-of-plane $\hat{G} = \hat{\mathcal
 Para que haja a continuidade de tensão sob o contraste súbito dos módulos de cisalhamento locais das fases ($\mu(y) = G(y)$), as deformações cisalhantes são descontínuas, ditando que o módulo de cisalhamento efetivo macroscópico seja governado de forma pura pelo limite de Reuss (média harmônica) \cite{Backus1962}:
 
 \begin{equation}
-  \hat{G} = \langle \mu(y)^{-1} \rangle^{-1}
+  \hat{G} = \langle \mu(y)^{-1} \rangle^{-1}.
   \label{eq:Chatg_Calculation}
 \end{equation}
 
 Para o nosso cilindro bimetálico de aço e alumínio, a relação fornece de forma direta \cite{Sadd2009}:
 
 \begin{equation}
-  \hat{G} = \frac{1}{\frac{v_1}{G_1} + \frac{v_2}{G_2}} = \frac{G_1 G_2}{v_1 G_2 + v_2 G_1}
+  \hat{G} = \frac{1}{\frac{v_1}{G_1} + \frac{v_2}{G_2}} = \frac{G_1 G_2}{v_1 G_2 + v_2 G_1},
   \label{eq:G_bilaminado}
 \end{equation}
 
@@ -553,10 +553,10 @@ Este conjunto completo de coeficientes elásticos ($\hat{\mathcal{C}}_{11}$, $\h
 
 \section{Problema Homogeneizado (Equação Macroscópica de Equilíbrio)}
 
-Com os coeficientes efetivos $\hat{\mathcal{C}}_{11}$, $\hat{\mathcal{C}}_{12}$, $\hat{\mathcal{C}}_{22}$ e $\hat{G}$ deduzidos nas seções anteriores, o problema homogeneizado de ordem zero é obtido aplicando o operador de média volumétrica $\langle \cdot \rangle$ à equação de equilíbrio \eqref{eq:equilibrium_radial_1d}. O campo de deslocamento macroscópico $u_0(r)$ satisfaz:
+Com os coeficientes efetivos $\hat{\mathcal{C}}_{11}$, $\hat{\mathcal{C}}_{12}$, $\hat{\mathcal{C}}_{22}$ e $\hat{G}$ encontrados nas seções anteriores, o problema homogeneizado de ordem zero é obtido aplicando o operador de média volumétrica $\langle \cdot \rangle$ à equação de equilíbrio \eqref{eq:equilibrium_radial_1d}. O campo de deslocamento macroscópico $u_0(r)$ satisfaz:
 
 \begin{equation}
-  \hat{\mathcal{C}}_{11} \frac{d^2 u_0(r)}{dr^2} + \frac{\hat{\mathcal{C}}_{11}}{r} \frac{du_0(r)}{dr} - \frac{\hat{\mathcal{C}}_{22}}{r^2} u_0(r) = 0
+  \hat{\mathcal{C}}_{11} \frac{d^2 u_0(r)}{dr^2} + \frac{\hat{\mathcal{C}}_{11}}{r} \frac{du_0(r)}{dr} - \frac{\hat{\mathcal{C}}_{11}}{r^2} u_0(r) = 0,
   \label{eq:homogenized_equilibrium}
 \end{equation}
 
@@ -571,10 +571,10 @@ A \eqref{eq:homogenized_equilibrium} é uma equação diferencial ordinária de 
 
 Esta formulação homogeneizada reduz o problema original (com $N$ camadas e $N$ interfaces) a um problema de um único material equivalente, eliminando a necessidade de resolver as equações de equilíbrio em cada subcamada individualmente.
 
-\section{Formulação Variacional Fraca Axissimétrica (Seção 3.4)}
+\section{Formulação Variacional Fraca Axissimétrica}
 
 
-Esta formulacao e a base do solucionador numerico implementado no FEniCS, descrito no Capítulo 4.
+Esta formulacao á a base do solucionador numerico implementado no FEniCS, descrito no Capítulo 4.
 A resolução de problemas de elasticidade linear anisotrópica em domínios cilíndricos multicamadas por meio do Método dos Elementos Finitos (MEF) requer a transição da equação diferencial governante (forma forte) para a sua representação integral equivalente (forma fraca ou variacional). Esta seção apresenta a dedução matemática rigorosa da forma fraca axissimétrica baseada no Princípio dos Trabalhos Virtuais (PTV), detalhando a integração de volume no sistema de coordenadas cilíndricas e justificando a inclusão explícita do raio $r$ no domínio bidimensional de integração para simulação no solver FEniCS \cite{logg2012automated}.
 
 \section{O Princípio dos Trabalhos Virtuais (PTV)}
@@ -582,7 +582,7 @@ A resolução de problemas de elasticidade linear anisotrópica em domínios cil
 Considere um domínio tridimensional de revolução $\Omega^{(3D)}$ delimitado por uma fronteira $\partial \Omega = \Gamma_D \cup \Gamma_N$, onde $\Gamma_D$ representa a fronteira de Dirichlet (deslocamentos prescritos) e $\Gamma_N$ denota a fronteira de Neumann (trações ou pressões aplicadas). O Princípio dos Trabalhos Virtuais estabelece que, para qualquer campo de deslocamentos virtuais cinematicamente admissíveis $\mathbf{v} = (v_r, v_z)^T \in V$ (onde $V$ é o espaço de Sobolev das funções de teste que se anulam em $\Gamma_D$), o trabalho virtual interno do sistema deve ser igual ao trabalho virtual externo \cite{Sadd2009}:
 
 \begin{equation}
-  \int_{\Omega^{(3D)}} \mathbf{\sigma} : \mathbf{\epsilon}(\mathbf{v}) \, d \Omega^{(3D)} = \int_{\Gamma_N^{(3D)}} \mathbf{t} \cdot \mathbf{v} \, d S^{(3D)}
+  \int_{\Omega^{(3D)}} \mathbf{\sigma} : \mathbf{\epsilon}(\mathbf{v}) \, d \Omega^{(3D)} = \int_{\Gamma_N^{(3D)}} \mathbf{t} \cdot \mathbf{v} \, d S^{(3D)},
   \label{eq:ptv_3d}
 \end{equation}
 
@@ -593,28 +593,28 @@ onde $\mathbf{\sigma}$ é o tensor de tensões de Cauchy, $\mathbf{\epsilon}(\ma
 Devido à simetria de revolução geométrica e de carregamento em torno do eixo longitudinal $z$, o problema tridimensional pode ser projetado e resolvido em um domínio bidimensional meridiano plano $\Omega$ (definido no plano $r-z$). O elemento de volume tridimensional em coordenadas cilíndricas é escrito como \cite{Sadd2009}:
 
 \begin{equation}
-  d \Omega^{(3D)} = r \, d r \, d \theta \, d z
+  d \Omega^{(3D)} = r \, d r \, d \theta \, d z.
   \label{eq:vol_element}
 \end{equation}
 
 Como as componentes de tensão, deformação e deslocamento são independentes da coordenada circunferencial $\theta$ ($\partial_{\theta} = 0$), podemos realizar a integração analítica direta ao longo da circunferência ($\theta \in [0, 2\pi]$). Assim, a integral tridimensional de volume simplifica-se para \cite{logg2012automated}:
 
 \begin{equation}
-  \int_{\Omega^{(3D)}} f(r, z) \, d \Omega^{(3D)} = \int_{z} \int_{r} \int_0^{2\pi} f(r, z) r \, d r \, d \theta \, d z = 2 \pi \int_{\Omega} f(r, z) r \, d r \, d z
+  \int_{\Omega^{(3D)}} f(r, z) \, d \Omega^{(3D)} = \int_{z} \int_{r} \int_0^{2\pi} f(r, z) r \, d r \, d \theta \, d z = 2 \pi \int_{\Omega} f(r, z) r \, d r \, d z.
   \label{eq:int_revol}
 \end{equation}
 
 De forma análoga, para o elemento de área na fronteira cilíndrica lateral $d S^{(3D)} = r \, d \theta \, d s$, onde $d s$ representa o elemento de arco ao longo da fronteira unidimensional $\Gamma_N$ no plano meridiano, a integral de superfície externa torna-se \cite{logg2012automated}:
 
 \begin{equation}
-  \int_{\Gamma_N^{(3D)}} \mathbf{t} \cdot \mathbf{v} \, d S^{(3D)} = 2 \pi \int_{\Gamma_N} \mathbf{t} \cdot \mathbf{v} r \, d s
+  \int_{\Gamma_N^{(3D)}} \mathbf{t} \cdot \mathbf{v} \, d S^{(3D)} = 2 \pi \int_{\Gamma_N} \mathbf{t} \cdot \mathbf{v} r \, d s.
   \label{eq:int_surf_revol}
 \end{equation}
 
-Substituindo as \eqref{eq:int_revol} e \eqref{eq:int_surf_revol} na equação do PTV (\eqref{eq:ptv_3d}) e cancelando o fator constante $2 \pi$ em ambos os membros, obtém-se a \textbf{forma fraca axissimétrica fundamental} definida no domínio plano $\Omega$ \cite{logg2012automated}:
+Substituindo as \eqref{eq:int_revol} e \eqref{eq:int_surf_revol} na equação do PTV \eqref{eq:ptv_3d} e cancelando o fator constante $2 \pi$ em ambos os membros, obtém-se a \textbf{forma fraca axissimétrica fundamental} definida no domínio plano $\Omega$ \cite{logg2012automated}:
 
 \begin{equation}
-  \int_{\Omega} \mathbf{\sigma} : \mathbf{\epsilon}(\mathbf{v}) r \, d r \, d z = \int_{\Gamma_N} \mathbf{t} \cdot \mathbf{v} r \, d s
+  \int_{\Omega} \mathbf{\sigma} : \mathbf{\epsilon}(\mathbf{v}) r \, d r \, d z = \int_{\Gamma_N} \mathbf{t} \cdot \mathbf{v} r \, d s.
   \label{eq:weak_axisymmetric}
 \end{equation}
 
@@ -623,12 +623,12 @@ Substituindo as \eqref{eq:int_revol} e \eqref{eq:int_surf_revol} na equação do
 Para expressar a \eqref{eq:weak_axisymmetric} em termos das variáveis de deslocamento primárias $\mathbf{u} = (u_r, u_z)^T$ e de teste $\mathbf{v} = (v_r, v_z)^T$, aplicamos a Notação compacta reduzida para o comportamento axissimétrico ortotrópico curvilíneo. Os vetores de deformação macroscópica e virtual são definidos como \cite{logg2012automated}:
 
 \begin{equation}
-  \mathbf{\epsilon}(\mathbf{u}) = \begin{bmatrix} \epsilon_{rr}, & \epsilon_{\theta\theta}, & \epsilon_{zz}, & \gamma_{rz} \end{bmatrix}^T = \begin{bmatrix} \frac{\partial u_r}{\partial r}, & \frac{u_r}{r}, & \frac{\partial u_z}{\partial z}, & \frac{\partial u_r}{\partial z} + \frac{\partial u_z}{\partial r} \end{bmatrix}^T
+  \mathbf{\epsilon}(\mathbf{u}) = \begin{bmatrix} \epsilon_{rr}, & \epsilon_{\theta\theta}, & \epsilon_{zz}, & \gamma_{rz} \end{bmatrix}^T = \begin{bmatrix} \frac{\partial u_r}{\partial r}, & \frac{u_r}{r}, & \frac{\partial u_z}{\partial z}, & \frac{\partial u_r}{\partial z} + \frac{\partial u_z}{\partial r} \end{bmatrix}^T,
   \label{eq:voigt_strain}
 \end{equation}
 
 \begin{equation}
-  \mathbf{\epsilon}(\mathbf{v}) = \begin{bmatrix} \frac{\partial v_r}{\partial r}, & \frac{v_r}{r}, & \frac{\partial v_z}{\partial z}, & \frac{\partial v_r}{\partial z} + \frac{\partial v_z}{\partial r} \end{bmatrix}^T
+  \mathbf{\epsilon}(\mathbf{v}) = \begin{bmatrix} \frac{\partial v_r}{\partial r}, & \frac{v_r}{r}, & \frac{\partial v_z}{\partial z}, & \frac{\partial v_r}{\partial z} + \frac{\partial v_z}{\partial r} \end{bmatrix}^T.
   \label{eq:voigt_virtual_strain}
 \end{equation}
 
@@ -647,28 +647,28 @@ A relação constitutiva linear para o material homogeneizado equivalente (MHA) 
   \end{bmatrix}
   \begin{bmatrix}
     \epsilon_{rr} \\ \epsilon_{\theta\theta} \\ \epsilon_{zz} \\ \gamma_{rz}
-  \end{bmatrix}
+  \end{bmatrix}.
   \label{eq:constitutive_matrix}
 \end{equation}
 
 O produto interno do trabalho virtual interno em coordenadas cilíndricas expande-se como \cite{logg2012automated}:
 
 \begin{equation}
-  \mathbf{\sigma} : \mathbf{\epsilon}(\mathbf{v}) = \sigma_{rr} \epsilon_{rr}(\mathbf{v}) + \sigma_{\theta\theta} \epsilon_{\theta\theta}(\mathbf{v}) + \sigma_{zz} \epsilon_{zz}(\mathbf{v}) + \tau_{rz} \gamma_{rz}(\mathbf{v})
+  \mathbf{\sigma} : \mathbf{\epsilon}(\mathbf{v}) = \sigma_{rr} \epsilon_{rr}(\mathbf{v}) + \sigma_{\theta\theta} \epsilon_{\theta\theta}(\mathbf{v}) + \sigma_{zz} \epsilon_{zz}(\mathbf{v}) + \tau_{rz} \gamma_{rz}(\mathbf{v}).
   \label{eq:stress_strain_inner}
 \end{equation}
 
 \section{Formulação Variacional Final e o "Peso do Raio" no FEniCS}
 
-A forma variacional canônica $a(\mathbf{u}, \mathbf{v}) = L(\mathbf{v})$ é obtida substituindo a relação constitutiva (\eqref{eq:constitutive_matrix}) na equação de equilíbrio fraco (\eqref{eq:weak_axisymmetric}) \cite{logg2012automated}:
+A forma variacional canônica $a(\mathbf{u}, \mathbf{v}) = L(\mathbf{v})$ é obtida substituindo a relação constitutiva \eqref{eq:constitutive_matrix} na equação de equilíbrio fraco \eqref{eq:weak_axisymmetric} \cite{logg2012automated}:
 
 \begin{equation}
-  a(\mathbf{u}, \mathbf{v}) = \int_{\Omega} \left[ \mathbf{\epsilon}(\mathbf{v})^T \mathbf{\mathcal{C}} \mathbf{\epsilon}(\mathbf{u}) \right] r \, d r \, d z
+  a(\mathbf{u}, \mathbf{v}) = \int_{\Omega} \left[ \mathbf{\epsilon}(\mathbf{v})^T \mathbf{\mathcal{C}} \mathbf{\epsilon}(\mathbf{u}) \right] r \, d r \, d z,
   \label{eq:bilinear_form}
 \end{equation}
 
 \begin{equation}
-  L(\mathbf{v}) = \int_{\Gamma_N} \left[ \mathbf{t} \cdot \mathbf{v} \right] r \, d s
+  L(\mathbf{v}) = \int_{\Gamma_N} \left[ \mathbf{t} \cdot \mathbf{v} \right] r \, d s.
   \label{eq:linear_form}
 \end{equation}
 

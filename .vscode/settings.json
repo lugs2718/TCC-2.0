@@ -1,6 +1,17 @@
 {
     "latex-workshop.latex.tools": [
         {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-pdf",
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "%DOC%"
+            ]
+        },
+        {
             "name": "pdflatex",
             "command": "pdflatex",
             "args": [
@@ -18,13 +29,27 @@
     ],
     "latex-workshop.latex.recipes": [
         {
+            "name": "latexmk (recomendado)",
+            "tools": ["latexmk"]
+        },
+        {
             "name": "pdflatex → bibtex → pdflatex × 2",
             "tools": ["pdflatex", "bibtex", "pdflatex", "pdflatex"]
         }
     ],
-    "latex-workshop.latex.rootFile.useSubFile": false,
-    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.latex.recipe.default": "first",
+    "latex-workshop.latex.outDir": "%DIR%",
+    "latex-workshop.latex.search.rootFiles.include": [
+        "LaTeX/main.tex"
+    ],
+    "latex-workshop.latex.search.rootFiles.exclude": [
+        "LaTeX/capitulos/imagens/**"
+    ],
+    "latex-workshop.latex.rootFile.doNotPrompt": true,
+    "latex-workshop.latex.build.rootfileInStatus": true,
     "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.latex.autoBuild.cleanAndRetry.enabled": true,
+    "latex-workshop.view.pdf.viewer": "tab",
     "latex-workshop.formatting.latex": "none",
     "latex-workshop.latex.clean.fileTypes": [
         "*.aux", "*.bbl", "*.blg", "*.idx", "*.ind", "*.lof",

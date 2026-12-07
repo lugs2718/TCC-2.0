@@ -68,7 +68,25 @@ O planejamento completo está em [`planejamento_revisao_tcc.md`](planejamento_re
 
 ## Compilação
 
-### Local (MiKTeX)
+### Forma recomendada — LaTeX Workshop (VS Code / Antigravity IDE)
+
+O projeto já vem configurado (`.vscode/settings.json`) com a extensão **LaTeX Workshop**.
+Com o `main.tex` aberto, use:
+
+- `Ctrl+Alt+B` — compila (receita `latexmk`; resolve bibliografia e referências automaticamente)
+- `Ctrl+Alt+V` — abre o PDF
+- `Ctrl+Alt+C` — limpa os arquivos auxiliares
+- `Ctrl+Alt+J` — sincroniza o PDF com o código (SyncTeX)
+
+O PDF é gerado em `LaTeX/main.pdf`. A compilação automática ao salvar também está habilitada (`onSave`).
+
+### Linha de comando (fallback)
+```bash
+cd LaTeX
+latexmk -pdf -synctex=1 -interaction=nonstopmode -file-line-error main.tex
+```
+
+Ou, sem `latexmk`:
 ```bash
 cd LaTeX
 pdflatex -interaction=nonstopmode main.tex
@@ -76,8 +94,6 @@ bibtex main
 pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
 ```
-
-
 
 ### Overleaf
 Upload da pasta `LaTeX/` e compilar normalmente.

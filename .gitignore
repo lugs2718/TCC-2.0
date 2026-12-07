@@ -75,6 +75,10 @@ Códigos/Plotagem do cilindro com Paraview/ParaView*
 backup/
 LaTeX/backup/
 
+# Pastas de build do LaTeX Workshop
+build/
+LaTeX/build/
+
 # --- Arquivo local de materiais antigos / pesados ---
 _arquivo/
 Templates/

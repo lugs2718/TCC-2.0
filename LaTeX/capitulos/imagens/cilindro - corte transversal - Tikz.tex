@@ -1,0 +1,142 @@
+  \documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+\usepackage[margin=1.5cm]{geometry}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      >=latex,
+      steel/.style={fill=blue!28!white},
+      alu/.style={fill=red!25!white},
+      mesh/.style={draw=black!55, very thin},
+      iface/.style={draw=black!85, thick},
+      bc_dir/.style={draw=teal!70!black, line width=1.6pt},
+      bc_neu/.style={draw=orange!85!black, line width=1.6pt},
+      bc_free/.style={draw=gray!70!black, line width=1.4pt},
+      dim/.style={<->, draw=black!75, thin},
+      lbl/.style={font=\footnotesize}
+    ]
+    % Dimensões do desenho: quadrado 6.0 cm x 6.0 cm (t = 2.0 mm, H = 2.0 mm)
+    % Exemplo didático: N_cel = 3 (6 camadas), resolucao_malha = 4 (2 div/camada => Nr = 12), Nz = 8
+    \def\W{6.0}
+    \def\H{6.0}
+    \def\Nr{12}
+    \def\Nz{8}
+
+    % 1. Preenchimento das 6 camadas alternadas (espessura de cada camada = 1.0 cm = 2 divisões radiais)
+    \foreach \k in {0,1,2} {
+      \pgfmathsetmacro{\xa}{2*\k}
+      \pgfmathsetmacro{\xb}{2*\k + 1}
+      \pgfmathsetmacro{\xc}{2*\k + 2}
+      \fill[steel] (\xa, 0) rectangle (\xb, \H);
+      \fill[alu]   (\xb, 0) rectangle (\xc, \H);
+    }
+
+    % 2. Malha triangular estruturada (RectangleMesh com diagonal bottom-left -> top-right)
+    \pgfmathsetmacro{\dr}{\W/\Nr}
+    \pgfmathsetmacro{\dz}{\H/\Nz}
+    \foreach \i in {0,...,11} {
+      \pgfmathsetmacro{\xzero}{\i*\dr}
+      \pgfmathsetmacro{\xone}{(\i+1)*\dr}
+      \foreach \j in {0,...,7} {
+        \pgfmathsetmacro{\yzero}{\j*\dz}
+        \pgfmathsetmacro{\yone}{(\j+1)*\dz}
+        \draw[mesh] (\xzero, \yzero) -- (\xone, \yzero) -- (\xone, \yone) -- cycle;
+        \draw[mesh] (\xzero, \yzero) -- (\xone, \yone) -- (\xzero, \yone) -- cycle;
+      }
+    }
+
+    % 3. Interfaces materiais alinhadas às arestas verticais (x = 1, 2, 3, 4, 5)
+    \foreach \xi in {1,2,3,4,5} {
+      \draw[iface] (\xi, 0) -- (\xi, \H);
+    }
+
+    % 4. Fronteiras de referência (MeshFunction boundaries em main.py)
+    % Fronteira 1: Parede Interna (r = R_int) -> Pressão P_int
+    \draw[bc_neu] (0, 0) -- (0, \H);
+    % Fronteira 0: Parede Externa (r = R_ext) -> Livre
+    \draw[bc_free] (\W, 0) -- (\W, \H);
+    % Fronteira 2: Base (z = 0) -> u_z = 0
+    \draw[bc_dir] (0, 0) -- (\W, 0);
+    % Fronteira 3: Topo (z = H) -> u_z = 0
+    \draw[bc_dir] (0, \H) -- (\W, \H);
+
+    % Símbolos de apoio deslizante (u_z = 0) na base e no topo
+    \foreach \xr in {0.6, 1.8, 3.0, 4.2, 5.4} {
+      % Base
+      \draw[teal!70!black, thin] (\xr, 0) -- (\xr-0.14, -0.20) -- (\xr+0.14, -0.20) -- cycle;
+      \draw[teal!70!black, thin] (\xr-0.20, -0.27) -- (\xr+0.20, -0.27);
+      % Topo
+      \draw[teal!70!black, thin] (\xr, \H) -- (\xr-0.14, \H+0.20) -- (\xr+0.14, \H+0.20) -- cycle;
+      \draw[teal!70!black, thin] (\xr-0.20, \H+0.27) -- (\xr+0.20, \H+0.27);
+    }
+
+    % Setas de pressão interna (Neumann) na parede interna (x = 0)
+    \foreach \yp in {0.5, 1.5, 2.5, 3.5, 4.5, 5.5} {
+      \draw[->, orange!85!black, thick] (-1.05, \yp) -- (-0.10, \yp);
+    }
+    \node[lbl, orange!75!black, align=center, left] at (-1.10, 3.0) {
+      \textbf{Parede interna ($\Gamma_1$)} \\
+      $r = R_{\text{int}} = 9{,}0\,\text{mm}$ \\
+      $P_{\text{int}} = 30\,\text{MPa}$
+    };
+
+    % Rótulo Parede Externa (x = W)
+    \node[lbl, gray!40!black, align=center, right] at (\W+0.20, 3.0) {
+      \textbf{Parede externa ($\Gamma_0$)} \\
+      $r = R_{\text{ext}} = 11{,}0\,\text{mm}$ \\
+      Superfície livre ($\sigma_{rr} = 0$)
+    };
+
+    % Rótulos Topo e Base
+    \node[lbl, teal!60!black, above] at (\W/2, \H+0.34) {
+      \textbf{Topo ($\Gamma_3$):} $u_z = 0$ em $z = H = 2{,}0\,\text{mm}$
+    };
+    \node[lbl, teal!60!black, below] at (\W/2, -0.34) {
+      \textbf{Base ($\Gamma_2$):} $u_z = 0$ em $z = 0$
+    };
+
+    % Cotas e Eixos (r, z)
+    % Eixo r abaixo da base
+    \draw[->, black, thick] (-0.4, -1.15) -- (\W+0.9, -1.15) node[right, lbl] {$r$ ($\text{mm}$)};
+    \draw[thin, black!60] (0, -0.35) -- (0, -1.25);
+    \draw[thin, black!60] (\W, -0.35) -- (\W, -1.25);
+    \node[lbl, below] at (0, -1.25) {$R_{\text{int}} = 9{,}0$};
+    \node[lbl, below] at (\W, -1.25) {$R_{\text{ext}} = 11{,}0$};
+    \draw[dim] (0, -1.90) -- (\W, -1.90) node[midway, fill=white, inner sep=2pt, lbl] {$t = R_{\text{ext}} - R_{\text{int}} = 2{,}0\,\text{mm}$};
+
+    % Eixo z à direita (após rótulo da parede externa, ou à direita das cotas)
+    \draw[dim] (\W+4.35, 0) -- (\W+4.35, \H) node[midway, fill=white, inner sep=2pt, lbl, rotate=90] {$H = 2{,}0\,\text{mm}$};
+    \draw[thin, black!60] (\W+0.10, 0) -- (\W+4.45, 0);
+    \draw[thin, black!60] (\W+0.10, \H) -- (\W+4.45, \H);
+    \draw[->, black, thick] (-0.4, -1.15) -- (-0.4, \H+0.7) node[above, lbl] {$z$ ($\text{mm}$)};
+
+    % Rótulo do domínio no centro (com caixa branca semitransparente para legibilidade)
+    \node[fill=white, fill opacity=0.85, text opacity=1, rounded corners=2pt, inner sep=3pt, lbl] at (\W/2, \H/2) {$\Omega_{rz}$ ($N_r = 12,\; N_z = 8$)};
+
+    % Legenda inferior
+    \node[lbl, anchor=north] at (\W/2, -2.45) {%
+      \begin{tikzpicture}[baseline=-0.5ex]
+        \fill[steel, draw=black!60] (0,0) rectangle (0.35,0.25);
+        \node[right, font=\footnotesize] at (0.42, 0.12) {Aço carbono (Fase 1, $k$ par)};
+        \fill[alu, draw=black!60] (4.5,0) rectangle (4.85,0.25);
+        \node[right, font=\footnotesize] at (4.92, 0.12) {Liga de alumínio (Fase 2, $k$ ímpar)};
+        \draw[iface] (9.7, 0.12) -- (10.15, 0.12);
+        \node[right, font=\footnotesize] at (10.22, 0.12) {Interfaces materiais};
+      \end{tikzpicture}%
+    };
+  \end{tikzpicture}
+  \caption{Discretização estruturada ilustrativa do domínio axissimétrico $\Omega_{rz}$ no plano $r\text{--}z$ ($N_{\text{cel}} = 3$, \texttt{resolucao\_malha} $= 4$, $N_z = 8$), evidenciando as camadas alternadas de material, o alinhamento dos nós com as interfaces e as fronteiras de referência implementadas no código.}
+  \label{fig:malha_rz}
+\end{figure}
+
+\end{document}

@@ -4,28 +4,27 @@
 
 \subsection{Classificação Geométrica: Paredes Finas vs. Paredes Grossas}
 
-Sob o ponto de vista da mecânica do contínuo e da resistência dos materiais, o dimensionamento elástico e a distribuição de tensões ao longo da parede do vaso são intrinsecamente dependentes da relação geométrica entre o raio interno ($r$) e a espessura da parede ($t$). Por este motivo, a literatura clássica estabelece o seguinte critério de classificação estrutural:
+Sob o ponto de vista da mecânica do contínuo e da resistência dos materiais, o dimensionamento elástico e a distribuição de tensões ao longo da parede de um vaso de pressão são intrinsecamente dependentes da relação geométrica entre o raio interno ($r$) e a espessura da parede ($t$). Por este motivo, a literatura clássica estabelece o seguinte critério de classificação estrutural:
 
-\begin{equation}
-\frac{r}{t} \ge 10.    
-\end{equation}\label{eq-limite-parede-fina}
+% \begin{equation}
+% \frac{r}{t} \ge 10.    
+% \end{equation}\label{eq-limite-parede-fina}
 
-Nesta condição, assume-se que as tensões normais de tração atuantes na parede do vaso são uniformes ao longo de toda a espessura, sendo chamadas de tensões de membrana \cite{asme_sec8_div1_2019}.
+\textbf{Vasos de Parede Fina:} São vasos cuja espessura da parede é muito menor do que seu diâmetro ($r/t \ge 10$), fazendo com que as tensões normais de tração atuantes na parede do vaso sejam uniformes ao longo de toda a espessura, sendo chamadas de tensões de membrana \cite{asme_sec8_div1_2019}.
 
 \textbf{Vasos de Parede Grossa:} Ocorrem quando a espessura do vaso é expressiva ($r/t < 10$), fazendo com que a distribuição de tensões varie radialmente de forma não linear ao longo da espessura, exigindo o emprego de soluções completas de elasticidade (como as clássicas soluções de Lamé) devido ao alto gradiente de tensões e efeitos de cisalhamento interlaminar \cite{Sadd2009}.
 
-A \citeonline{asme_sec8_div1_2019} cita também que as duas geometrias primárias mais difundidas na indústria para a contenção de fluidos pressurizados são os cilindros (verticais ou horizontais) e as esferas. Para reservatórios cilíndricos de parede fina sujeitos a uma pressão manométrica interna $p$, \citeonline{Sadd2009} afirma que o estado plano de tensões é governado por tensões principais normais sem componentes de cisalhamento, devido à simetria axial (axissimetria) do cilindro e do carregamento. \citeonline{beer1989resistencia} deduzem a tensão circunferencial (ou tangencial/hoop), denotada por $\sigma_\theta$ ou $\sigma_1$, que atua no sentido tangencial ao longo do costado cilíndrico, sendo expressa como:
+A \citeonline{asme_sec8_div1_2019} cita também que as duas geometrias primárias mais difundidas na indústria para a contenção de fluidos pressurizados são os cilindros (verticais ou horizontais) e as esferas. Para reservatórios cilíndricos de parede fina sujeitos a uma pressão manométrica interna $p$, \citeonline{Sadd2009} afirma que o estado plano de tensões é governado por tensões principais normais sem componentes de cisalhamento, devido à simetria axial (axissimetria) do cilindro e do carregamento. \citeonline{beer1989resistencia} deduzem a tensão circunferencial (ou tangencial/hoop), denotada por $\sigma_\theta$ ou $\sigma_1$ (em notação padrão para tensões principais), que atua no sentido tangencial ao longo do costado cilíndrico, sendo expressa como:
 
 \begin{equation}
 \sigma_1 = \frac{p \, r}{t}.
 \end{equation} \label{eq-tensao-circunferencial}
 
-De modo similar, a tensão longitudinal (ou axial), denotada por $\sigma_2$, atua paralelamente ao eixo do cilindro e é gerada pelas forças de pressão que empurram os tampões de extremidade, sendo descrita por \cite{beer1989resistencia}:
+De modo similar, a tensão longitudinal (ou axial), denotada por $\sigma_z$ ou $\sigma_2$, atua paralelamente ao eixo do cilindro e é gerada pelas forças de pressão que empurram os tampões de extremidade, sendo descrita por \cite{beer1989resistencia}:
 
 \begin{equation}
 \sigma_2 = \frac{p \, r}{2t}.
 \end{equation} \label{eq-tensao-longitudinal}
-
 
 Em contrapartida, para reservatórios esféricos de parede fina, \citeonline{beer1989resistencia} ressaltam que a perfeita simetria esférica do domínio faz com que as tensões circunferenciais ($\sigma_\theta = \sigma_1$) e longitudinais ($\sigma_\phi = \sigma_2$) sejam idênticas, resultando em:
 
@@ -39,28 +38,28 @@ Essa igualdade das tensões faz com que o círculo de Mohr correspondente a esse
   \begin{aligned}
     \tau_{\max,\text{cilindro}} &= \frac{\sigma_1}{2} = \frac{p \, r}{2 \, t}, \\
     \tau_{\max,\text{esfera}} &= \frac{\sigma_1}{2} = \frac{p \, r}{4 \, t}.
-  \end{aligned}
+  \end{aligned}.
 \end{equation}
 
 Essa distribuição de tensões prova que, embora os vasos esféricos apresentem uma fabricação muito mais complexa e cara devido à necessidade de conformação tridimensional de gomos soldados, eles são mecanicamente muito mais eficientes, sendo capazes de suportar o dobro de pressão interna em relação a um vaso cilíndrico de mesmo diâmetro e espessura.
 
 \subsection{Gestão de Segurança e Integridade Estrutural Conforme a NR-13}
 
-No Brasil, a operação e integridade física de todos os vasos de pressão industriais são regulamentadas de forma obrigatória pela Norma Regulamentadora \citeonline{brasil_nr13_2022}, intitulada "Caldeiras, Vasos de Pressão, Tubulações e Tanques Metálicos de Armazenamento". A NR-13 estabelece requisitos mínimos legais para a gestão da integridade estrutural desses equipamentos nos aspectos relacionados à instalação, inspeção de segurança, operação e manutenção, visando prioritariamente prevenir acidentes severos e resguardar a vida dos trabalhadores.
+No Brasil, a operação e integridade física de todos os vasos de pressão industriais são regulamentadas de forma obrigatória pela \citeonline{brasil_nr13_2022}, intitulada "Caldeiras, Vasos de Pressão, Tubulações e Tanques Metálicos de Armazenamento". A NR-13 estabelece requisitos mínimos legais para a gestão da integridade estrutural desses equipamentos nos aspectos relacionados à instalação, inspeção de segurança, operação e manutenção, visando prioritariamente prevenir acidentes severos e resguardar a vida dos trabalhadores.
 
 Conforme definido pela norma NR-13, vasos de pressão são conceitualmente definidos como quaisquer recipientes estanques, independentemente de sua geometria, dimensões ou finalidade, capazes de conter um fluido sob pressão positiva ou negativa (vácuo) significativamente diferente da pressão atmosférica.
 
 A norma possui critérios bem delineados de abrangência de fiscalização para enquadramento de recipientes sob suas regras. Conforme o subitem 13.2.1, estão inclusos no escopo da NR-13 \cite{brasil_nr13_2022}:
 
-1. Vasos de pressão cujo produto entre a pressão máxima de operação ($P$, em kPa) e seu volume interno ($V$, em m³) seja superior a 8 ($P.V > 8$) \cite{brasil_nr13_2022};
+1. Vasos de pressão cujo produto entre a pressão máxima de operação ($P$, em kPa) e seu volume interno ($V$, em m³) seja superior a 8 ($P.V > 8$);
 
-2. Vasos de pressão que contenham fluidos de Classe A (fluidos altamente tóxicos, inflamáveis ou hidrogênio), independentemente do valor do produto $P.V$ \cite{brasil_nr13_2022}.
+2. Vasos de pressão que contenham fluidos de Classe A (fluidos altamente tóxicos, inflamáveis ou hidrogênio), independentemente do valor do produto $P.V$.
 
 Por outro lado, recipientes com diâmetro interno inferior a $150$ mm estão formalmente dispensados da aplicação da norma, independentemente do fluido ou pressão de operação \cite{brasil_nr13_2022}.
 
 A NR-13 organiza os vasos de pressão em categorias de risco (de I a V, onde a Categoria I representa a classe de risco mais elevado e a Categoria V o menor risco), as quais regulam diretamente a periodicidade máxima permitida para as inspeções de segurança internas e externas e testes de integridade \cite{brasil_nr13_2022}. Essa categorização é definida em função de dois parâmetros principais: a \textbf{Classe de Fluido} e o \textbf{Grupo de Potencial de Risco} \cite{brasil_nr13_2022}.
 
-\textbf{Classes de Fluido (Subitem 13.5.1.1.1):}Os fluidos de processo contidos nos vasos de pressão são classificados em quatro classes distintas com base em sua inflamabilidade, toxicidade e reatividade \cite{brasil_nr13_2022}:
+\textbf{Classes de Fluido (Subitem 13.5.1.1.1):} Os fluidos de processo contidos nos vasos de pressão são classificados em quatro classes distintas com base em sua inflamabilidade, toxicidade e reatividade \cite{brasil_nr13_2022}:
 
 \begin{itemize}
   \item \textbf{Classe A:} Fluidos inflamáveis; combustíveis com temperatura de operação igual ou superior a $200$ ºC; fluidos tóxicos com limite de tolerância igual ou inferior a $20$ ppm; hidrogênio e acetileno.
@@ -69,7 +68,8 @@ A NR-13 organiza os vasos de pressão em categorias de risco (de I a V, onde a C
   \item \textbf{Classe D:} Outros fluidos não enquadrados nas classes anteriores (como água potável ou fluidos inertes).
 \end{itemize}
 
-\textbf{Grupo de Potencial de Risco (Subitem 13.5.1.1.3):} Estabelecido a partir do produto matemático $P.V$, onde $P$ é o módulo da pressão máxima de operação em megapascais ($"MPa"$) e $V$ é o volume interno do vaso em metros cúbicos ($"m"^3$), divididos nos seguintes cinco grupos \cite{brasil_nr13_2022}:
+\textbf{Grupo de Potencial de Risco (Subitem 13.5.1.1.3):} Estabelecido a partir do produto matemático $P.V$, onde $P$ é o módulo da pressão máxima de operação em megapascais (MPa) e $V$ é o volume interno do vaso em metros cúbicos (m³), divididos nos seguintes cinco grupos \cite{brasil_nr13_2022}:
+
 \begin{itemize}
   \item \textbf{Grupo 1:} $P.V \ge  100$;
   \item \textbf{Grupo 2:} $100 > P.V \ge  30$;
@@ -122,10 +122,10 @@ Cruzando-se as matrizes de Classe de Fluido com o Grupo de Potencial de Risco, a
 Conforme a Subseção A, Parte UG do ASME Seção VIII Divisão 1, as fórmulas utilizadas para o cálculo da espessura mínima requerida ($t$) e da Pressão Máxima de Trabalho Admissível (PMTA, ou $P$) de cascos cilíndricos sob pressão interna são baseadas na tensão circunferencial solicitando as juntas soldadas longitudinais \cite{asme_sec8_div1_2019}. Quando a espessura do costado não excede a metade do raio interno, ou quando a pressão interna não ultrapassa o limite elástico $0,385 S E$, aplicam-se as seguintes expressões de projeto (UG-27) \cite{asme_sec8_div1_2019}:
 
 \begin{equation}
-    t = \frac{P \, R}{S \, E - 0{,}6 \, P} \quad \text{ou} \quad P = \frac{S \, E \, t}{R + 0{,}6 \, t}.
+    t = \frac{P \, R}{S \, E - 0{,}6 \, P} \quad \text{ou} \quad P = \frac{S \, E \, t}{R + 0{,}6 \, t},
 \end{equation} \label{eq-asme-circunferencial}
 
-Onde:
+onde:
 
 \begin{itemize}
   \item $t$ é a espessura mínima de parede requerida (excluindo sobrespessuras de corrosão), em milímetros ($"mm"$) \cite{asme_sec8_div1_2019};
@@ -161,13 +161,13 @@ O tensor de deformações infinitesimais $\mathbf{\epsilon}$ é definido como a 
 
 Contudo, a física dos meios contínuos impõe restrições severas a essas componentes devido às simetrias físicas dos tensores de tensão e deformação, bem como a princípios termodinâmicos \cite{lai2010continuum}:
 
-1. \textbf{Simetria do Tensor de Tensões:} Em virtude da conservação do momento angular (e na ausência de momentos de corpo distribuídos), o tensor de tensões de Cauchy é simétrico ($\sigma_{(ij)} = \sigma_{(ji)}$). Isto resulta na simetria menor esquerda do tensor de rigidez \cite{Sadd2009}:
+1. \textbf{Simetria do Tensor de Tensões:} Em virtude da conservação do momento angular (e na ausência de momentos de corpo distribuídos), o tensor de tensões de Cauchy é simétrico ($\sigma_{ij} = \sigma_{ji}$). Isto resulta na simetria menor esquerda do tensor de rigidez \cite{Sadd2009}:
 
 \begin{equation}
     C_{ijkl} = C_{jikl}.
 \end{equation} \label{eq:sym_left}
 
-2. \textbf{Simetria do Tensor de Deformações:} Por definição cinemática, o tensor de pequenas deformações é a parte simétrica do gradiente do vetor deslocamento ($\epsilon_{(kl)} = \frac{1}{2}(u_{(k,l)} + u_{(l,k)})$). Isto implica na simetria menor direita \cite{Sadd2009}:
+2. \textbf{Simetria do Tensor de Deformações:} Por definição cinemática, o tensor de pequenas deformações é a parte simétrica do gradiente do vetor deslocamento ($\epsilon_{kl} = \frac{1}{2}(u_{k,l} + u_{l,k})$). Isto implica na simetria menor direita \cite{Sadd2009}:
 
 \begin{equation}
     C_{ijkl} = C_{ijlk}.
@@ -197,7 +197,7 @@ A introdução da simetria maior dada pela \eqref{eq:sym_major} impõe que a mat
 
 \subsection{Notação de Voigt e a Redução Matricial 6x6}
 
-Com o intuito de simplificar a manipulação algébrica e a implementação computacional, utiliza-se a Notação de Voigt para contrair os tensores de segunda e quarta ordens em arranjos matriciais de menor dimensão \cite{Sadd2009}. A contração de índices segue o algoritmo padrão de mapeamento para os índices de tensão e deformação normais e cisalhantes :
+Com o intuito de simplificar a manipulação algébrica e a implementação computacional, utiliza-se a Notação de Voigt para contrair os tensores de segunda e quarta ordens em arranjos matriciais de menor dimensão \cite{Sadd2009}. A contração de índices segue o algoritmo padrão de mapeamento para os índices de tensão e deformação normais e cisalhantes, conforme \ref{tab:voigt_notation}.
 
 \begin{quadro}[htbp]
 \centering
@@ -205,7 +205,10 @@ Com o intuito de simplificar a manipulação algébrica e a implementação comp
 \label{tab:voigt_notation}
 \begin{tabular}{c c c c}
 \hline
-\textbf{Indice Tensorial $(ij)$} & \textbf{Indice de Voigt $(\alpha)$} & \textbf{Tensao Voigt ($\sigma_\alpha$)} & \textbf{Deformacao Voigt ($\epsilon_\alpha$)} \\ \hline
+\makecell{\textbf{Indice Tensorial} \\ \textbf{$(ij)$}} & 
+\makecell{\textbf{Indice de Voigt} \\ \textbf{$(\alpha)$}} & 
+\makecell{\textbf{Tensao Voigt} \\ \textbf{($\sigma_\alpha$)}} & 
+\makecell{\textbf{Deformacao Voigt} \\ \textbf{($\epsilon_\alpha$)}} \\ \hline
 $11$ & $1$ & $\sigma_1 = \sigma_{11}$ & $\epsilon_1 = \epsilon_{11}$ \\
 $22$ & $2$ & $\sigma_2 = \sigma_{22}$ & $\epsilon_2 = \epsilon_{22}$ \\
 $33$ & $3$ & $\sigma_3 = \sigma_{33}$ & $\epsilon_3 = \epsilon_{33}$ \\
@@ -217,7 +220,7 @@ $12$ ou $21$ & $6$ & $\sigma_6 = \tau_{12}$ & $\epsilon_6 = \gamma_{12} = 2\epsi
 
 É de extrema importância frisar que, ao contrair o tensor de deformações, introduz-se um fator multiplicador de 2 nas componentes cisalhantes ($\gamma_\alpha = 2\epsilon_{(i j)}$ para $i \neq  j$), de modo a preservar o trabalho interno virtual $d W = \sigma_{(i j)} d \epsilon_{(i j)} = \sigma_\alpha d \epsilon_\alpha$ \cite{Sadd2009}.
 
-Aplicando a notação de Voigt, a Lei de Hooke tridimensional assume a forma matricial \cite{Sadd2009}:
+Aplicando a notação de Voigt, a Lei de Hooke tridimensional assume a forma matricial da Tabela \ref{eq:voigt_matrix_anisotropic} \cite{Sadd2009}:
 
 \begin{equation}
   \begin{aligned}
@@ -243,11 +246,11 @@ Aplicando a notação de Voigt, a Lei de Hooke tridimensional assume a forma mat
   \gamma_{13} \\
   \gamma_{12}
 \end{bmatrix}.
-  \end{aligned}
-  \label{eq:voigt_matrix_anisotropic}
+\end{aligned}
+\label{eq:voigt_matrix_anisotropic}
 \end{equation}
 
-A equação \eqref{eq:voigt_matrix_anisotropic} representa a relação constitutiva de um material triclínico genérico, caracterizado por 21 componentes de rigidez elástica independentes e acoplamento total entre deformações normais e tensões cisalhantes (e vice-versa) \cite{Sadd2009}.
+A \eqref{eq:voigt_matrix_anisotropic} representa a relação constitutiva de um material triclínico genérico, caracterizado por 21 componentes de rigidez elástica independentes e acoplamento total entre deformações normais e tensões cisalhantes (e vice-versa) \cite{Sadd2009}.
 
 \subsection{Classes de Simetria Elástica e Redução de Constantes}
 
@@ -266,7 +269,7 @@ Se o material possui um único plano de simetria elástica (por exemplo, o plano
   0 & 0 & 0 & C_{45} & C_{55} & 0 \\
   C_{16} & C_{26} & C_{36} & 0 & 0 & C_{66}
 \end{bmatrix}.
-  \end{aligned}
+  \end{aligned}.
   \label{eq:monoclinic_stiffness}
 \end{equation}
 
@@ -283,7 +286,7 @@ Se o material possui três planos ortogonais de simetria mecânica (como é o ca
   0 & 0 & 0 & 0 & C_{55} & 0 \\
   0 & 0 & 0 & 0 & 0 & C_{66}
 \end{bmatrix}.
-  \end{aligned}
+  \end{aligned}.
   \label{eq:orthotropic_stiffness}
 \end{equation}
 
@@ -315,14 +318,14 @@ A relação de deformação-tensão (Lei de Hooke invertida) para materiais orto
   \tau_{13} \\
   \tau_{12}
 \end{bmatrix}.
-  \end{aligned}
+  \end{aligned}.
   \label{eq:orthotropic_compliance}
 \end{equation}
 
 Como a matriz de flexibilidade $[S] = [C]^{(-1)}$ é necessariamente simétrica ($S_{(\alpha\beta)} = S_{(\beta\alpha)}$), as seguintes equações de reciprocidade (uma generalização da Lei de Betti) devem ser rigorosamente atendidas pelas propriedades elásticas de engenharia \cite{Timoshenko_1951}:
 
 \begin{equation}
-    \frac{\nu_{ij}}{E_i} = \frac{\nu_{(ji)}}{E_j} , \quad \text{para} \quad i, j = 1, 2, 3.  
+    \frac{\nu_{ij}}{E_i} = \frac{\nu_{ji}}{E_j} , \quad \text{para} \quad i, j = 1, 2, 3.  
 \end{equation}\label{eq:betti_reciprocity}
 
 \subsubsection{Material Transversalmente Isotrópico (1 Plano de Isotropia)}
@@ -338,13 +341,13 @@ Se, em qualquer ponto do meio elástico, existe um plano físico no qual as prop
   0 & 0 & 0 & 0 & C_{55} & 0\\
   0 & 0 & 0 & 0 & 0 & C_{55}
   \end{bmatrix},
-  \end{aligned}
+  \end{aligned},
   \label{eq:transverse_isotropic_stiffness}
 \end{equation}
 
 onde o termo de cisalhamento no plano de isotropia é definido pela relação clássica $C_{44} = \frac{1}{2}(C_{22} - C_{23})$, análoga à relação elástica linear de materiais puramente isotrópicos \cite{Sadd2009}.
 
-\subsection{Origem Física do Comportamento Ortotrópico Cilíndrico Macroscópico}
+\subsection{Origem Física do Comportamento Ortotrópico Cilíndrico Macroscópico} \label{sec:comp_ortotropico}
 
 A modelagem de vasos de pressão multicamadas, como cilindros bimetálicos compostos por lâminas delgadas e alternadas de aço carbono e ligas de alumínio, introduz um fenômeno físico-matemático de enorme importância: a \textbf{transição de simetria induzida por homogeneização} \cite{bakhvalov1989}.
 
@@ -374,8 +377,11 @@ As teorias de Camada Única Equivalente (ESL) reduzem o problema tridimensional 
 \subsubsection{Teoria Clássica de Laminação de Placas (CLT)}
 
 A Teoria Clássica de Laminação (CLT — \textbf{Classical Lamination Theory}), fundamentada nas hipóteses de Kirchhoff-Love para cascas delgadas, assume que qualquer linha reta originalmente normal à superfície neutra do cilindro permanece \cite{RMJones2018}:
+
 1. Reta após a deformação;
+
 2. Normal à superfície deformada;
+
 3. Inalterada em seu comprimento (extensão vertical nula, $\epsilon_z = 0$).
 
 Sob estas premissas cinemáticas, o campo de deslocamentos axial $u_z$ e circunferencial $u_\theta$ a uma coordenada radial $r$ (adotando a superfície média como referência de espessura $z$) é escrito como \cite{RMJones2018}:
@@ -393,7 +399,7 @@ Sob estas premissas cinemáticas, o campo de deslocamentos axial $u_z$ e circunf
 onde $u_z^0$ e $u_\theta^0$ são os deslocamentos no plano médio e $w$ é o deslocamento radial. A principal implicação física da \eqref{eq:clt_disp1} e \eqref{eq:clt_disp2} é a anulação das deformações por cisalhamento transversal elástico \cite{RMJones2018}:
 
 \begin{equation}
-     \gamma_{(rz)} = 2\epsilon_{(rz)} = 0, \quad \gamma_{(r\theta)} = 2\epsilon_{(r\theta)} = 0 .
+     \gamma_{rz} = 2\epsilon_{rz} = 0, \quad \gamma_{r\theta} = 2\epsilon_{(r\theta)} = 0.
 \end{equation} \label{eq:clt_shear}
 
 A ausência de deformação de cisalhamento transversal restringe a aplicabilidade da CLT estritamente a cascas muito finas ($R_{int}/t \ge  10$), uma vez que o erro introduzido ao ignorar a flexibilidade ao cisalhamento se propaga rapidamente para o cálculo de deflexões e frequências naturais à medida que a espessura aumenta \cite{RMJones2018}.
@@ -439,10 +445,10 @@ Considere a interface perfeitamente aderida entre a camada $k$ e a camada $k+1$ 
 \end{equation} \label{eq:cont_disp}
 
 \begin{equation}
-    [[ \sigma_{(ri)} ]] = \sigma_{(ri)}^{(k+1)}(r_k) - \sigma_{(ri)}^{(k)}(r_k) = 0, \quad (i = r, \theta, z) .
+    [[ \sigma_{ri} ]] = \sigma_{ri}^{(k+1)}(r_k) - \sigma_{ri}^{(k)}(r_k) = 0, \quad (i = r, \theta, z) .
 \end{equation} \label{eq:cont_stress}
 
-A \eqref{eq:cont_disp} impõe que o vetor de deslocamento seja contínuo ao longo de toda a espessura para evitar a abertura de vazios ou o escorregamento entre as fases. Da mesma forma, a \eqref{eq:cont_stress} exige que a tensão normal radial ($\sigma_{(rr)}$) e as tensões de cisalhamento transversal ($\tau_{(rz)}, \tau_{(r\theta)}$) sejam estritamente contínuas na interface para satisfazer o equilíbrio infinitesimal \cite{RMJones2018}.
+A \eqref{eq:cont_disp} impõe que o vetor de deslocamento seja contínuo ao longo de toda a espessura para evitar a abertura de vazios ou o escorregamento entre as fases. Da mesma forma, a \eqref{eq:cont_stress} exige que a tensão normal radial ($\sigma_{rr}$) e as tensões de cisalhamento transversal ($\tau_{rz}, \tau_{r\theta}$) sejam estritamente contínuas na interface para satisfazer o equilíbrio infinitesimal \cite{RMJones2018}.
 
 Contudo, os módulos de elasticidade e cisalhamento das fases sofrem saltos bruscos na transição das camadas (por exemplo, o módulo de cisalhamento do aço é cerca de três vezes superior ao do alumínio, $G_{\text{aço}} \approx 77 \text{ GPa}$ vs $G_{\text{alu}} \approx 26 \text{ GPa}$). Aplicando-se a Lei de Hooke para o cisalhamento transversal, temos \cite{RMJones2018}:
 
@@ -450,13 +456,13 @@ Contudo, os módulos de elasticidade e cisalhamento das fases sofrem saltos brus
     \tau_{rz} = G(r) \gamma_{r z} (r). 
 \end{equation} \label{eq:hooke_shear}
 
-Para garantir a continuidade da tens?o de cisalhamento ($\tau_{(rz)}^{(k)} = \tau_{(rz)}^{(k+1)}$) sob a descontinuidade abrupta do m?dulo de cisalhamento ($G^{(k)} \neq G^{(k+1)}$), a deforma??o por cisalhamento transversal ($\gamma_{(rz)}$) obrigatoriamente sofre um salto abrupto na interface \cite{RMJones2018}:
+Para garantir a continuidade da tensão de cisalhamento ($\tau_{rz}^{(k)} = \tau_{rz}^{(k+1)}$) sob a descontinuidade abrupta do módulo de cisalhamento ($G^{(k)} \neq G^{(k+1)}$), a deformação por cisalhamento transversal ($\gamma_{(rz)}$) obrigatoriamente sofre um salto abrupto na interface \cite{RMJones2018}:
 
 \begin{equation}
-    [[ \gamma_{(rz)} ]] = \tau_{(rz)}(r_k) \left( \frac{1}{G^{(k+1)}} - \frac{1}{G^{(k)}} \right) \neq 0. 
+    [[ \gamma_{(rz)} ]] = \tau_{rz}(r_k) \left( \frac{1}{G^{(k+1)}} - \frac{1}{G^{(k)}} \right) \neq 0. 
 \end{equation} \label{eq:jump_shear}
 
-Como a deformação por cisalhamento transversal $\gamma_{(rz)}$ é diretamente proporcional à derivada do deslocamento longitudinal em relação ao raio ($\partial_r u_z$), o salto na deformação manifesta-se matematicamente como uma \textbf{descontinuidade na primeira derivada do campo de deslocamentos} ($\partial_r u_i$) \cite{RMJones2018}.
+Como a deformação por cisalhamento transversal $\gamma_{rz}$ é diretamente proporcional à derivada do deslocamento longitudinal em relação ao raio ($\partial_r u_z$), o salto na deformação manifesta-se matematicamente como uma \textbf{descontinuidade na primeira derivada do campo de deslocamentos} ($\partial_r u_i$) \cite{RMJones2018}.
 
 Graficamente, esse fenômeno traduz-se em mudanças súbitas e localizadas de inclinação nas curvas de deslocamento radial ou axial exatamente nos pontos das interfaces elásticas, gerando o formato geométrico de "cotovelos" ou \textbf{"kinks"} conhecido na literatura científica de compósitos laminados como \textbf{comportamento em zigue-zague} (\textbf{zig-zag effect}) \cite{RMJones2018}. As teorias ESL, por assumirem aproximações polinomiais contínuas (C¹-contínuas) de deslocamento ao longo de toda a espessura, são matematicamente incapazes de reproduzir esses kinks elásticos locais, resultando em subestimação severa das deformações interlaminares de cisalhamento \cite{RMJones2018}.
 
@@ -467,32 +473,37 @@ A continuidade da tensão normal radial $\sigma_{rr}$ e das tensões de cisalham
 Para representar com precisão física o efeito zigue-zague sem recorrer a simulações elásticas tridimensionais (3D) completas de altíssimo custo computacional, foram desenvolvidas formulações cinemáticas avançadas: as Teorias Camada a Camada (\textbf{Layerwise Theories}) e as Teorias Zigue-Zague (ZZT) \cite{PartonReport}.
 
 1. \textbf{Teorias Camada a Camada (Layerwise):} Nesta abordagem, as equações de deslocamento 2D são formuladas de forma independente para cada uma das $N$ camadas do laminado, conectando as variáveis nas interfaces por equações de restrição de continuidade \cite{PartonReport}. Embora extremamente precisas para capturar os "kinks" e as tensões interlaminares de borda livre, as teorias \textbf{layerwise} possuem a severa desvantagem de que o número total de variáveis de deslocamento (graus de liberdade) da estrutura cresce linearmente com o número de camadas ($N$), tornando o método proibitivo para cilindros de múltiplos períodos ou COPVs de dezenas de lâminas.
+
 2. \textbf{Teorias Zigue-Zague (ZZT — Zig-Zag Theories):} As ZZT superam essa limitação ao enriquecer as teorias de camada única equivalente (como a FSDT) através da superposição de uma função em zigue-zague contínua por partes ($zeta_i (z)$) de amplitude variável, de modo a induzir de forma analítica a descontinuidade de derivada desejada nas interfaces \cite{PartonReport}:
 
 \begin{equation}
-  u_z(r, \theta, z) = u_z^0(r, \theta) + z \phi_z(r, \theta) + \sum_{k=1}^{N-1} \zeta_k(z) \hat{\phi}_z^k(r, \theta)
+  u_z(r, \theta, z) = u_z^0(r, \theta) + z \phi_z(r, \theta) + \sum_{k=1}^{N-1} \zeta_k(z) \hat{\phi}_z^k(r, \theta).
   \label{eq:zzt_disp}
 \end{equation}
 
-As funções de enriquecimento $\zeta_k(z)$ são pré-calculadas analiticamente de forma a satisfazer a priori as condições de continuidade de tensões interlaminares na interface (\eqref{eq:cont_stress}). Como resultado prático, as Teorias Zigue-Zague conseguem capturar com precisão cirúrgica os "kinks" nos deslocamentos e prever o início de falhas por delaminação interlaminares mantendo o número total de graus de liberdade do modelo matemático independente do número de camadas do compósito, oferecendo uma excelente alternativa computacional para análises mecânicas locais \cite{PartonReport}.
+As funções de enriquecimento $\zeta_k(z)$ são pré-calculadas analiticamente de forma a satisfazer a priori as condições de continuidade de tensões interlaminares na interface \eqref{eq:cont_stress}. Como resultado prático, as Teorias Zigue-Zague conseguem capturar com precisão cirúrgica os "kinks" nos deslocamentos e prever o início de falhas por delaminação interlaminares mantendo o número total de graus de liberdade do modelo matemático independente do número de camadas do compósito, oferecendo uma excelente alternativa computacional para análises mecânicas locais \cite{PartonReport}.
 
 \subsection{Justificativa para a Adoção da Homogeneização Assintótica (MHA) frente às ZZT}
 
-Embora as Teorias Zigue-Zague (ZZT) representem um avanço cinematográfico significativo ao desacoplar os graus de liberdade globais do número de camadas $N$, a adoção do Método de Homogeneização Assintótica (MHA) se justifica por razões de escalabilidade, rigor matemático e facilidade de implementação numérica no projeto de vasos multicamadas com alto número de períodos \cite{bakhvalov1989}:
+Embora as Teorias Zigue-Zague (ZZT) representem um avanço significativo ao desacoplar os graus de liberdade globais do número de camadas $N$, a adoção do Método de Homogeneização Assintótica (MHA) se justifica por razões de escalabilidade, rigor matemático e facilidade de implementação numérica no projeto de vasos multicamadas com alto número de períodos \cite{bakhvalov1989}:
 
-1. \textbf{Inviabilidade Algébrica sob Alta Periodicidade:} Nas ZZT, as funções de enriquecimento local $zeta_k (z)$ e os coeficientes de acoplamento precisam ser formulados e pré-calculados analiticamente de interface em interface ($N-1$ interfaces) \cite{bakhvalov1989}. Para cilindros bimetálicos de alta densidade periódica ou estruturas com centenas de microcamadas (em que $N$ cresce consideravelmente), a montagem desse sistema algébrico de enriquecimento torna-se altamente complexa, onerosa e propensa a erros numéricos de condicionamento. O MHA contorna isso completamente ao desacoplar as escalas de análise: o problema físico global é resolvido como um contínuo perfeitamente homogêneo, cuja complexidade matemática é invariante em relação ao número real de camadas \cite{bakhvalov1989}.
+1. \textbf{Inviabilidade Algébrica sob Alta Periodicidade:} Nas ZZT, as funções de enriquecimento local $\zeta_k (z)$ e os coeficientes de acoplamento precisam ser formulados e pré-calculados analiticamente de interface em interface ($N-1$ interfaces) \cite{bakhvalov1989}. Para cilindros bimetálicos de alta densidade periódica ou estruturas com centenas de microcamadas (em que $N$ cresce consideravelmente), a montagem desse sistema algébrico de enriquecimento torna-se altamente complexa, onerosa e propensa a erros numéricos de condicionamento. O MHA contorna isso completamente ao desacoplar as escalas de análise: o problema físico global é resolvido como um contínuo perfeitamente homogêneo, cuja complexidade matemática é invariante em relação ao número real de camadas \cite{bakhvalov1989}.
 
-2. \textbf{Rigor Matemático e Convergência Provada:} Ao contrário das ZZT, que se baseiam em aproximações cinemáticas ad hoc (ou \textbf{ansatz} físicos), o MHA é ancorado no rigor da análise assintótica clássica e na teoria da $H$-convergência elíptica \cite{bakhvalov1989}. Ele fornece uma prova formal de consistência matemática na qual, por meio do Teorema da Relação de Proximidade em espaços de Sobolev ($L^2$ e $H^1$), a diferença entre a solução heterogênea do MEF e a aproximação homogeneizada decresce de forma estritamente linear com o parâmetro de escala pequena ($\epsilon = l/L -> 0$) \cite{bakhvalov1989}. Isso garante que, quanto maior for a densidade de camadas do vaso, mais exata e robusta é a resposta fornecida pelo MHA.
+2. \textbf{Rigor Matemático e Convergência Provada:} Ao contrário das ZZT, que se baseiam em aproximações cinemáticas ad hoc, o MHA é ancorado no rigor da análise assintótica clássica e na teoria da $H$-convergência elíptica \cite{bakhvalov1989}. Ele fornece uma prova formal de consistência matemática na qual, por meio do Teorema da Relação de Proximidade em espaços de Sobolev ($L^2$ e $H^1$), a diferença entre a solução heterogênea do MEF e a aproximação homogeneizada decresce de forma estritamente linear com o parâmetro de escala pequena ($\varepsilon = l/L -> 0$) \cite{bakhvalov1989}. Isso garante que, quanto maior for a densidade de camadas do vaso, mais exata e robusta é a resposta fornecida pelo MHA.
 
 3. \textbf{Acoplamento Direto e Simplicidade em Solvers de Elementos Finitos (FEniCS):} A implementação numérica de elementos finitos enriquecidos baseados em ZZT exige o desenvolvimento de elementos customizados não padronizados e formulações variacionais complexas (geralmente indisponíveis em pacotes de MEF comerciais ou open-source) \cite{logg2012automated}. Por outro lado, o MHA permite utilizar elementos lagrangeanos quadráticos clássicos em malhas bidimensionais axissimétricas comuns. O solver do FEniCS resolve o equilíbrio global sem qualquer modificação em suas matrizes de rigidez elástica homogêneas nativas, e o problema de célula local (1D) é resolvido de forma independente e direta, simplificando enormemente a programação e estabilidade numérica do código \cite{logg2012automated}.
 
 4. \textbf{Capacidade de Reconstrução de Campos Locais e Interlaminares:} Uma das maiores vantagens do MHA é o seu caráter de modelagem multiescala bidirecional. Após obter a solução macroscópica homogeneizada suave $u_0(r)$, o comportamento local em zigue-zague dos deslocamentos e as flutuações das tensões interlaminares em cada camada individual podem ser reconstruídos com exatidão analítica a posteriori em qualquer ponto através dos corretores locais elásticos (incluindo a função de perturbação local $N_1(y)$) \cite{bakhvalov1989}:
-  $ u_i^\epsilon(r) \approx u_{0,i}(r) + \epsilon N_{1,ij}(y) \frac{\partial u_{0,j}}{\partial r} $ \label{eq:correction_mha}
-  Dessa forma, o MHA recupera toda a física microscópica e as descontinuidades de derivada ("kinks") na interface sem sobrecarregar a cinemática global da estrutura \cite{bakhvalov1989}.
+
+\begin{equation}
+  u_i^\epsilon(r) \approx u_{0,i}(r) + \epsilon N_{1,ij}(y) \frac{\partial u_{0,j}}{\partial r}
+\end{equation} \label{eq:correction_mha}
+
+Dessa forma, o MHA recupera toda a física microscópica e as descontinuidades de derivada ("kinks") na interface sem sobrecarregar a cinemática global da estrutura \cite{bakhvalov1989}.
 
 \section{Métodos de Homogeneização e a Transição Micro-Macro}
 
-Conforme discutido na Seção 2.2 (Origem Física do Comportamento Ortotrópico Cilíndrico Macroscópico), o empilhamento periódico de camadas isotrópicas induz ortotropia macroscópica via médias de Backus e os limites clássicos de Voigt e Reuss. A presente seção formaliza matematicamente esses conceitos e apresenta o formalismo do Método de Homogeneização Assintótica (MHA).
+Conforme discutido na Seção \ref{sec:comp_ortotropico} (Origem Física do Comportamento Ortotrópico Cilíndrico Macroscópico), o empilhamento periódico de camadas isotrópicas induz ortotropia macroscópica via médias de Backus e os limites clássicos de Voigt e Reuss. A presente seção formaliza matematicamente esses conceitos e apresenta o formalismo do Método de Homogeneização Assintótica (MHA).
 
 A modelagem de materiais heterogêneos com microestrutura complexa impõe desafios severos à análise mecânica clássica. A presença de fases distintas com propriedades mecânicas discrepantes resulta em coeficientes elétricos ou elásticos que oscilam de forma extremamente rápida na escala microscópica. Resolver as equações de equilíbrio elástico em domínios dessa natureza por meio de técnicas discretas diretas, como o Método dos Elementos Finitos (MEF), exige um refinamento de malha tão severo que o custo computacional torna-se proibitivo para estruturas de escala industrial \cite{bakhvalov1989}. Esta seção aborda a transição conceitual e matemática entre as escalas micro e macro, apresentando os limites elásticos clássicos, o modelo de médias de Backus para estratificados e o formalismo rigoroso do Método de Homogeneização Assintótica (MHA).
 
@@ -500,28 +511,28 @@ A modelagem de materiais heterogêneos com microestrutura complexa impõe desafi
 
 Historicamente, o problema de determinar propriedades físicas efetivas para meios heterogêneos remonta a trabalhos fundamentais de Poisson, Maxwell, Rayleigh, Voigt e Reuss \cite{PartonReport}. No campo da mecânica dos sólidos, duas formulações fundamentais baseadas em médias volumétricas simples consolidaram-se como balizas analíticas:
 
-1. \textbf{Abordagem de Voigt (Média Aritmética):} Assume que o campo de deformações é perfeitamente uniforme em todo o composto (hipótese de isodeformação ou \textit{isostrain}). A rigidez efetiva equivalente $C_(i j)^V$ é calculada diretamente como a média aritmética ponderada pelas frações volumétricas das fases constituintes:
+1. \textbf{Abordagem de Voigt (Média Aritmética):} Assume que o campo de deformações é perfeitamente uniforme em todo o composto (hipótese de isodeformação ou \textit{isostrain}). A rigidez efetiva equivalente $C_{i j}^V$ é calculada diretamente como a média aritmética ponderada pelas frações volumétricas das fases constituintes:
   
 \begin{equation}
     \hat{C}_{ij} = \langle C_{ij}(y) \rangle = \sum_{k=1}^{N} V_k C_{ij}^{(k)} ,
 \end{equation} \label{eq:voigt_mean}
 
-onde $V_k$ representa a fração volumétrica da fase $k$ e $C_{(ij)}^{(k)}$ seu respectivo coeficiente elástico. Termodinamicamente, o modelo de Voigt estabelece o limite superior absoluto para a rigidez do composto \cite{bakhvalov1989}.
+onde $V_k$ representa a fração volumétrica da fase $k$ e $C_{ij}^{(k)}$ seu respectivo coeficiente elástico. Termodinamicamente, o modelo de Voigt estabelece o \textbf{limite superior absoluto} para a rigidez do composto \cite{bakhvalov1989}.
 
 2. \textbf{Abordagem de Reuss (Média Harmônica):} Assume que o campo de tensões é uniforme ao longo de todo o domínio (hipótese de isotensão ou \textit{isostress}). A compliância efetiva equivalente $S_(i j)^R$ (inverso da rigidez) é expressa como a média ponderada das compliâncias locais:
 
 \begin{equation}
-  S_{(ij)}^R = \langle S_{(ij)}(y) \rangle = \sum_{k=1}^{N} V_k S_{(ij)}^{(k)} \quad \Leftrightarrow \quad C_{(ij)}^R = \langle C_{(ij)}^{-1}(y) \rangle^{-1}
+  S_{ij}^R = \langle S_{ij}(y) \rangle = \sum_{k=1}^{N} V_k S_{ij}^{(k)} \quad \Leftrightarrow \quad C_{ij}^R = \langle C_{ij}^{-1}(y) \rangle^{-1}.
   \label{eq:reuss_mean}
 \end{equation}
 
-A média de Reuss representa o limite inferior elástico da estrutura heterogênea \cite{bakhvalov1989}.
+A média de Reuss representa o \text{limite inferior elástico} da estrutura heterogênea \cite{bakhvalov1989}.
 
 A diferença entre os limites de Voigt e Reuss é conhecida na literatura micromecânica como o \textbf{Garfo de Hill} (\textit{Hill's fork}) \cite{PartonReport}. Em materiais compósitos com alto contraste de rigidez entre as fases (como o par aço-alumínio ou fibra de carbono e resina epóxi), a distância entre os limites elásticos superior e inferior torna-se demasiadamente larga, de forma que as estimativas médias clássicas perdem a utilidade prática para o projeto estrutural de precisão. Isto justifica a necessidade de métodos matemáticos mais rigorosos, capazes de resolver as equações de célula local de forma exata.
 
 \subsection{Homogeneização de Meios Estratificados e a Média de Backus}
 
-A formulação de Backus (1962) para meios estratificados, introduzida na Seção 2.2, é apresentada a seguir em detalhe analítico, com a dedução das médias harmônicas (Reuss) para a direção transversal e das médias aritméticas corrigidas (Voigt modificado) para as direções paralelas.
+A formulação de Backus (1962) para meios estratificados, introduzida na Seção \ref{sec:comp_ortotropico}, é apresentada a seguir em detalhe analítico, com a dedução das médias harmônicas (Reuss) para a direção transversal e das médias aritméticas corrigidas (Voigt modificado) para as direções paralelas.
 
 Para estruturas compostas por camadas paralelas alternadas de materiais isotrópicos, George Backus (1962) deduziu uma formulação analítica exata que descreve o comportamento macroscópico equivalente de ondas elásticas de longo comprimento \cite{Backus1962}. O modelo de Backus prova matematicamente que o empilhamento periódico de duas fases isotrópicas resulta em um meio macroscópico equivalente com comportamento \textbf{Transversalmente Isotrópico} \cite{Backus1962}.
 
@@ -533,10 +544,10 @@ As equações de Backus misturam médias harmônicas (Reuss) para a direção pe
     \hat{C}_{11} = \langle C_{11}^{-1}(y) \rangle^{-1} .
 \end{equation} \label{eq:backus_c11}
 
-\textbf{Direções Paralelas (Circunferencial $\theta$ e Axial $z$):} Como as camadas estão confinadas e ligadas rigidamente, elas deformam-se conjuntamente sob tração paralela (molas em paralelo). A rigidez efetiva circunferencial $C_(22)$ é expressa como uma média aritmética corrigida pelo acoplamento de Poisson das fases \cite{Backus1962}:
+\textbf{Direções Paralelas (Circunferencial $\theta$ e Axial $z$):} Como as camadas estão confinadas e ligadas rigidamente, elas deformam-se conjuntamente sob tração paralela (molas em paralelo). A rigidez efetiva circunferencial $C_{22}$ é expressa como uma média aritmética corrigida pelo acoplamento de Poisson das fases \cite{Backus1962}:
 
 \begin{equation}
-\hat{C}_{22} = \langle C_{22}(y) \rangle - \langle \nu(y) \rangle^2 \langle C_{11}^{-1}(y) \rangle^{-1}
+\hat{C}_{22} = \langle C_{22}(y) \rangle - \langle \nu(y) \rangle^2 \langle C_{11}^{-1}(y) \rangle^{-1}.
   \label{eq:backus_c22}
 \end{equation}
 
@@ -546,7 +557,7 @@ Sob a ótica do Método de Homogeneização Assintótica (MHA), quando o número
 
 O formalismo completo do MHA — incluindo a dedução do problema local, dos coeficientes efetivos e do problema homogeneizado — é desenvolvido no Capítulo 3 (Seções 3.2 a 3.4). A presente seção apresenta a fundamentação teórica e os resultados da literatura.
 
-O MHA baseia-se no \textbf{princípio da separação de escalas} em meios microperiódicos \cite{bakhvalov1989}. Define-se o parâmetro geométrico pequeno $\varepsilon = l/L \ll 1$, que representa a razão entre as dimensões características da microescala (comprimento da célula unitária, $l$) e da macroescala (tamanho global do domínio, $L$) \cite{bakhvalov1989}. A introdução da variável rápida $y = x/\varepsilon$ e da regra da cadeia $\frac{d}{dx} = \frac{\partial}{\partial x} + \frac{1}{\varepsilon}\frac{\partial}{\partial y}$ permite desacoplar as escalas \cite{bakhvalov1989}.
+O MHA baseia-se no \textbf{princípio da separação de escalas} em meios microperiódicos \cite{bakhvalov1989}. Define-se o parâmetro geométrico pequeno $\varepsilon = l/L \ll 1$, que representa a razão entre as dimensões características da microescala (comprimento da célula unitária, $l$) e da macroescala (tamanho global do domínio, $L$) \cite{bakhvalov1989}. A introdução da variável rápida $\mathbf{y} = \mathbf{x}/\varepsilon$ e da regra da cadeia $\frac{d}{dx} = \frac{\partial}{\partial x} + \frac{1}{\varepsilon}\frac{\partial}{\partial y}$ permite desacoplar as escalas \cite{bakhvalov1989}.
 
 O MHA propõe uma \textit{Solução Assintótica Formal} (SAF) $u^\infty(r,\varepsilon) = u_0(x) + \varepsilon u_1(x,y) + \mathcal{O}(\varepsilon^2)$, onde $u_0$ é o deslocamento macroscópico e $u_1$ a perturbação local \cite{bakhvalov1989}. A substituição da SAF nas equações de equilíbrio e a segregação por potências de $\varepsilon$ geram uma hierarquia de problemas: (i) termos de ordem $O(\varepsilon^{-2})$ confirmam a independência de $u_0$ da variável rápida; (ii) termos de ordem $O(\varepsilon^{-1})$ definem o \textbf{problema local} (funções corretoras $\chi^{(1)}$, $\chi^{(2)}$); e (iii) termos de ordem $O(\varepsilon^0)$ fornecem a \textbf{equação de equilíbrio macroscópica} homogeneizada \cite{bakhvalov1989}.
 
@@ -590,30 +601,33 @@ A conexão entre elementos adjuntos ocorre em pontos discretos chamados nós. De
   \mathbf{u}(\mathbf{x}) \approx \mathbf{N}(\mathbf{x}) \mathbf{d}^e, \quad \mathbf{v}(\mathbf{x}) \approx \mathbf{N}(\mathbf{x}) \mathbf{c}^e.
 \end{equation}
 
-  No desenvolvimento deste trabalho, adota-se os elementos elásticos de \textbf{Lagrange de grau 2} (elementos quadráticos) \cite{logg2012automated}. Ao contrário dos elementos de grau 1 (lineares), onde as derivadas primeiras do deslocamento (deformações) são constantes dentro do elemento, os polinômios quadráticos inserem nós adicionais nas arestas dos elementos. Isto confere as seguintes vantagens físicas \cite{logg2012automated}:
-
-1. \textbf{Captura de Gradientes Suaves:} Permite que o campo de deslocamentos assuma perfis parabólicos locais, o que melhora significativamente a estimativa de gradientes e picos de deformação em cascas delgadas e interfaces bimetálicas.
-2. \textbf{Minimização do Cisalhamento Parasita (Shear Locking):} Evita a rigidez artificial excessiva que afeta elementos lineares sob estados de flexão ou cisalhamento transversal intenso.
-3. \textbf{Acurácia nas Tensões:} Como a deformação $\mathbf{\epsilon}$ depende de derivadas espaciais do deslocamento ($\mathbf{\epsilon} = \mathbf{S} \mathbf{u}$), o uso de polinômios quadráticos para $\mathbf{u}$ garante que o campo de tensões $\mathbf{\sigma}$ varie linearmente ao longo do elemento, fornecendo excelente precisão na interface de descontinuidade elástica \cite{Sadd2009}.
+%  No desenvolvimento deste trabalho, adota-se os elementos elásticos de \textbf{Lagrange de grau 2} (elementos quadráticos) \cite{logg2012automated}. Ao contrário dos elementos de grau 1 (lineares), onde as derivadas primeiras do deslocamento (deformações) são constantes dentro do elemento, os polinômios quadráticos inserem nós adicionais nas arestas dos elementos. Isto confere as seguintes vantagens físicas \cite{logg2012automated}:
+%
+%1. \textbf{Captura de Gradientes Suaves:} Permite que o campo de deslocamentos assuma perfis parabólicos locais, o que melhora significativamente a estimativa de gradientes e picos de deformação em cascas delgadas e interfaces bimetálicas.
+%
+%2. \textbf{Minimização do Cisalhamento Parasita (Shear Locking):} Evita a rigidez artificial excessiva que afeta elementos lineares sob estados de flexão ou cisalhamento transversal intenso.
+%
+%3. \textbf{Acurácia nas Tensões:} Como a deformação $\mathbf{\epsilon}$ depende de derivadas espaciais do deslocamento ($\mathbf{\epsilon} = \mathbf{S} \mathbf{u}$), o uso de polinômios quadráticos para $\mathbf{u}$ garante que o campo de tensões $\mathbf{\sigma}$ varie linearmente ao longo do elemento, fornecendo excelente precisão na interface de descontinuidade elástica \cite{Sadd2009}.
 
 \subsection{Formulação Variacional Fraca do problema de equilíbrio e a Métrica Axissimétrica}
 
-A equação governante do equilíbrio elástico tridimensional (equação de Cauchy) na ausência de forças de corpo é expressa por:
+\citeonline{Sadd2009} expressa a equação governante do equilíbrio elástico tridimensional (equação de Cauchy) na ausência de forças de corpo por:
 
 \begin{equation}
-  -\nabla \cdot \boldsymbol{\sigma} = \mathbf{0}, \quad \mathbf{x} \in \Omega
-\end{equation}
+  -\nabla \cdot \boldsymbol{\sigma} = \mathbf{0}, \quad \mathbf{x} \in \Omega.
+  \label{eq:equilibrio_cauchy}
+\end{equation} 
 
 Para transpor o problema do espaço diferencial de Sobolev para uma formulação integral solúvel numericamente, aplica-se o Princípio dos Trabalhos Virtuais (PTV), multiplicando a equação de equilíbrio por um campo de deslocamentos virtuais $\mathbf{v}$ e integrando sobre o domínio $\Omega$:
 
 \begin{equation}
-  -\int_\Omega (\nabla \cdot \boldsymbol{\sigma}) \cdot \mathbf{v} \, d\Omega = 0
+  -\int_\Omega (\nabla \cdot \boldsymbol{\sigma}) \cdot \mathbf{v} \, d\Omega = 0.
 \end{equation}
 
 Aplicando o teorema da divergência de Gauss e a integração por partes no termo de maior ordem (para reduzir a exigência de diferenciabilidade), obtém-se a forma fraca (ou variações):
 
 \begin{equation}
-  \int_\Omega \boldsymbol{\sigma}(\mathbf{u}) : \boldsymbol{\epsilon}(\mathbf{v}) \, d\Omega = \int_{\Gamma_t} \mathbf{t}^T \mathbf{v} \, dS
+  \int_\Omega \boldsymbol{\sigma}(\mathbf{u}) : \boldsymbol{\epsilon}(\mathbf{v}) \, d\Omega = \int_{\Gamma_t} \mathbf{t}^T \mathbf{v} \, dS,
 \end{equation}
 
 onde $\mathbf{\sigma}(\mathbf{u}) = \mathbf{\mathcal{C}} : \mathbf{\epsilon}(\mathbf{u})$ é a relação constitutiva governada pelo tensor de elasticidade.
@@ -621,17 +635,17 @@ onde $\mathbf{\sigma}(\mathbf{u}) = \mathbf{\mathcal{C}} : \mathbf{\epsilon}(\ma
 No caso específico de vasos de pressão cilíndricos longos sob carregamento puramente radial, a simetria de revolução em torno do eixo $z$ permite a redução do domínio tridimensional $\Omega$ para uma seção meridiana bidimensional $\Omega_{rz}$ no plano $r$-$z$. Esta redução simplifica drasticamente o custo computacional, mas exige um tratamento matemático rigoroso na integração de volume (fator $2\pi r$):
 
 \begin{equation}
-  \int_\Omega (\cdot) \, d\Omega = 2\pi \int_{\Omega_{rz}} (\cdot) \, r \, dr \, dz
+  \int_\Omega (\cdot) \, d\Omega = 2\pi \int_{\Omega_{rz}} (\cdot) \, r \, dr \, dz.
 \end{equation}
 
 Omitindo-se o fator constante $2\pi$ presente em ambos os lados da equação fraca, a forma bilinear $a(\mathbf{u}, \mathbf{v})$ e o funcional linear $L(\mathbf{v})$ tornam-se:
 
 \begin{equation}
-  a(\mathbf{u}, \mathbf{v}) = \int_{\Omega_{rz}} \boldsymbol{\sigma}(\mathbf{u}) : \boldsymbol{\epsilon}(\mathbf{v}) \, r \, dr \, dz
+  a(\mathbf{u}, \mathbf{v}) = \int_{\Omega_{rz}} \boldsymbol{\sigma}(\mathbf{u}) : \boldsymbol{\epsilon}(\mathbf{v}) \, r \, dr \, dz,
 \end{equation}
 
 \begin{equation}
-  L(\mathbf{v}) = \int_{\Gamma_{int}} \mathbf{t}^T \mathbf{v} \, r \, dS
+  L(\mathbf{v}) = \int_{\Gamma_{int}} \mathbf{t}^T \mathbf{v} \, r \, dS.
 \end{equation}
 
 Nesta formulação, o tensor de deformações $\mathbf{\epsilon}$ em coordenadas axissimétricas deve incluir obrigatoriamente a componente circunferencial (hoop) $\epsilon_{\theta\theta} = u_r / r$, evitando a singularidade quando $r \to 0$:
@@ -641,7 +655,7 @@ Nesta formulação, o tensor de deformações $\mathbf{\epsilon}$ em coordenadas
     \frac{\partial u_r}{\partial r} & 0 & \frac{1}{2}\left(\frac{\partial u_z}{\partial r} + \frac{\partial u_r}{\partial z}\right) \\
     0 & \frac{u_r}{r} & 0 \\
     \frac{1}{2}\left(\frac{\partial u_z}{\partial r} + \frac{\partial u_r}{\partial z}\right) & 0 & \frac{\partial u_z}{\partial z}
-  \end{bmatrix}
+  \end{bmatrix}.
 \end{equation}
 
 Note que o termo de expansão $u_r/r$ introduz uma singularidade matemática intrínseca quando o raio $r \to 0$ \cite{Sadd2009}.
@@ -651,7 +665,7 @@ Note que o termo de expansão $u_r/r$ introduz uma singularidade matemática int
 Substituindo a aproximação discreta dos deslocamentos e deformações locais em nível de elemento finito ($\Omega_e$), e adotando a notação de Voigt para os vetores de deslocamentos nodais $\mathbf{c}^e$, a forma fraca discretizada torna-se:
 
 \begin{equation}
-  \int_{\Omega_e} \boldsymbol{\sigma}(\mathbf{u}) : \boldsymbol{\epsilon}(\mathbf{v}) \, r \, dr \, dz = (\mathbf{c}^e)^T \left[ \int_{\Omega_e} \mathbf{B}^T \, \mathbf{\mathcal{C}} \, \mathbf{B} \, r \, dr \, dz \right] \mathbf{d}^e
+  \int_{\Omega_e} \boldsymbol{\sigma}(\mathbf{u}) : \boldsymbol{\epsilon}(\mathbf{v}) \, r \, dr \, dz = (\mathbf{c}^e)^T \left[ \int_{\Omega_e} \mathbf{B}^T \, \mathbf{\mathcal{C}} \, \mathbf{B} \, r \, dr \, dz \right] \mathbf{d}^e,
 \end{equation}
 
 onde $\mathbf{B}$ representa a matriz cinemática (que relaciona as deformações com os deslocamentos nodais, contendo as derivadas das funções de forma) e $\mathbf{d}^e$ é o vetor de deslocamentos nodais do elemento.
@@ -659,19 +673,19 @@ onde $\mathbf{B}$ representa a matriz cinemática (que relaciona as deformaçõe
 Como as variações virtuais nodais $\mathbf{c}^e$ são arbitrárias, o termo entre colchetes define a \textbf{Matriz de Rigidez Local} $\mathbf{K}^e$:
 
 \begin{equation}
-  \mathbf{K}^e = \int_{\Omega_e} \mathbf{B}^T \, \mathbf{\mathcal{C}} \, \mathbf{B} \, r \, dr \, dz
+  \mathbf{K}^e = \int_{\Omega_e} \mathbf{B}^T \, \mathbf{\mathcal{C}} \, \mathbf{B} \, r \, dr \, dz.
 \end{equation}
 
 O sistema linear global é construído por meio do processo de montagem (\textit{assembly}), em que as matrizes de rigidez locais são somadas nas posições correspondentes aos graus de liberdade globais:
 
 \begin{equation}
-  \mathbf{K} = \sum_{e=1}^{N_{el}} \mathbf{K}^e, \quad \mathbf{F} = \sum_{e=1}^{N_{el}} \mathbf{F}^e
+  \mathbf{K} = \sum_{e=1}^{N_{el}} \mathbf{K}^e, \quad \mathbf{F} = \sum_{e=1}^{N_{el}} \mathbf{F}^e.
 \end{equation}
 
 O equilíbrio final do sistema discreto resulta no sistema algébrico global \cite{logg2012automated}:
 
 \begin{equation}
-  \mathbf{K} \, \mathbf{D} = \mathbf{F}
+  \mathbf{K} \, \mathbf{D} = \mathbf{F}.
 \end{equation}
 
 Uma vez resolvido o sistema para o vetor de deslocamentos globais $\mathbf{D}$, as deformações e tensões locais de Von Mises em cada ponto do domínio são recuperadas por pós-processamento.
@@ -685,5 +699,7 @@ A modificação de leis elásticas para incorporar o tensor homogeneizado comple
 Em contrapartida, a escolha da plataforma de código aberto \textbf{FEniCS} blinda o presente estudo sob uma perspectiva científica e operacional pelas seguintes razões \cite{logg2012automated}:
 
 1. \textbf{Programação Direta em Linguagem de Formas Unificadas (UFL):} O FEniCS permite escrever a forma bilinear $a(\mathbf{u}, \mathbf{v})$ e o funcional elástico $L(\mathbf{v})$ diretamente em sintaxe matemática de alto nível (Python/C++). O compilador de formas do FEniCS (FFC) encarrega-se de realizar a diferenciação automática e a integração numérica de forma transparente e otimizada \cite{logg2012automated}.
+
 2. \textbf{Controle Absoluto da Microestrutura:} A criação de centenas de camadas periódicas concêntricas de materiais alternados (como aço e alumínio) é automatizada diretamente por meio do desenvolvimento de expressões de propriedades elásticas espaciais em Python (classe `PeriodicProperty`), eliminando a necessidade de modelagem e costura manual de centenas de retângulos concêntricos na interface gráfica (CAD) \cite{logg2012automated}.
+
 3. \textbf{Integração Natural MHA-MEF:} Como o FEniCS possui total flexibilidade para redefinir as componentes da matriz constitutiva ponto a ponto, é possível calcular os coeficientes efetivos do MHA analiticamente e, na linha de instrução subsequente, alimentar diretamente o solver macroscópico com o tensor elástico homogeneizado equivalente, garantindo um fluxo de processamento de frações de segundo contra minutos ou horas exigidos pela modelagem detalhada tradicional \cite{logg2012automated}.

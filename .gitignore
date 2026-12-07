@@ -74,3 +74,15 @@ Códigos/Plotagem do cilindro com Paraview/ParaView*
 # Backup files
 backup/
 LaTeX/backup/
+
+# --- Arquivo local de materiais antigos / pesados ---
+_arquivo/
+Templates/
+TCC_Wesley.docx
+mapeamento_revisao_bibliografica_v2.xlsx
+
+# --- Saída compilada do LaTeX ---
+LaTeX/main.pdf
+
+# --- Versão paralela em Typst (repositório git independente TCC-2.0) ---
+Typst/

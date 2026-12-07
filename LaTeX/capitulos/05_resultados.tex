@@ -14,53 +14,53 @@ A modelagem de um vaso de pressão homogêneo sob pressão interna de escala mac
 
 Conforme a teoria clássica da elasticidade bidimensional aplicada a coordenadas cilíndricas $(r, \theta, z)$, as equações de Navier-Cauchy para um cilindro homogêneo e isotrópico sob hipótese de axissimetria e sob estado plano de deformação ($\epsilon_{zz} = 0$) reduzem-se a uma Equação Diferencial Ordinária (EDO) de segunda ordem para o campo de deslocamentos radial $u_r (r)$:
 \begin{equation}
-  r^2 \frac{d}{d r} \left(\frac{1}{r} \frac{d}{d r} (r u_r (r))\right) = 0
+  r^2 \frac{d}{d r} \left(\frac{1}{r} \frac{d}{d r} (r u_r (r))\right) = 0.
   \label{eq:edo_lame_v3}
 \end{equation}
 
 A integração direta da \eqref{eq:edo_lame_v3} fornece a solução geral para o deslocamento radial na parede do vaso:
 \begin{equation}
-  u_r(r) = A r + \frac{B}{r}
+  u_r(r) = A r + \frac{B}{r},
   \label{eq:sol_geral_lame_v3}
 \end{equation}
 
 onde $A$ e $B$ são constantes de integração a serem determinadas pelas condições de contorno de tensões nas fronteiras interna ($R_{\text{int}}$) e externa ($R_{\text{ext}}$). O tensor de tensões relaciona-se com o deslocamento radial através das seguintes equações constitutivas elásticas, expressas em termos dos coeficientes de rigidez de Voigt:
 \begin{equation}
-  \sigma_{rr}(r) = \mathcal{C}_{11} \frac{d u_r(r)}{d r} + \mathcal{C}_{12} \frac{u_r(r)}{r}
+  \sigma_{rr}(r) = \mathcal{C}_{11} \frac{d u_r(r)}{d r} + \mathcal{C}_{12} \frac{u_r(r)}{r},
   \label{eq:const_srr_v3}
 \end{equation}
 \begin{equation}
-  \sigma_{\theta\theta}(r) = \mathcal{C}_{12} \frac{d u_r(r)}{d r} + \mathcal{C}_{11} \frac{u_r(r)}{r}
+  \sigma_{\theta\theta}(r) = \mathcal{C}_{12} \frac{d u_r(r)}{d r} + \mathcal{C}_{11} \frac{u_r(r)}{r},
   \label{eq:const_stt_v3}
 \end{equation}
 
 sendo $\mathcal{C}_{11} = \lambda + 2\mu$ e $\mathcal{C}_{12} = \lambda$, onde $\lambda$ e $\mu$ representam as constantes elásticas de Lamé, calculadas a partir do módulo de Young ($E$) e do coeficiente de Poisson ($\nu$) do material por meio de:
 \begin{equation}
-  \lambda = \frac{E \nu}{(1 + \nu)(1 - 2\nu)}, \quad \mu = \frac{E}{2(1 + \nu)}
+  \lambda = \frac{E \nu}{(1 + \nu)(1 - 2\nu)}, \quad \mu = \frac{E}{2(1 + \nu)}.
   \label{eq:const_lame_v3}
 \end{equation}
 
-Substituindo a \eqref{eq:sol_geral_lame_v3} nas relações constitutivas (\eqref{eq:const_srr_v3} e \eqref{eq:const_stt_v3}), o campo de tensões radial é escrito como:
+Substituindo a \eqref{eq:sol_geral_lame_v3} nas relações constitutivas \eqref{eq:const_srr_v3} e \eqref{eq:const_stt_v3}, o campo de tensões radial é escrito como:
 \begin{equation}
-  \sigma_{rr}(r) = 2 (\lambda + \mu) A - \frac{2 \mu B}{r^2}
+  \sigma_{rr}(r) = 2 (\lambda + \mu) A - \frac{2 \mu B}{r^2}.
   \label{eq:srr_geral_v3}
 \end{equation}
 
 Considerando o cilindro submetido a uma pressão interna constante $p$ na superfície $r = R_{\text{int}}$ e livre de carregamentos na superfície externa $r = R_{\text{ext}}$, as condições de contorno mecânicas de Neumann impõem:
 \begin{equation}
-  \sigma_{rr}(R_{\text{int}}) = -p, \quad \sigma_{rr}(R_{\text{ext}}) = 0
+  \sigma_{rr}(R_{\text{int}}) = -p, \quad \sigma_{rr}(R_{\text{ext}}) = 0.
   \label{eq:cc_lame_v3}
 \end{equation}
 
 A aplicação destas condições ao sistema linear para as incógnitas $A$ e $B$ resulta em:
 \begin{equation}
-  A = \frac{p R_{\text{int}}^2}{2 (\lambda + \mu) (R_{\text{ext}}^2 - R_{\text{int}}^2)}, \quad B = \frac{p R_{\text{int}}^2 R_{\text{ext}}^2}{2 \mu (R_{\text{ext}}^2 - R_{\text{int}}^2)}
+  A = \frac{p R_{\text{int}}^2}{2 (\lambda + \mu) (R_{\text{ext}}^2 - R_{\text{int}}^2)}, \quad B = \frac{p R_{\text{int}}^2 R_{\text{ext}}^2}{2 \mu (R_{\text{ext}}^2 - R_{\text{int}}^2)}.
   \label{eq:const_ab_v3}
 \end{equation}
 
 \subsection{Parâmetros de Entrada e Configuração Numérica}
 
-Para a validação computacional, considerou-se um vaso de pressão cilíndrico de parede grossa fabricado em aço carbono homogêneo, cujas propriedades elásticas e parâmetros geométricos estão descritos no Quadro~\ref{tab:parametros_validacao_v3}. O carregamento de projeto foi estabelecido como uma pressão interna nominal estável de $30 \, \text{MPa}$.
+Para a validação computacional, considerou-se um vaso de pressão cilíndrico de parede grossa fabricado em aço carbono homogêneo, cujas propriedades elásticas e parâmetros geométricos estão descritos no Tabela~\ref{tab:parametros_validacao_v3}. O carregamento de projeto foi estabelecido como uma pressão interna nominal estável de $30 \, \text{MPa}$.
 
 \begin{table}[htbp]
   \centering
@@ -94,9 +94,9 @@ bcs = [
 
 \subsection{Resultados Comparativos e Análise de Verificação}
 
-Substituindo-se os parâmetros elásticos do Quadro~\ref{tab:parametros_validacao_v3} nas constantes de Lamé, obtêm-se os coeficientes constitutivos do aço: $\lambda = 1,1538 \times 10^{11} \, \text{Pa}$ e $\mu = 7,6923 \times 10^{10} \, \text{Pa}$. Com estes coeficientes, as constantes de integração da solução analítica de Lamé resultam em $A = 1,5795 \times 10^{-4}$ e $B = 4,7780 \times 10^{-2} \, \text{mm}^2$.
+Substituindo-se os parâmetros elásticos do Tabela~\ref{tab:parametros_validacao_v3} nas constantes de Lamé, obtêm-se os coeficientes constitutivos do aço: $\lambda = 1,1538 \times 10^{11} \, \text{Pa}$ e $\mu = 7,6923 \times 10^{10} \, \text{Pa}$. Com estes coeficientes, as constantes de integração da solução analítica de Lamé resultam em $A = 1,5795 \times 10^{-4}$ e $B = 4,7780 \times 10^{-2} \, \text{mm}^2$.
 
-A avaliação dessas constantes na solução geral (\eqref{eq:sol_geral_lame_v3}) fornece os deslocamentos radiais exatos de referência:
+A avaliação dessas constantes na solução geral \eqref{eq:sol_geral_lame_v3} fornece os deslocamentos radiais exatos de referência:
 \begin{itemize}
   \item Na face interna ($r = 9,0 \, \text{mm}$): $u_r (9,0) = 6,7304 \times 10^{-3} \, \text{mm}$;
   \item Na face externa ($r = 11,0 \, \text{mm}$): $u_r (11,0) = 6,0811 \times 10^{-3} \, \text{mm}$.
@@ -123,7 +123,7 @@ A modelagem de um cilindro periódico composto pelo par bimetálico aço carbono
 Conforme equacionado no Capítulo 3, os coeficientes de rigidez homogeneizados efetivos calculados para as propriedades elásticas simétricas do composto ($V_1 = V_2 = 0,5$) resultam em:
 \begin{itemize}
   \item Rigidez radial efetiva: $\hat{\mathcal{C}}_{11} = 1,4974 \times 10^{11} \, \text{Pa}$ (média harmônica);
-  \item Coeficiente de acoplamento efetivo: $\hat{\mathcal{C}}_{12} = 6,8966 \times 10^{10} \, \text{Pa}$ circunferência;
+  \item Coeficiente de acoplamento efetivo: $\hat{\mathcal{C}}_{12} = 6,8966 \times 10^{10} \, \text{Pa}$;
   \item Rigidez circunferencial efetiva: $\hat{\mathcal{C}}_{22} = 1,8093 \times 10^{11} \, \text{Pa}$ (média de Backus).
 \end{itemize}
 
@@ -140,21 +140,23 @@ Estes valores quantificam a expansão radial elástica global que a estrutura so
 
 \subsection{O Mecanismo Físico dos "Kinks" Interfaciais no MEF-D}
 
-Quando confrontada com a solução real discreta (MEF-D), a elegância da teoria assintótica torna-se evidente. A solução real obtida por elementos finitos altamente refinados exibe pequenas oscilações de alta frequência espacial ao redor da linha mestra do MHA, acompanhadas por mudanças abruptas de inclinação localizadas exatamente sobre as coordenadas radiais das interfaces metálicas.
+Quando confrontada com a solução real discreta (MEF-D), a elegância da teoria assintótica torna-se evidente. A solução real obtida por elementos finitos altamente refinados exibe pequenas oscilações de alta frequência espacial ao redor da linha mestra do MHA (ver Figura \ref{fig:comparacao_perfis}), acompanhadas por mudanças abruptas de inclinação localizadas exatamente sobre as coordenadas radiais das interfaces metálicas.
 
 Na literatura científica de materiais compostos laminados, esse fenômeno geométrico de cotovelos ou descontinuidades na primeira derivada do campo de deslocamentos é denominado \textbf{efeito zigue-zague} ou \textbf{``kinks'' elásticos}. A ocorrência física e matemática desses \textit{kinks} é governada estritamente pelas condições de contato perfeito na transição entre o aço carbono e o alumínio:
 
 1. \textbf{Compatibilidade Cinemática Global (Continuidade de $u_r$):} Para garantir que não ocorra a abertura de vazios interlaminares ou a interpenetração mútua de fases elásticas adjacentes, o vetor de deslocamento radial deve ser estritamente contínuo ao longo de todo o domínio do vaso ($[[u_r]] = 0$). Graficamente, isso impede que existam saltos ou quebras na curva de deslocamentos radial.
+
 2. \textbf{Continuidade de Trações Interfaciais ($\sigma_{rr}$):} Pelo princípio infinitesimal de ação e reação (Equilíbrio de Cauchy), a tensão radial $\sigma_{rr}$ (tração perpendicular à interface) deve ser perfeitamente contínua ao cruzar as interfaces bimetálicas.
+
 3. \textbf{Descontinuidade de Deformação Radial ($\epsilon_{rr}$):} Os módulos elásticos de rigidez local do aço carbono e da liga de alumínio sofrem saltos bruscos na transição interfacial (o aço é aproximadamente $2,86$ vezes mais rígido que o alumínio, $E_1 = 200 \, \text{GPa}$ vs $E_2 = 70 \, \text{GPa}$). Pela Lei de Hooke tridimensional axissimétrica, a tensão radial é expressa por:
 \begin{equation}
-  \sigma_{rr} = \mathcal{C}_{11} \left(\frac{\partial u_r}{\partial r}\right) + \mathcal{C}_{12} \left(\frac{u_r}{r}\right)
+  \sigma_{rr} = \mathcal{C}_{11} \left(\frac{\partial u_r}{\partial r}\right) + \mathcal{C}_{12} \left(\frac{u_r}{r}\right).
   \label{eq:hooke_srr_kinks}
 \end{equation}
 
 Para preservar a continuidade rigorosa da tensão radial $\sigma_{rr}$ sob a variação abrupta em degrau do coeficiente de rigidez $\mathcal{C}_{11}(r)$, a deformação normal radial ($\epsilon_{rr} = \frac{\partial u_r}{\partial r}$) é forçada a sofrer um salto descontínuo na interface elástica:
 \begin{equation}
-  \left[\left[ \frac{\partial u_r}{\partial r} \right]\right] = \left[\left[ \epsilon_{rr} \right]\right] \neq 0
+  \left[\left[ \frac{\partial u_r}{\partial r} \right]\right] = \left[\left[ \epsilon_{rr} \right]\right] \neq 0.
   \label{eq:jump_ur_derivative}
 \end{equation}
 
@@ -183,15 +185,18 @@ Para além do campo de deslocamentos, a avaliação precisa do estado interno de
 A tensão radial representa a componente perpendicular às interfaces concêntricas e rege a transferência de pressão mecânica de contato entre as camadas de aço carbono e liga de alumínio. Pelo princípio de equilíbrio de Cauchy deduzido no Capítulo 3, a tensão radial deve manter-se perfeitamente contínua ao cruzar as interfaces bimetálicas, uma vez que qualquer salto de tração interfacial resultaria em forças infinitas localizadas.
 
 Os resultados obtidos no solver FEniCS para as soluções MEF-D e MHA sob pressão interna de $30 \, \text{MPa}$ ($3,0 \times 10^7 \, \text{Pa}$) demonstram que:
+
 1. \textbf{Na parede interna ($r = R_{\text{int}} = 9,0 \, \text{mm}$):} Ambas as formulações (MHA e MEF-D) convergem de forma exata para a condição de contorno de Neumann imposta:
+
 \begin{equation}
-  \sigma_{rr}(9,0) = -30,0 \, \text{MPa}
+  \sigma_{rr}(9,0) = -30,0 \, \text{MPa},
   \label{eq:srr_int_val}
 \end{equation}
 representando o estado de compressão hidrostática decorrente do contato direto com o fluido de projeto.
+
 2. \textbf{Na parede externa ($r = R_{\text{ext}} = 11,0 \, \text{mm}$):} Ambas as curvas decrescem suavemente ao longo da espessura até atingirem a condição de contorno externa livre de tração:
 \begin{equation}
-  \sigma_{rr}(11,0) = 0,0 \, \text{MPa}
+  \sigma_{rr}(11,0) = 0,0 \, \text{MPa}.
   \label{eq:srr_ext_val}
 \end{equation}
 
@@ -205,13 +210,13 @@ Nas interfaces de contato bimetálico, a tensão circunferencial sofre \textbf{s
 
 Como as camadas de aço e alumínio estão perfeitamente coladas, a deformação circunferencial macroscópica é estritamente contínua (mútua expansão circunferencial, $\epsilon_{\theta\theta} = u_r / r$). Pela Lei de Hooke anisotrópica curvilínea, a tensão de hoop é dada por:
 \begin{equation}
-  \sigma_{\theta\theta} = \mathcal{C}_{12} \epsilon_{rr} + \mathcal{C}_{22} \epsilon_{\theta\theta}
+  \sigma_{\theta\theta} = \mathcal{C}_{12} \epsilon_{rr} + \mathcal{C}_{22} \epsilon_{\theta\theta}.
   \label{eq:hooke_stheta}
 \end{equation}
 
 Substituindo a deformação radial elástica local em termos da tensão radial contínua ($\sigma_{rr}$), a \eqref{eq:hooke_stheta} pode ser reescrita para cada fase material como:
 \begin{equation}
-  \sigma_{\theta\theta} = \frac{\mathcal{C}_{12}}{\mathcal{C}_{11}} \sigma_{rr} + \left( \mathcal{C}_{22} - \frac{\mathcal{C}_{12}^2}{\mathcal{C}_{11}} \right) \epsilon_{\theta\theta}
+  \sigma_{\theta\theta} = \frac{\mathcal{C}_{12}}{\mathcal{C}_{11}} \sigma_{rr} + \left( \mathcal{C}_{22} - \frac{\mathcal{C}_{12}^2}{\mathcal{C}_{11}} \right) \epsilon_{\theta\theta}.
   \label{eq:hoop_local_pos}
 \end{equation}
 
@@ -239,7 +244,7 @@ Quando confrontamos esses resultados com o MHA, observa-se que a solução homog
 
 A integridade elástica e a prevenção de falhas estruturais por plastificação localizada são avaliadas através do critério de energia de distorção de Von Mises. Para o estado de deformação plana generalizada axissimétrico, a tensão equivalente de Von Mises ($\sigma_{\text{VM}}$) é expressa em termos das componentes principais por:
 \begin{equation}
-  \sigma_{\text{VM}} = \sqrt{\frac{1}{2} \left[ (\sigma_{rr} - \sigma_{\theta\theta})^2 + (\sigma_{\theta\theta} - \sigma_{zz})^2 + (\sigma_{zz} - \sigma_{rr})^2 \right]}
+  \sigma_{\text{VM}} = \sqrt{\frac{1}{2} \left[ (\sigma_{rr} - \sigma_{\theta\theta})^2 + (\sigma_{\theta\theta} - \sigma_{zz})^2 + (\sigma_{zz} - \sigma_{rr})^2 \right]},
   \label{eq:von_mises_calc}
 \end{equation}
 
@@ -273,7 +278,7 @@ Estes resultados numéricos validam plenamente a viabilidade estrutural do reser
   \label{tab:tensoes_r_int_r_ext}
   \begin{tabular}{l l c c c}
     \hline
-    \textbf{Coordenada} & \textbf{Tensão Radial $\sigma_{rr}$} & \textbf{Tensão Hoop $\sigma_{\theta\theta}$} & \textbf{Von Mises $\sigma_{\text{VM}}$} \\ \hline
+    \textbf{Coordenada} & \textbf{$\sigma_{rr}$} & \textbf{$\sigma_{\theta\theta}$} & \textbf{$\sigma_{\text{VM}}$} \\ \hline
     Parede Interna ($r=9,0 \, \text{mm}$) & $-30,00 \, \text{MPa}$ & $231,33 \, \text{MPa}$ & $229,87 \, \text{MPa}$ \\ \hline
     Parede Interna ($r=9,0 \, \text{mm}$) & $-30,00 \, \text{MPa}$ & $72,51 \, \text{MPa}$ & $89,07 \, \text{MPa}$ \\ \hline
     Parede Externa ($r=11,0 \, \text{mm}$) & $0,00 \, \text{MPa}$ & $178,77 \, \text{MPa}$ & $158,89 \, \text{MPa}$ \\ \hline
@@ -293,13 +298,13 @@ Para quantificar a aproximação elástica do MHA em relação ao comportamento 
 
 1. \textbf{Erro Máximo Absoluto ($E_{L^\infty}$):} Avalia a discrepância local máxima do campo de deslocamentos radial na parede do cilindro, expressa por:
 \begin{equation}
-  E_{L^\infty} = \max_{r \in [R_{\text{int}}, R_{\text{ext}}]} |u_r^{\text{MEF-D}}(r) - u_r^{\text{MHA}}(r)|
+  E_{L^\infty} = \max_{r \in [R_{\text{int}}, R_{\text{ext}}]} |u_r^{\text{MEF-D}}(r) - u_r^{\text{MHA}}(r)|.
   \label{eq:erro_linf}
 \end{equation}
 
 2. \textbf{Erro Relativo em Norma $L^2$:} Quantifica a divergência elástica global de energia integrada ao longo de toda a espessura do vaso, definida como:
 \begin{equation}
-  E_{L^2} = \sqrt{\frac{\int_{R_{\text{int}}}^{R_{\text{ext}}} (u_r^{\text{MEF-D}} - u_r^{\text{MHA}})^2 r \, d r}{\int_{R_{\text{int}}}^{R_{\text{ext}}} (u_r^{\text{MHA}})^2 r \, d r}} \times 100 \, \%
+  E_{L^2} = \sqrt{\frac{\int_{R_{\text{int}}}^{R_{\text{ext}}} (u_r^{\text{MEF-D}} - u_r^{\text{MHA}})^2 r \, d r}{\int_{R_{\text{int}}}^{R_{\text{ext}}} (u_r^{\text{MHA}})^2 r \, d r}} \times 100 \, \%.
   \label{eq:erro_l2}
 \end{equation}
 
@@ -311,7 +316,7 @@ As simulações numéricas foram conduzidas para uma varredura paramétrica de p
   \label{tab:convergencia_erros}
   \begin{tabular}{c c c c c}
     \hline
-    \textbf{Células ($N_{\text{cel}}$)} & \textbf{Espessura da célula $l$ ($\text{mm}$)} & \textbf{Erro Máximo $E_{L^\infty}$ ($\text{mm}$)} & \textbf{Erro Relativo $E_{L^2}$ (\%)} \\ \hline
+    \textbf{Células ($N_{\text{cel}}$)} & \textbf{ $l$ ($\text{mm}$)} & \textbf{$E_{L^\infty}$ ($\text{mm}$)} & \textbf{$E_{L^2}$ (\%)} \\ \hline
     $10$ & $0,200$ & $5,7688 \times 10^{-5}$ & $0,4968$ \\ \hline
     $20$ & $0,100$ & $2,8951 \times 10^{-5}$ & $0,2493$ \\ \hline
     $40$ & $0,050$ & $1,4502 \times 10^{-5}$ & $0,1249$ \\ \hline
@@ -333,7 +338,7 @@ Essa mesma proporcionalidade matemática é mantida ao longo de toda a varredura
 
 Esse comportamento comprova numericamente que a taxa de convergência elástica do Método de Homogeneização Assintótica (usando apenas o termo de ordem dominante $u_0$) é \textbf{estritamente linear e de ordem unitária em relação à escala do período}:
 \begin{equation}
-  E_{L^2} = O(\epsilon^1) , \quad E_{L^\infty} = O(\epsilon^1)
+  E_{L^2} = O(\epsilon^1) , \quad E_{L^\infty} = O(\epsilon^1).
   \label{eq:convergencia_linear}
 \end{equation}
 
@@ -380,7 +385,7 @@ Esta seção quantifica os ganhos de eficiência mecânica e otimização estrut
 
 A densidade volumétrica macroscópica equivalente ($\hat{\rho}$) de um meio periódico heterogêneo é governada de forma exata e puramente aditiva pela Regra das Misturas simples:
 \begin{equation}
-  \hat{\rho} = V_1 \rho_{\text{aço}} + V_2 \rho_{\text{alu}} = 0,5 (7800 \, \text{kg/m}^3) + 0,5 (2700 \, \text{kg/m}^3) = 5250 \, \text{kg/m}^3
+  \hat{\rho} = V_1 \rho_{\text{aço}} + V_2 \rho_{\text{alu}} = 0,5 (7800 \, \text{kg/m}^3) + 0,5 (2700 \, \text{kg/m}^3) = 5250 \, \text{kg/m}^3.
   \label{eq:densidade_efetiva_sec55}
 \end{equation}
 
@@ -401,7 +406,7 @@ Para comparar o aproveitamento mecânico da matéria-prima em cada configuraçã
 \begin{equation}
   W_{\text{ef}} = \frac{P_y}{M_{\text{linear}}}, \qquad
   P_y = p \min_{k} \left( \frac{\sigma_{y,k}}{\sigma_{\text{VM},k}^{\text{máx}}} \right) = p \, \text{FS}_{\min}
-  \quad [\text{MPa} \cdot \text{m/kg}]
+  \quad [\text{MPa} \cdot \text{m/kg}],
   \label{eq:indice_eficiencia_massa}
 \end{equation}
 
@@ -411,9 +416,9 @@ em que $\sigma_{y,k}$ é o limite de escoamento e $\sigma_{\text{VM},k}^{\text{m
   \centering
   \caption{Estudo comparativo de eficiência estrutural, tensões equivalentes de Von Mises, fatores de segurança e alívio de massa sob pressão de projeto de $30 \, \text{MPa}$.}
   \label{tab:comparativo_eficiencia}
-  \begin{tabular}{l c c c c}
+  \begin{tabular}{l c c c}
     \hline
-    \textbf{Configuração Estrutural} & \textbf{Densidade ($\text{kg/m}^3$)} & \textbf{Tensão $\sigma_{\text{VM}}^{\text{máx}}$ ($\text{MPa}$)} & \textbf{Fator de Segurança ($\text{FS}$)} \\ \hline
+    \textbf{Configuração Estrutural} & \textbf{$\rho$ ($\text{kg/m}^3$)} & \textbf{$\sigma_{\text{VM}}^{\text{máx}}$ ($\text{MPa}$)} & \textbf{$\text{FS}$} \\ \hline
     100\% Aço Carbono & $7800$ & $159,05$ & $2,51$ \\ \hline
     100\% Liga de Alumínio & $2700$ & $158,53$ & $1,70$ \\ \hline
     Bimetálico (Camada Aço) & $5250$ & $229,87$ & $1,74$ \\ \hline
@@ -448,7 +453,7 @@ Em termos de rigidez elástica tangencial (resistência ao estufamento por expan
 
 A razão de rigidez específica do compósito é calculada por:
 \begin{equation}
-  K_g^{\text{bimet}} = \frac{\hat{C}_{22}}{\hat{\rho}} = \frac{1,8093 \times 10^{11} \, \text{Pa}}{5250 \, \text{kg/m}^3} \approx 3,446 \times 10^7 \, \text{m}^2/\text{s}^2
+  K_g^{\text{bimet}} = \frac{\hat{C}_{22}}{\hat{\rho}} = \frac{1,8093 \times 10^{11} \, \text{Pa}}{5250 \, \text{kg/m}^3} \approx 3,446 \times 10^7 \, \text{m}^2/\text{s}^2.
   \label{eq:rigidez_especifica_bimet}
 \end{equation}
 

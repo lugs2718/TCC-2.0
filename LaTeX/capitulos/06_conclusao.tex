@@ -25,43 +25,44 @@ Foi implementado e calibrado um solucionador numerico axissimetrico baseado na p
 % Referências: Cap. 4 (domínio axissimétrico, elementos P1, malha estruturada, mapeamento periódico); Cap. 5, §5.1 (validação via Lamé, erro < 10^{-12}).
 
 \subsection{Objetivo 5 — Comparação quantitativa MHA vs MEF}
-A comparacao quantitativa entre o MHA e o MEF detalhado (MEF-D) demonstrou que a solucao homogeneizada passa pelo ponto medio das oscilacoes microscopicas do MEF-D, validando a consistencia energetica do modelo. O estudo de convergencia confirmou a taxa linear $\mathcal{O}(\epsilon)$ prevista pela teoria: o erro em norma $L^2$ reduziu-se de $0,4968\%$ (2 celulas periodicas) para $0{,}05\%$ (100 celulas) e $0{,}02\%$ (200 celulas). A analise de tensoes evidenciou a continuidade da tensao radial $\sigma_{rr}$ ($-30$ a $0\,\text{MPa}$) e os saltos abruptos na tensao circunferencial $\sigma_{\theta\theta}$ nas interfaces do MEF-D, enquanto o MHA forneceu uma curva media continua. O aco carbono concentrou a solicitacao ($\sigma_{\text{VM}}^{\max} = 229{,}87\,\text{MPa}$, $\text{FS} = 1{,}74$), aliviando o aluminio ($\sigma_{\text{VM}}^{\max} = 89{,}07\,\text{MPa}$, $\text{FS} = 3{,}03$). Em termos de eficiencia, a hibridizacao bimetalica proporcionou alivio de massa de $32{,}69\%$ ($0{,}6597$ vs $0{,}9802\,\text{kg/m}$) e preservou $99{,}84\%$ da rigidez especifica do aco, com acrescimo de apenas $2{,}80\%$ no indice $W_{\text{ef}}$ ($79{,}13$ vs $76{,}97\,\text{MPa}\cdot\text{m/kg}$). A eficiencia computacional do MHA foi demonstrada por um speedup de $25{,}1\times$ (de $0{,}250\,\text{s}$ para $0{,}10\,\text{s}$) e reducao de mais de $96\%$ nos graus de liberdade. (Capítulo 5, Seções 5.2 a 5.5).
+A comparação quantitativa entre o MHA e o MEF detalhado (MEF-D) mostrou que a solução homogeneizada aproxima o campo de deslocamentos do MEF-D, com erro que decresce com o refino da malha periódica. O estudo de convergência confirmou a taxa $\mathcal{O}(\epsilon)$ prevista pela teoria: o erro em norma $L^2$ reduziu-se de $0{,}4968\%$ (10 células periódicas) para $0{,}0500\%$ (100 células) e $0{,}0250\%$ (200 células). A análise de tensões evidenciou a continuidade da tensão radial $\sigma_{rr}$ ($-30$ a $0\,\text{MPa}$) e os saltos abruptos na tensão circunferencial $\sigma_{\theta\theta}$ nas interfaces do MEF-D, enquanto o MHA forneceu uma curva média contínua. O aço carbono concentrou a solicitação ($\sigma_{\text{VM}}^{\max} = 229{,}87\,\text{MPa}$, $\text{FS} = 1{,}13$), aliviando o alumínio ($\sigma_{\text{VM}}^{\max} = 89{,}07\,\text{MPa}$, $\text{FS} = 2{,}69$). Em termos de eficiência, a hibridização bimetálica proporcionou alívio de massa de $32{,}69\%$ com espessura constante ($0{,}6597$ vs $0{,}9802\,\text{kg/m}$) e acréscimo de apenas $2{,}81\%$ no índice $W_{\text{ef}}$ ($51{,}44$ vs $50{,}03\,\text{MPa}\cdot\text{m/kg}$); com igual fator de segurança, porém, o composto resulta cerca de $18{,}5\%$ mais pesado que o aço puro. A eficiência computacional do MHA foi demonstrada por um speedup de $25{,}1\times$ (de $0{,}250\,\text{s}$ para $0{,}010\,\text{s}$) e redução de mais de $96\%$ nos graus de liberdade. (Capítulo 5, Seções 5.2 a 5.5).
 % Referências: Cap. 5, §§5.2–5.5 (kinks, MHA no ponto médio, convergência O(\epsilon), eficiência computacional, alívio de massa).
 
 \section{Síntese dos Resultados Quantitativos}\label{sec:conclusao_resultados}
 
-A Tabela~\ref{tab:resumo_conclusao} sintetiza os principais resultados quantitativos obtidos ao longo do estudo, consolidando as metricas de validacao, convergencia, tensoes, eficiencia mecanica e desempenho computacional.
+A Tabela~\ref{tab:resumo_conclusao} sintetiza os principais resultados quantitativos obtidos ao longo do estudo, consolidando as métricas de validação, convergência, tensões, eficiência mecânica e desempenho computacional.
 
 \begin{table}[htbp]
 \centering
-\caption{Sintese dos resultados quantitativos do estudo}
+\caption{Síntese dos resultados quantitativos do estudo}
 \label{tab:resumo_conclusao}
 \begin{tabular}{l c l}
 \hline
-\textbf{Metrica} & \textbf{Valor} & \textbf{Referencia} \\ \hline
-Validacao Lame (erro relativo) & $< 10^{-12}\,\text{mm}$ & Cap. 5, \S5.1 \\ \hline
-Erro $E_{L^2}$ (10 celulas) & $0,4968\%$ & Cap. 5, Tabela~\ref{tab:convergencia_erros} \\ \hline
-Erro $E_{L^2}$ (100 celulas) & $0,0500\%$ & Cap. 5, Tabela~\ref{tab:convergencia_erros} \\ \hline
-Erro $E_{L^2}$ (200 celulas) & $0,0250\%$ & Cap. 5, Tabela~\ref{tab:convergencia_erros} \\ \hline
-Taxa de convergencia & $\mathcal{O}(\epsilon)$ (linear) & Cap. 5, \S5.4 \\ \hline
-$\sigma_{rr}$ (continua) & $-30$ a $0\,\text{MPa}$ & Cap. 5, \S5.3 \\ \hline
-$\sigma_{\theta\theta}$ (saltos no MEF-D) & descontinua nas interfaces & Cap. 5, \S5.3 \\ \hline
-$\sigma_{\text{VM}}^{\max}$ (aco) & $229,87\,\text{MPa}$ (FS $= 1,74$) & Cap. 5, Tabela~\ref{tab:comparativo_eficiencia} \\ \hline
-$\sigma_{\text{VM}}^{\max}$ (aluminio) & $89,07\,\text{MPa}$ (FS $= 3,03$) & Cap. 5, Tabela~\ref{tab:comparativo_eficiencia} \\ \hline
-Alivio de massa & $32,69\%$ ($0,6597$ vs $0,9802\,\text{kg/m}$) & Cap. 5, \S5.5 \\ \hline
-$W_{\text{ef}}$ (aco) & $76,97\,\text{MPa}\cdot\text{m/kg}$ & Cap. 5, Tabela~\ref{tab:indice_eficiencia_massa} \\ \hline
-$W_{\text{ef}}$ (aluminio) & $150,59\,\text{MPa}\cdot\text{m/kg}$ & Cap. 5, Tabela~\ref{tab:indice_eficiencia_massa} \\ \hline
-$W_{\text{ef}}$ (bimetalico) & $79,13\,\text{MPa}\cdot\text{m/kg}$ & Cap. 5, Tabela~\ref{tab:indice_eficiencia_massa} \\ \hline
-Rigidez especifica preservada & $99,84\%$ do aco & Cap. 5, \S5.5 \\ \hline
-Speedup computacional & $25,1\times$ ($0,250$ vs $0,10\,\text{s}$) & Cap. 5, \S5.4 \\ \hline
-Reducao de DOFs & $> 96\%$ & Cap. 5, \S5.4 \\ \hline
+\textbf{Métrica} & \textbf{Valor} & \textbf{Referência} \\ \hline
+Validação de Lamé (erro relativo) & $< 10^{-12}\,\text{mm}$ & Cap. 5, \S5.1 \\ \hline
+Erro $E_{L^2}$ (10 células) & $0,4968\%$ & Cap. 5, Tabela~\ref{tab:convergencia_erros} \\ \hline
+Erro $E_{L^2}$ (100 células) & $0,0500\%$ & Cap. 5, Tabela~\ref{tab:convergencia_erros} \\ \hline
+Erro $E_{L^2}$ (200 células) & $0,0250\%$ & Cap. 5, Tabela~\ref{tab:convergencia_erros} \\ \hline
+Taxa de convergência & $\mathcal{O}(\epsilon)$ (linear) & Cap. 5, \S5.4 \\ \hline
+$\sigma_{rr}$ (contínua) & $-30$ a $0\,\text{MPa}$ & Cap. 5, \S5.3 \\ \hline
+$\sigma_{\theta\theta}$ (saltos no MEF-D) & descontínua nas interfaces & Cap. 5, \S5.3 \\ \hline
+$\sigma_{\text{VM}}^{\max}$ (aço) & $229,87\,\text{MPa}$ (FS $= 1,13$) & Cap. 5, Tabela~\ref{tab:comparativo_eficiencia} \\ \hline
+$\sigma_{\text{VM}}^{\max}$ (alumínio) & $89,07\,\text{MPa}$ (FS $= 2,69$) & Cap. 5, Tabela~\ref{tab:comparativo_eficiencia} \\ \hline
+Alívio de massa (com espessura constante) & $32,69\%$ ($0,6597$ vs $0,9802\,\text{kg/m}$) & Cap. 5, \S5.5 \\ \hline
+Massa a igual FS = 1,5 (composto vs aço) & $+18,5\%$ & Cap. 5, \S5.5 \\ \hline
+$W_{\text{ef}}$ (aço) & $50,03\,\text{MPa}\cdot\text{m/kg}$ & Cap. 5, Tabela~\ref{tab:indice_eficiencia_massa} \\ \hline
+$W_{\text{ef}}$ (alumínio) & $133,86\,\text{MPa}\cdot\text{m/kg}$ & Cap. 5, Tabela~\ref{tab:indice_eficiencia_massa} \\ \hline
+$W_{\text{ef}}$ (bimetálico) & $51,44\,\text{MPa}\cdot\text{m/kg}$ & Cap. 5, Tabela~\ref{tab:indice_eficiencia_massa} \\ \hline
+Speedup computacional & $25,1\times$ ($0,250$ vs $0,010\,\text{s}$) & Cap. 5, Tabela~\ref{tab:comparativo_mef_mha} \\ \hline
+Redução de DOFs & $> 96\%$ & Cap. 5, Tabela~\ref{tab:comparativo_mef_mha} \\ \hline
 \end{tabular}
 \end{table}
-% Dados-chave: validação Lamé (erro < 10^{-12} mm); convergência L² (2,47% → 0,05% → 0,02%); taxa O(ε);
+% Dados-chave: validação Lamé (erro < 10^{-12} mm); convergência L² (0,4968% → 0,0500% → 0,0250%); taxa O(ε);
 % tensões: σ_rr contínua (-30 a 0 MPa), σ_θθ saltos no MEF-D / média contínua no MHA;
-% σ_vM max: aço 229,87 MPa (FS 1,74), alu 89,07 MPa (FS 3,03);
-% alívio de massa 32,69% (0,6597 vs 0,9802 kg/m); $W_{\text{ef}}$: aço 76,97, alu 150,59, bimetálico 79,13;
-% rigidez específica: 99,84% preservada; 32,9% mais rígido que alu puro; speedup 25,1×.
+% σ_vM max: aço 229,87 MPa (FS 1,13), alu 89,07 MPa (FS 2,69);
+% alívio de massa 32,69% com espessura constante (0,6597 vs 0,9802 kg/m); com igual FS: +18,5% de massa;
+% W_ef: aço 50,03, alu 133,86, bimetálico 51,44; speedup 25,1× (0,250 vs 0,010 s).
+% Rigidez específica: pendente de correção (item 21 do parecer) — não afirmar 99,84%/32,9%.
 
 \section{Limitações do Modelo}\label{sec:conclusao_limitacoes}
 
@@ -92,6 +93,4 @@ Com base nas limitacoes identificadas, propoem-se as seguintes direcoes para tra
 
 \section{Considerações Finais}\label{sec:conclusao_finais}
 
-A presente tese demonstrou que o MHA de ordem zero constitui uma ferramenta madura e eficiente para o predimensionamento de vasos de pressao multicamadas, reconciliando precisao (erro inferior a $0{,}06\%$ em norma $L^2$), eficiencia computacional (speedup de $25{,}1\times$) e ganho de massa ($32{,}69\%$ de alivio). Os resultados obtidos abrem caminho para a extensao do formalismo a regimes nao lineares e a geometrias mais complexas, consolidando o MHA como alternativa viavel ao MEF detalhado em projetos de engenharia de alto desempenho. Conforme discutido nos Capítulos 3, 4 e 5, a formulação analítica e a implementação numérica foram validadas e os resultados quantitativos confirmam a viabilidade da abordagem.
-O MHA de ordem zero se mostrou uma ferramenta madura para pré-dimensionamento de vasos multicamadas,
-com erro < 0,06% em norma L², speedup computacional > 95% e alívio de massa de 32,69%.
+Este trabalho mostrou que o MHA de ordem zero reproduz o comportamento do cilindro bimetálico detalhado com erro em norma $L^2$ da ordem de $\mathcal{O}(\epsilon)$ — de $0{,}4968\%$ com 10 células a $0{,}0250\%$ com 200 células — e a um custo computacional menor que o do MEF-D. Para a geometria e a fração volumétrica estudadas ($V_1 = V_2 = 0{,}5$, $R_{\text{int}} = 9{,}0\,\text{mm}$, $p = 30\,\text{MPa}$), a configuração bimetálica permanece em regime elástico, mas seu fator de segurança é governado pela fase de aço ($\text{FS}_{\min} = 1{,}13$), abaixo do valor de referência de $1{,}5$. Com espessura constante, a hibridização reduz a massa em $32{,}69\%$; com igual fator de segurança, porém, o composto resulta cerca de $18{,}5\%$ mais pesado que o aço puro. A contribuição do trabalho é, portanto, metodológica: o MHA se mostra adequado ao pré-dimensionamento e à otimização de vasos multicamadas, desde que a fração volumétrica e a espessura sejam escolhidas com base em um critério de segurança explícito — otimização que fica como trabalho futuro.

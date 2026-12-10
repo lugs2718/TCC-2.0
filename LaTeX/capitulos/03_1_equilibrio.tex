@@ -387,9 +387,9 @@ Para garantir a existência, continuidade e unicidade das funções de perturba�
 
 A condição de normalização dada na \eqref{eq:local_norm} é de fundamental importância matemática, eliminando o grau de liberdade de translação rígida infinitesimal na célula e garantindo que as flutuações microscópicas adicionadas pela SAF atuem puramente como corretores locais de energia, sem interferir no balanço volumétrico global da estrutura \cite{bakhvalov1989}.
 
-\section{Propriedades Efetivas Transversais (Objetivo B.4)}
+\section{Propriedades Efetivas Transversais}
 
-A determinação analítica dos coeficientes efetivos (homogeneizados) que regem o comportamento macroscópico do cilindro é um dos resultados mais elegantes do Método de Homogeneização Assintótica (MHA) \cite{bakhvalov1989}. Sob o princípio de que, para um elevado número de períodos ($\epsilon \to 0$), a curvatura local das camadas infinitesimais tende a zero, o problema local de célula pode ser resolvido com exatidão analítica \cite{Backus1962}. Esta seção apresenta a integração matemática das equações diferenciais locais de célula formuladas na seção anterior, deduzindo os coeficientes de rigidez radial efetiva ($\hat{\mathcal{C}}_{11}$), de acoplamento circunferencial-radial efetivo ($\hat{\mathcal{C}}_{12}$), de rigidez hoop/tangencial efetiva ($\hat{\mathcal{C}}_{22}$) e o módulo de cisalhamento transversal equivalente ($\hat{G}$), fundamentados nas clássicas Médias de Backus para meios estratificados \cite{Backus1962}. Os coeficientes apresentados nesta secao sao derivados do problema local da Secao 3.2, \eqref{eq:local_eq1} e \eqref{eq:local_eq2}, por meio da aplicacao do operador de media volumetrica $\langle \cdot \rangle$ sobre a celula unitaria.
+A determinação analítica dos coeficientes efetivos (homogeneizados) que regem o comportamento macroscópico do cilindro é um dos resultados mais elegantes do Método de Homogeneização Assintótica (MHA) \cite{bakhvalov1989}. Sob o princípio de que, para um elevado número de períodos ($\epsilon \to 0$), a curvatura local das camadas infinitesimais tende a zero, o problema local de célula pode ser resolvido com exatidão analítica \cite{Backus1962}. Esta seção apresenta a integração matemática das equações diferenciais locais de célula formuladas na seção anterior, deduzindo os coeficientes de rigidez radial efetiva ($\hat{\mathcal{C}}_{11}$), de acoplamento circunferencial-radial efetivo ($\hat{\mathcal{C}}_{12}$), de rigidez hoop/tangencial efetiva ($\hat{\mathcal{C}}_{22}$) e o módulo de cisalhamento transversal equivalente ($\hat{G}$), fundamentados nas clássicas Médias de Backus para meios estratificados \cite{Backus1962}. Os coeficientes apresentados nesta seção são derivados do problema local da Seção 3.2, \eqref{eq:local_eq1} e \eqref{eq:local_eq2}, por meio da aplicação do operador de média volumétrica $\langle \cdot \rangle$ sobre a célula unitária.
 
 \subsection{Integração do Problema Local e Dedução de $\hat{\mathcal{C}}_{11}$ e $\hat{\mathcal{C}}_{12}$} \label{subsec:deducao_hat_c}
 
@@ -491,38 +491,52 @@ Pelo formalismo matemático do MHA, a constante elástica homogeneizada de acopl
 Para a configuração bilaminada bimetálica de interesse deste trabalho, o coeficiente $\hat{\mathcal{C}}_{12}$ simplifica-se para \cite{PartonReport}:
 
 \begin{equation}
-  \hat{\mathcal{C}}_{12} = \hat{\mathcal{C}}_{11} \left( v_1 \frac{\mathcal{C}_{12}^{(1)}}{\mathcal{C}_{11}^{(1)}} + v_2 \frac{\mathcal{C}_{12}^{(2)}}{\mathcal{C}_{11}^{(1)}} \right).
+  \hat{\mathcal{C}}_{12} = \hat{\mathcal{C}}_{11} \left( v_1 \frac{\mathcal{C}_{12}^{(1)}}{\mathcal{C}_{11}^{(1)}} + v_2 \frac{\mathcal{C}_{12}^{(2)}}{\mathcal{C}_{11}^{(2)}} \right).
   \label{eq:C12_bilaminado}
 \end{equation}
 
 Esta formulação demonstra que o acoplamento elástico global $\hat{\mathcal{C}}_{12}$ não é uma média aditiva simples, mas sim uma média harmônica radial corrigida pelo acoplamento de Poisson local de cada camada elástica constituinte \cite{Backus1962}.
 
-\subsection{Dedução de $\hat{\mathcal{C}}_{22}$ e a Média de Backus (Rigidez Hoop)}
+\subsection{Dedução de $\hat{\mathcal{C}}_{22}$ (Rigidez Circunferencial Efetiva)}
 
-A determinação da rigidez hoop/tangencial macroscópica equivalente $\hat{\mathcal{C}}_{22}$ (que governa a resistência à tração circunferencial que tenta romper o cilindro lateralmente) e do módulo de cisalhamento transversal $\hat{G}$ exige a análise de problemas de contorno de célula associados aos carregamentos no plano tangente das interfaces \cite{Backus1962}.
+A rigidez circunferencial efetiva $\hat{\mathcal{C}}_{22}$ não decorre de uma média direta das fases. Como as camadas estão perfeitamente aderidas e a tensão radial $\sigma_{rr}$ é contínua nas interfaces, a deformação radial local flutua em torno do valor macroscópico, e é essa flutuação, descrita pelas funções $\chi^{(1)}$ e $\chi^{(2)}$, que corrige a média das rigidezes \cite{Backus1962}. O coeficiente é obtido, portanto, pela tensão circunferencial macroscópica $\langle \sigma_{\theta\theta}^{(0)} \rangle$, calculada pela média sobre a célula com os campos locais determinados na seção anterior.
 
-\subsubsection{O Princípio de Homogeneização de Backus (1962)}
-
-Pela teoria clássica de George Backus (1962) para meios elásticos estratificados formados por camadas paralelas de materiais isotrópicos, prova-se que o composto se comporta macroscopicamente como um meio \textbf{Transversalmente Isotrópico} elástico \cite{Backus1962}. Como as lâminas metálicas encontram-se perfeitamente aderidas e são forçadas a se deformar conjuntamente sob tração paralela à interface (no sentido circunferencial $\theta$ e axial $z$), o comportamento mecânico tangencial se assemelha a molas em paralelo \cite{Backus1962}.
-
-Matematicamente, a rigidez hoop efetiva $\hat{\mathcal{C}}_{22}$ é dada pelo somatório das médias aritméticas locais, deduzindo-se a famosa relação de Backus \cite{Backus1962}:
+As deformações de ordem zero seguem da aplicação da regra da cadeia \eqref{eq:modified_derivative} à SAF \eqref{eq:saf_u} --- já expandidas nas deformações \eqref{eq:deform_r} e \eqref{eq:deform_theta} ---, truncadas em $\mathcal{O}(1)$ e com $u_1$ na forma separável \eqref{eq:separable_u1}; com os gradientes locais dados pelas \eqref{eq:grad_chi1} e \eqref{eq:grad_chi2}, obtém-se
+\begin{equation}
+  \epsilon_{rr}^{(0)} = \left( 1 + \frac{d\chi^{(1)}}{dy} \right) \frac{du_0}{dr} + \frac{d\chi^{(2)}}{dy} \frac{u_0}{r}, \qquad
+  \epsilon_{\theta\theta}^{(0)} = \frac{u_0}{r},
+  \label{eq:strains_order_zero}
+\end{equation}
+de modo que a Lei de Hooke local fornece $\sigma_{\theta\theta}^{(0)} = \mathcal{C}_{12}(y) \epsilon_{rr}^{(0)} + \mathcal{C}_{22}(y) \epsilon_{\theta\theta}^{(0)}$. Aplicando o operador de média e separando os coeficientes de $du_0/dr$ e de $u_0/r$:
+\begin{equation}
+  \langle \sigma_{\theta\theta}^{(0)} \rangle = \left\langle \mathcal{C}_{12} \left( 1 + \frac{d\chi^{(1)}}{dy} \right) \right\rangle \frac{du_0}{dr} + \left[ \langle \mathcal{C}_{22} \rangle + \left\langle \mathcal{C}_{12} \frac{d\chi^{(2)}}{dy} \right\rangle \right] \frac{u_0}{r}.
+  \label{eq:mean_sigma_theta_zero}
+\end{equation}
+O primeiro coeficiente é $\hat{\mathcal{C}}_{12}$, conforme a \eqref{eq:Chat12_Calculation}: de fato, $\mathcal{C}_{11}(y)\left(1 + d\chi^{(1)}/dy\right) = \hat{\mathcal{C}}_{11}$ é constante na célula, e portanto
+\begin{equation}
+  \left\langle \mathcal{C}_{12} \left( 1 + \frac{d\chi^{(1)}}{dy} \right) \right\rangle = \hat{\mathcal{C}}_{11} \left\langle \frac{\mathcal{C}_{12}}{\mathcal{C}_{11}} \right\rangle = \hat{\mathcal{C}}_{12}.
+\end{equation}
+Para o segundo coeficiente, substitui-se o gradiente local dado pela \eqref{eq:grad_chi2}, com $k_2 = \hat{\mathcal{C}}_{12}$ conforme a \eqref{eq:k2_sol}, e usa-se $\langle \mathcal{C}_{12}/\mathcal{C}_{11} \rangle = \hat{\mathcal{C}}_{12}/\hat{\mathcal{C}}_{11}$:
+\begin{equation}
+  \left\langle \mathcal{C}_{12} \frac{d\chi^{(2)}}{dy} \right\rangle = \hat{\mathcal{C}}_{12} \left\langle \frac{\mathcal{C}_{12}}{\mathcal{C}_{11}} \right\rangle - \left\langle \frac{\mathcal{C}_{12}^2}{\mathcal{C}_{11}} \right\rangle = \frac{\hat{\mathcal{C}}_{12}^2}{\hat{\mathcal{C}}_{11}} - \left\langle \frac{\mathcal{C}_{12}^2}{\mathcal{C}_{11}} \right\rangle.
+\end{equation}
+Identificando $\langle \sigma_{\theta\theta}^{(0)} \rangle = \hat{\mathcal{C}}_{12} \, du_0/dr + \hat{\mathcal{C}}_{22} \, u_0/r$, obtém-se a rigidez circunferencial efetiva:
 
 \begin{equation}
   \hat{\mathcal{C}}_{22} = \langle \mathcal{C}_{22}(y) \rangle - \left\langle \frac{\mathcal{C}_{12}(y)^2}{\mathcal{C}_{11}(y)} \right\rangle + \frac{\hat{\mathcal{C}}_{12}^2}{\hat{\mathcal{C}}_{11}}.
   \label{eq:C22_eff_final}
 \end{equation}
 
-% FIX: Por que falou direto de C_{22} e não começou com C_{11}?
-% NOTE: Eu me enganei na afirmação acima, há uma seção inteira dedicada à C_{11} antes dessa.
+A \eqref{eq:C22_eff_final} é a forma bilaminada do resultado de Backus (1962) para meios estratificados, e não uma média empírica: o primeiro termo é a média aritmética das rigidezes (limite de Voigt); o segundo subtrai a parcela que cada fase perde por se deformar lateralmente; e o terceiro devolve o acoplamento introduzido por $\hat{\mathcal{C}}_{12}$ \cite{Backus1962}.
 
-No caso de as fases elásticas constituintes serem puramente isotrópicas (onde $\mathcal{C}_{22}(y) = \mathcal{C}_{11}(y) = \lambda(y) + 2 \mu(y)$), a relação simplifica-se algebricamente no código computacional para a seguinte expressão em termos das propriedades de cada fase \cite{Sadd2009}:
+No caso de as fases constituintes serem isotrópicas, tem-se $\mathcal{C}_{22}(y) = \mathcal{C}_{11}(y) = \lambda(y) + 2\mu(y)$, e a \eqref{eq:C22_eff_final} reduz-se a uma expressão explícita nas propriedades de cada fase:
 
 \begin{equation}
   \hat{\mathcal{C}}_{22} = (v_1 \mathcal{C}_{11}^{(1)} + v_2 \mathcal{C}_{11}^{(2)}) - \left( v_1 \frac{(\mathcal{C}_{12}^{(1)})^2}{\mathcal{C}_{11}^{(1)}} + v_2 \frac{(\mathcal{C}_{12}^{(2)})^2}{\mathcal{C}_{11}^{(2)}} \right) + \frac{\hat{\mathcal{C}}_{12}^2}{\hat{\mathcal{C}}_{11}}.
   \label{eq:C22_bilaminado}
 \end{equation}
 
-Fisicamente, a \eqref{eq:C22_bilaminado} mostra que a rigidez hoop macroscópica é governada essencialmente pelo limite de Voigt (média aritmética, representando as molas em paralelo), porém severamente reduzida pelo efeito de deformação lateral livre decorrente do contraste de coeficientes de Poisson e rigidez das camadas (segundo e terceiro termos de acoplamento elástico) \cite{Backus1962}.
+Nessa forma, o primeiro termo é a média aritmética das rigidezes (Voigt); o segundo desconta a perda de rigidez que cada fase sofre por poder se deformar lateralmente; e o terceiro restitui o acoplamento radial-circunferencial. Parte da correção decorre do contraste de coeficientes de Poisson entre o aço e o alumínio, e não apenas da razão entre módulos \cite{Backus1962}.
 
 % CHECK: Não entendi uma palavra do trecho 521 
 % TODO: Adicionar citação de Bakhvalov ou de Parton, ambos falam explicitamente sobre esse "Limite de Voigt"
@@ -531,7 +545,7 @@ Fisicamente, a \eqref{eq:C22_bilaminado} mostra que a rigidez hoop macroscópica
 
 Por fim, o módulo de cisalhamento efetivo out-of-plane $\hat{G} = \hat{\mathcal{C}}_{1313} = \hat{\mathcal{C}}_{2323}$ (que rege o acoplamento elástico de torção e cisalhamento radial-axial $r-z$ do vaso) é obtido aplicando o MHA sob torção microscópica \cite{bakhvalov1989}. Como o esforço cisalhante transversal precisa atravessar as interfaces perfeitamente unidas para manter o equilíbrio, as tensões de cisalhamento interfacial devem ser estritamente contínuas ($\tau_{rz}^{(1)} = \tau_{rz}^{(2)}$) \cite{bakhvalov1989}.
 
-Para que haja a continuidade de tensão sob o contraste súbito dos módulos de cisalhamento locais das fases ($\mu(y) = G(y)$), as deformações cisalhantes são descontínuas, ditando que o módulo de cisalhamento efetivo macroscópico seja governado de forma pura pelo limite de Reuss (média harmônica) \cite{Backus1962}:
+O problema de célula associado ao cisalhamento antiplano é $\frac{d}{dy}\left[ \mu(y) \left( 1 + \frac{d\chi}{dy} \right) \right] = 0$, cuja primeira integração fornece $\mu(y)\left(1 + d\chi/dy\right) = \hat{G}$, isto é, $1 + d\chi/dy = \hat{G}/\mu(y)$. A periodicidade de $\chi$ impõe $\langle d\chi/dy \rangle = 0$; tomando a média da última expressão, resulta $\hat{G} \langle \mu(y)^{-1} \rangle = 1$. Como a tensão cisalhante é contínua nas interfaces e a deformação cisalhante é descontínua, o módulo efetivo é governado de forma pura pelo limite de Reuss (média harmônica) \cite{Backus1962}:
 
 \begin{equation}
   \hat{G} = \langle \mu(y)^{-1} \rangle^{-1}.
@@ -547,27 +561,33 @@ Para o nosso cilindro bimetálico de aço e alumínio, a relação fornece de fo
 
 onde $G_1$ e $G_2$ são os módulos de cisalhamento elástico locais do aço e alumínio, respectivamente \cite{Sadd2009}.
 
-Este conjunto completo de coeficientes elásticos ($\hat{\mathcal{C}}_{11}$, $\hat{\mathcal{C}}_{12}$, $\hat{\mathcal{C}}_{22}$ e $\hat{G}$) fornece a caracterização elástica ortotrópica curvilínea exata que alimenta o tensor de rigidez macroscópica contínua no FEniCS, permitindo simular com altíssima eficiência e rigor de modelagem o vaso de pressão multicamadas sem a necessidade de discretizar individualmente cada camada física do cilindro \cite{logg2012automated}.
+Este conjunto de coeficientes efetivos ($\hat{\mathcal{C}}_{11}$, $\hat{\mathcal{C}}_{12}$, $\hat{\mathcal{C}}_{22}$ e $\hat{G}$) alimenta o tensor de rigidez macroscópica contínua no FEniCS, permitindo simular o vaso de pressão multicamadas sem a necessidade de discretizar individualmente cada camada física do cilindro \cite{logg2012automated}. Como $\gamma_{rz} = 0$ no estado plano adotado, apenas os três primeiros afetam a solução de deslocamentos, conforme detalhado na \eqref{eq:constitutive_matrix}.
 
 % CHECK: Trecho 529-549 verificado pelo autor.
 
 \section{Problema Homogeneizado (Equação Macroscópica de Equilíbrio)}
 
-Com os coeficientes efetivos $\hat{\mathcal{C}}_{11}$, $\hat{\mathcal{C}}_{12}$, $\hat{\mathcal{C}}_{22}$ e $\hat{G}$ encontrados nas seções anteriores, o problema homogeneizado de ordem zero é obtido aplicando o operador de média volumétrica $\langle \cdot \rangle$ à equação de equilíbrio \eqref{eq:equilibrium_radial_1d}. O campo de deslocamento macroscópico $u_0(r)$ satisfaz:
+Com os coeficientes efetivos $\hat{\mathcal{C}}_{11}$, $\hat{\mathcal{C}}_{12}$, $\hat{\mathcal{C}}_{22}$ e $\hat{G}$ determinados nas seções anteriores, o problema homogeneizado de ordem zero é obtido aplicando o operador de média volumétrica $\langle \cdot \rangle$ à equação de equilíbrio \eqref{eq:equilibrium_radial_1d}. Sendo os coeficientes efetivos constantes, a Lei de Hooke efetiva escreve-se, de modo análogo a \eqref{eq:voigt_hooke_radial}, como
+\begin{equation}
+  \sigma_{rr} = \hat{\mathcal{C}}_{11} \frac{du_0}{dr} + \hat{\mathcal{C}}_{12} \frac{u_0}{r}, \qquad
+  \sigma_{\theta\theta} = \hat{\mathcal{C}}_{12} \frac{du_0}{dr} + \hat{\mathcal{C}}_{22} \frac{u_0}{r},
+\end{equation}
+em que, diferentemente das fases locais isotrópicas, o material homogeneizado apresenta $\hat{\mathcal{C}}_{22} \neq \hat{\mathcal{C}}_{11}$. Substituindo essas relações em \eqref{eq:equilibrium_radial_1d} e agrupando os termos em $u_0''(r)$, $u_0'(r)$ e $u_0(r)$ --- os termos de acoplamento em $\hat{\mathcal{C}}_{12}$ se cancelam nesse agrupamento ---, o campo de deslocamento macroscópico $u_0(r)$ satisfaz:
 
 \begin{equation}
-  \hat{\mathcal{C}}_{11} \frac{d^2 u_0(r)}{dr^2} + \frac{\hat{\mathcal{C}}_{11}}{r} \frac{du_0(r)}{dr} - \frac{\hat{\mathcal{C}}_{11}}{r^2} u_0(r) = 0,
+  \hat{\mathcal{C}}_{11} \frac{d^2 u_0(r)}{dr^2} + \frac{\hat{\mathcal{C}}_{11}}{r} \frac{du_0(r)}{dr} - \frac{\hat{\mathcal{C}}_{22}}{r^2} u_0(r) = 0.
   \label{eq:homogenized_equilibrium}
 \end{equation}
 
-com as condições de contorno de Neumann:
+As condições de contorno de Neumann, correspondentes à pressão interna $p$ e à superfície externa livre, são obtidas impondo $\sigma_{rr}(R_{\text{int}}) = -p$ e $\sigma_{rr}(R_{\text{ext}}) = 0$:
 
 \begin{equation}
-  \hat{\mathcal{C}}_{11} \frac{du_0}{dr}\bigg|_{r=R_{\text{int}}} = -p, \quad \hat{\mathcal{C}}_{11} \frac{du_0}{dr}\bigg|_{r=R_{\text{ext}}} = 0.
+  \hat{\mathcal{C}}_{11} \frac{du_0}{dr}\bigg|_{r=R_{\text{int}}} + \frac{\hat{\mathcal{C}}_{12}}{R_{\text{int}}} u_0(R_{\text{int}}) = -p, \quad
+  \hat{\mathcal{C}}_{11} \frac{du_0}{dr}\bigg|_{r=R_{\text{ext}}} + \frac{\hat{\mathcal{C}}_{12}}{R_{\text{ext}}} u_0(R_{\text{ext}}) = 0.
   \label{eq:homogenized_bc}
 \end{equation}
 
-A \eqref{eq:homogenized_equilibrium} é uma equação diferencial ordinária de segunda ordem com coeficientes constantes (os efetivos $\hat{\mathcal{C}}_{ij}$), cuja solução analítica é do tipo $u_0(r) = A \, r + B \, r^{-1}$, análoga à solução de Lamé para um material homogêneo ortotrópico equivalente. Os coeficientes $A$ e $B$ são determinados pelas condições de contorno \eqref{eq:homogenized_bc}.
+A \eqref{eq:homogenized_equilibrium} é uma equação de Euler--Cauchy, equidimensional em $r$. Propondo a solução $u_0(r) = r^m$, obtém-se $\hat{\mathcal{C}}_{11} m^2 - \hat{\mathcal{C}}_{22} = 0$, isto é, $m = \pm k$ com $k = \sqrt{\hat{\mathcal{C}}_{22}/\hat{\mathcal{C}}_{11}}$, de modo que a solução geral é $u_0(r) = A \, r^{k} + B \, r^{-k}$. No caso isotrópico, em que $\hat{\mathcal{C}}_{11} = \hat{\mathcal{C}}_{22}$ e portanto $k = 1$, essa expressão recai na solução clássica de Lamé, $u_0(r) = A \, r + B \, r^{-1}$. Para o composto, como $\hat{\mathcal{C}}_{22} \neq \hat{\mathcal{C}}_{11}$, o expoente afasta-se da unidade e a solução difere da de Lamé apenas por esse expoente. Os coeficientes $A$ e $B$ são determinados pelas condições de contorno \eqref{eq:homogenized_bc}.
 
 Esta formulação homogeneizada reduz o problema original (com $N$ camadas e $N$ interfaces) a um problema de um único material equivalente, eliminando a necessidade de resolver as equações de equilíbrio em cada subcamada individualmente.
 
@@ -650,6 +670,8 @@ A relação constitutiva linear para o material homogeneizado equivalente (MHA) 
   \end{bmatrix}.
   \label{eq:constitutive_matrix}
 \end{equation}
+
+Convém explicitar quais componentes dessa matriz são efetivamente determinados e utilizados. A homogeneização realizada na Seção~3.4 fornece apenas quatro constantes: $\hat{\mathcal{C}}_{11}$, $\hat{\mathcal{C}}_{12}$, $\hat{\mathcal{C}}_{22}$ e $\hat{G}$. Os componentes $\hat{\mathcal{C}}_{13}$, $\hat{\mathcal{C}}_{23}$ e $\hat{\mathcal{C}}_{33}$ não são determinados neste trabalho, e isso não afeta a solução de deslocamentos: sob deformação plana ($\epsilon_{zz} = 0$) e cisalhamento nulo ($\gamma_{rz} = 0$), conforme a Seção~3.1, os termos $\mathcal{C}_{13}\epsilon_{zz}$, $\mathcal{C}_{23}\epsilon_{zz}$ e $\mathcal{C}_{33}\epsilon_{zz}$ se anulam nas duas primeiras linhas da \eqref{eq:constitutive_matrix} e $\tau_{rz} = \hat{G}\gamma_{rz} = 0$, de modo que o problema de deslocamentos é governado somente por $\hat{\mathcal{C}}_{11}$, $\hat{\mathcal{C}}_{12}$ e $\hat{\mathcal{C}}_{22}$. Em particular, $\hat{G}$ não participa de nenhum resultado do Capítulo~5. Os componentes $\hat{\mathcal{C}}_{13}$, $\hat{\mathcal{C}}_{23}$ e $\hat{\mathcal{C}}_{33}$ seriam necessários apenas para obter a tensão axial homogeneizada $\sigma_{zz}$ (e, por consequência, a tensão de Von Mises do modelo homogeneizado); na implementação computacional, a matriz é completada com $\hat{\mathcal{C}}_{13} = \hat{\mathcal{C}}_{23} = \hat{\mathcal{C}}_{12}$ e $\hat{\mathcal{C}}_{33} = \hat{\mathcal{C}}_{22}$ somente para montar também $\sigma_{zz}$, valores que não alteram o campo de deslocamentos pelas razões acima. Os fatores de segurança reportados no Capítulo~5 decorrem das tensões locais do modelo detalhado (MEF-D), em que cada fase é isotrópica, e não dependem dessas constantes.
 
 O produto interno do trabalho virtual interno em coordenadas cilíndricas expande-se como \cite{logg2012automated}:
 

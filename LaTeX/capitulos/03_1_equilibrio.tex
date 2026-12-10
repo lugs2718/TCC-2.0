@@ -242,9 +242,12 @@ O operador dado pela \eqref{eq:modified_derivative} reflete que qualquer variaç
 
 O MHA postula que o campo real de deslocamento radial $u^\varepsilon(r)$ do cilindro multicamadas heterogêneo pode ser perfeitamente aproximado por uma série de potências do parâmetro pequeno $\epsilon$, conhecida como Solução Assintótica Formal (SAF) \cite{bakhvalov1989}:
 
-\begin{equation}
-  u^\varepsilon (r) = u_0(r, y) + \epsilon u_1(r, y) + \epsilon^2 u_2(r, y) + O(\epsilon^3).
-  \label{eq:saf_u}
+\begin{equation}\label{eq:asymptotic_expansions}
+    \begin{aligned}
+        \mathbf{u}^{(\infty)}(r,\varepsilon) &= \mathbf{u}^{(0)}(r) + \varepsilon\, \mathbf{u}^{(1)}(r,y) + \varepsilon^2\, \mathbf{u}^{(2)}(r,y) + O(\epsilon^3), \\
+        \boldsymbol{\epsilon}^{(\infty)}(r,\varepsilon) &= \boldsymbol{\epsilon}^{(0)}(r,y) + \varepsilon\, \boldsymbol{\epsilon}^{(1)}(r,y) + \varepsilon^2\, \boldsymbol{\epsilon}^{(2)}(r,y) + O(\epsilon^3), \\
+        \boldsymbol{\sigma}^{(\infty)}(r,\varepsilon) &= \boldsymbol{\sigma}^{(0)}(r,y) + \varepsilon\, \boldsymbol{\sigma}^{(1)}(r,y) + \varepsilon^2\, \boldsymbol{\sigma}^{(2)}(r,y) + O(\epsilon^3).
+    \end{aligned}
 \end{equation}
 
 onde os termos de perturbação elástica $u_i (r, y)$ são periódicos com respeito à variável rápida $y$ na célula unitária $Y$ ($Y$-periódicos).

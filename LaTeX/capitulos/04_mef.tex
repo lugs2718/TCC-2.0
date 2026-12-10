@@ -383,7 +383,7 @@ O cilindro periódico analisado é composto pelo par metálico bimetálico forma
 
 \begin{table}[htbp]
   \centering
-  \caption{Propriedades elásticas, físicas e limites de resistência das fases constituintes do cilindro bimetálico conforme implementação no script de projeto.}
+  \caption{Propriedades elásticas e físicas das fases constituintes do cilindro bimetálico e limites de escoamento mínimos especificados para os materiais.}
   \label{tab:propriedades_fases}
   \begin{tabular}{l c c}
     \hline
@@ -391,9 +391,11 @@ O cilindro periódico analisado é composto pelo par metálico bimetálico forma
     Módulo de Elasticidade &  $200 \, \text{GPa}$ ($2,0 \times 10^{11} \, \text{Pa}$) & $70 \, \text{GPa}$ ($7,0 \times 10^{10} \, \text{Pa}$) \\ \hline
     Coeficiente de Poisson & $0,30$ & $0,33$ \\ \hline
     Densidade Volumétrica & $7800 \, \text{kg/m}^3$ & $2700 \, \text{kg/m}^3$ \\ \hline
-    Limite de Escoamento & $260,0 \, \text{MPa}$ ($2,6 \times 10^8 \, \text{Pa}$) & $270,0 \, \text{MPa}$ ($2,7 \times 10^8 \, \text{Pa}$) \\ \hline
+    Limite de Escoamento & $260,0 \, \text{MPa}$ ($2,6 \times 10^8 \, \text{Pa}$) & $240,0 \, \text{MPa}$ ($2,4 \times 10^8 \, \text{Pa}$) \\ \hline
   \end{tabular}
 \end{table}
+
+O limite de escoamento do aço corresponde ao valor mínimo especificado pela norma ASTM A516/A516M para o grau 70 ($260 \, \text{MPa}$, equivalentes a $38 \, \text{ksi}$) na condição de fornecimento \cite{astm_a516}; para a liga de alumínio 6061-T6 adota-se o mínimo especificado pela ASTM B209/B209M ($240 \, \text{MPa}$, equivalentes a $35 \, \text{ksi}$) para chapa e placa \cite{ASTM_B209_2021}. Esses são os valores de $\sigma_y$ empregados de forma única e consistente em todas as verificações de segurança do Capítulo 5, não se adotando o limite de ruptura ($\sigma_u$) nem qualquer tensão admissível superior ao escoamento mínimo do material.
 
 A escolha desses materiais reflete um cenário clássico de alto contraste de rigidez elástica (com a razão de módulos $E_{\text{aço}}/E_{\text{alu}} \approx 2,86$), o qual representa o cenário ideal e mais rigoroso para testar a capacidade do MHA de suavizar as oscilações de alta frequência espacial sem perda de consistência energética.
 
@@ -417,7 +419,7 @@ Para submeter o modelo numérico axissimétrico e a formulação analítica do M
 Esta escolha de carregamento situa-se no patamar de pressões de serviço reportado para vasos de pressão Tipo III de armazenamento de hidrogênio, para os quais a literatura indica pressão de projeto inferior a $35 \, \text{MPa}$ \cite{Zhang2022}.
 
 A imposição deste patamar de solicitação induz um estado de tensões internas elevadas na parede do cilindro de parede grossa ($R_{\text{int}}/t = 4,5$), permitindo-nos avaliar:
-1. \textbf{O escoamento inicial das fases:} Onde o aço ASTM A516 Gr. 70 (com escoamento de $260,0 \, \text{MPa}$) e o alumínio (escoamento de $270,0 \, \text{MPa}$) são testados sob as tensões equivalentes locais de Von Mises calculadas pelo MEF;
+1. \textbf{O escoamento inicial das fases:} Onde o aço ASTM A516 Gr. 70 (com escoamento de $260,0 \, \text{MPa}$) e o alumínio (escoamento de $240,0 \, \text{MPa}$), conforme a Tabela~\ref{tab:propriedades_fases}, são testados sob as tensões equivalentes locais de Von Mises calculadas pelo MEF;
 2. \textbf{A precisão microscópica do MHA:} Provando se a solução analítica homogeneizada da modelagem assintótica consegue prever as tensões médias e as deformações globais em regime elástico linear mesmo sob pressões internas severas de $300 \, \text{bar}$ ($30 \, \text{MPa}$).
 
 As condições de contorno de Neumann de pressão interna foram aplicadas no contorno radial interno $\Gamma_{\text{int}}$ por meio da forma linear de trabalho virtual descrita na Seção 3.4, garantindo a perfeita integração espacial ponderada pelo raio $r$ exigida pelo FEniCS \cite{logg2012automated}.

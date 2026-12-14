@@ -20,16 +20,18 @@ Realizar uma análise mecânica multiescala de vasos de pressão cilíndricos mu
 ├── LaTeX/                    # Código-fonte LaTeX do TCC
 │   ├── main.tex              # Documento principal
 │   ├── capitulos/            # Capítulos (01 a 06)
-│   ├── bibliografia.bib      # Base bibliográfica (44 entradas)
+│   ├── bibliografia.bib      # Base bibliográfica (~50 entradas)
 │   └── Tabelas/              # Tabelas auxiliares
 ├── Tabelas/                  # Tabelas compiladas (.tex, .csv)
+├── scripts/                  # Base de códigos criados para executar as simulações e estudos de caso.
+├── Docs/                     # Base de documentações
+|   ├── citacao_CIT-01.md     # Auditoria de citações — Cap. 4
+|   ├── citacao_CIT-02.md     # Auditoria de citações — Cap. 3
+|   └── citacao_CIT-03.md     # Auditoria de citações — Cap. 2
 ├── Imagens/                  # Figuras e gráficos
 ├── Códigos/                  # Scripts Python (FEniCS, geração de tabelas)
 ├── planejamento_revisao_tcc.md  # Planejamento e histórico de revisão
 ├── estado_projeto.json        # Estado vivo do projeto (JSON)
-├── citacao_CIT-01.md          # Auditoria de citações — Cap. 4
-├── citacao_CIT-02.md          # Auditoria de citações — Cap. 3
-├── citacao_CIT-03.md          # Auditoria de citações — Cap. 2
 └── README.md                  # Este arquivo
 ```
 

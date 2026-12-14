@@ -90,3 +90,6 @@ LaTeX/main.pdf
 
 # --- Versão paralela em Typst (repositório git independente TCC-2.0) ---
 Typst/
+LaTeX/main.synctex(busy).gz
+scripts/API
+scripts/Numerical Solution via FEM

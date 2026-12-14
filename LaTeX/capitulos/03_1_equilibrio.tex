@@ -240,22 +240,22 @@ O operador dado pela \eqref{eq:modified_derivative} reflete que qualquer variaç
 
 \section{Solução Assintótica Formal (SAF)}
 
-O MHA postula que o campo real de deslocamento radial $u^\varepsilon(r)$ do cilindro multicamadas heterogêneo pode ser perfeitamente aproximado por uma série de potências do parâmetro pequeno $\epsilon$, conhecida como Solução Assintótica Formal (SAF) \cite{bakhvalov1989}:
+O MHA postula que os campos reais de deslocamento, deformação e tensão radiais $\mathbf{u}^{\varepsilon}(r,y)$, $\boldsymbol{\epsilon}^{\varepsilon}(r,y)$ e $\boldsymbol{\sigma}^{\varepsilon}(r,y)$ do cilindro multicamadas heterogêneo podem ser perfeitamente aproximados por uma série de potências do parâmetro pequeno $\epsilon$, conhecida como Solução Assintótica Formal (SAF) \cite{bakhvalov1989}:
 
 \begin{equation}\label{eq:asymptotic_expansions}
     \begin{aligned}
-        \mathbf{u}^{(\infty)}(r,\varepsilon) &= \mathbf{u}^{(0)}(r) + \varepsilon\, \mathbf{u}^{(1)}(r,y) + \varepsilon^2\, \mathbf{u}^{(2)}(r,y) + O(\epsilon^3), \\
-        \boldsymbol{\epsilon}^{(\infty)}(r,\varepsilon) &= \boldsymbol{\epsilon}^{(0)}(r,y) + \varepsilon\, \boldsymbol{\epsilon}^{(1)}(r,y) + \varepsilon^2\, \boldsymbol{\epsilon}^{(2)}(r,y) + O(\epsilon^3), \\
-        \boldsymbol{\sigma}^{(\infty)}(r,\varepsilon) &= \boldsymbol{\sigma}^{(0)}(r,y) + \varepsilon\, \boldsymbol{\sigma}^{(1)}(r,y) + \varepsilon^2\, \boldsymbol{\sigma}^{(2)}(r,y) + O(\epsilon^3).
+        \mathbf{u}^{\varepsilon}(r,y) &= \mathbf{u}^{(0)}(r,y) + \varepsilon\, \mathbf{u}^{(1)}(r,y) + \varepsilon^2\, \mathbf{u}^{(2)}(r,y) + O(\epsilon^3), \\
+        \boldsymbol{\epsilon}^{\varepsilon}(r,y) &= \boldsymbol{\epsilon}^{(0)}(r,y) + \varepsilon\, \boldsymbol{\epsilon}^{(1)}(r,y) + \varepsilon^2\, \boldsymbol{\epsilon}^{(2)}(r,y) + O(\epsilon^3), \\
+        \boldsymbol{\sigma}^{\varepsilon}(r,y) &= \boldsymbol{\sigma}^{(0)}(r,y) + \varepsilon\, \boldsymbol{\sigma}^{(1)}(r,y) + \varepsilon^2\, \boldsymbol{\sigma}^{(2)}(r,y) + O(\epsilon^3).
     \end{aligned}
 \end{equation}
 
-onde os termos de perturbação elástica $u_i (r, y)$ são periódicos com respeito à variável rápida $y$ na célula unitária $Y$ ($Y$-periódicos).
+onde os termos $\mathbf{u}^{(i)}(r,y)$, $\boldsymbol{\epsilon}^{(i)}(r,y)$ e $\boldsymbol{\sigma}^{(i)}(r,y)$ são periódicos com respeito à variável rápida $y$ na célula unitária $Y$ ($Y$-periódicos).
 
-Na teoria matemática de homogeneização de equações elípticas lineares, prova-se que o termo de ordem dominante $u_0(r, y)$ é estritamente independente da escala microscópica rápida $y$ \cite{bakhvalov1989}:
+Na teoria matemática de homogeneização de equações elípticas lineares, prova-se que o termo de ordem dominante $\mathbf{u}^{(0)}(r, y)$ é estritamente independente da escala microscópica rápida $y$ \cite{bakhvalov1989}:
 
 \begin{equation}
-  \frac{\partial u_0}{\partial y} = 0 \quad \Longrightarrow \quad u_0(r, y) = u_0(r).
+  \frac{\partial \mathbf{u}^{(0)}}{\partial y} = 0 \quad \Longrightarrow \quad \mathbf{u}^{(0)}(r, y) = \mathbf{u}^{(0)}(r).
   \label{eq:u0_macro}
 \end{equation}
 
@@ -263,15 +263,15 @@ A \eqref{eq:u0_macro} carrega um significado físico profundo: sob o limite assi
 
 \subsection{Expansão dos Tensores de Deformação e Tensão}
 
-Substituindo a SAF dada pela \eqref{eq:saf_u} e aplicando a regra da derivada dada pela \eqref{eq:modified_derivative}, os campos cinemáticos de deformação infinitesimal radial $\epsilon_r^\varepsilon$ e circunferencial $\epsilon_\theta^\varepsilon$ são expandidos como \cite{bakhvalov1989}:
+Substituindo a SAF dada pela \eqref{eq:asymptotic_expansions} e aplicando a regra da derivada dada pela \eqref{eq:modified_derivative}, os campos cinemáticos de deformação infinitesimal radial $\epsilon_r^\varepsilon$ e circunferencial $\epsilon_\theta^\varepsilon$ são expandidos como \cite{bakhvalov1989}:
 
 \begin{equation}
-  \epsilon_r^\varepsilon = \frac{d u^\varepsilon}{d r} = \frac{\partial u_0}{\partial r} + \frac{\partial u_1}{\partial y} + \epsilon \left( \frac{\partial u_1}{\partial r} + \frac{\partial u_2}{\partial y} \right) + O(\epsilon^2),
+  \epsilon_r^\varepsilon = \frac{d \mathbf{u}^\varepsilon}{d r} = \frac{\partial \mathbf{u}^{(0)}}{\partial r} + \frac{\partial \mathbf{u}^{(1)}}{\partial y} + \epsilon \left( \frac{\partial \mathbf{u}^{(1)}}{\partial r} + \frac{\partial \mathbf{u}^{(2)}}{\partial y} \right) + O(\epsilon^2),
   \label{eq:deform_r}
 \end{equation}
 
 \begin{equation}
-  \epsilon_\theta^\varepsilon = \frac{u^\varepsilon}{r} = \frac{u_0}{r} + \epsilon \frac{u_1}{r} + O(\epsilon^2).
+  \epsilon_\theta^\varepsilon = \frac{\mathbf{u}^\varepsilon}{r} = \frac{\mathbf{u}^{(0)}}{r} + \epsilon \frac{\mathbf{u}^{(1)}}{r} + O(\epsilon^2).
   \label{eq:deform_theta}
 \end{equation}
 
@@ -504,7 +504,7 @@ Esta formulação demonstra que o acoplamento elástico global $\hat{\mathcal{C}
 
 A rigidez circunferencial efetiva $\hat{\mathcal{C}}_{22}$ não decorre de uma média direta das fases. Como as camadas estão perfeitamente aderidas e a tensão radial $\sigma_{rr}$ é contínua nas interfaces, a deformação radial local flutua em torno do valor macroscópico, e é essa flutuação, descrita pelas funções $\chi^{(1)}$ e $\chi^{(2)}$, que corrige a média das rigidezes \cite{Backus1962}. O coeficiente é obtido, portanto, pela tensão circunferencial macroscópica $\langle \sigma_{\theta\theta}^{(0)} \rangle$, calculada pela média sobre a célula com os campos locais determinados na seção anterior.
 
-As deformações de ordem zero seguem da aplicação da regra da cadeia \eqref{eq:modified_derivative} à SAF \eqref{eq:saf_u} --- já expandidas nas deformações \eqref{eq:deform_r} e \eqref{eq:deform_theta} ---, truncadas em $\mathcal{O}(1)$ e com $u_1$ na forma separável \eqref{eq:separable_u1}; com os gradientes locais dados pelas \eqref{eq:grad_chi1} e \eqref{eq:grad_chi2}, obtém-se
+As deformações de ordem zero seguem da aplicação da regra da cadeia \eqref{eq:modified_derivative} à SAF \eqref{eq:asymptotic_expansions} --- já expandidas nas deformações \eqref{eq:deform_r} e \eqref{eq:deform_theta} ---, truncadas em $\mathcal{O}(1)$ e com $u_1$ na forma separável \eqref{eq:separable_u1}; com os gradientes locais dados pelas \eqref{eq:grad_chi1} e \eqref{eq:grad_chi2}, obtém-se
 \begin{equation}
   \epsilon_{rr}^{(0)} = \left( 1 + \frac{d\chi^{(1)}}{dy} \right) \frac{du_0}{dr} + \frac{d\chi^{(2)}}{dy} \frac{u_0}{r}, \qquad
   \epsilon_{\theta\theta}^{(0)} = \frac{u_0}{r},
